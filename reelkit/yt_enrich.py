@@ -553,10 +553,11 @@ def cmd_upload(a):
            "provider": "youtube-direct", "yt_video_id": vid, "external_link": link, "yt_tags_at": now()}
     out = []
     try:
-        b, src = cover_bytes(row, ep_dir, A["max_cover_bytes"])
-        if b: yt.set_thumbnail(vid, b); row.update({"yt_thumbnail_at": now(), "yt_thumbnail_src": src}); out.append(f"thumb set ({src})")
-        else: out.append("thumb: NO COVER")
-    except Exception as e: row["yt_thumbnail_error"] = str(e)[:200]; out.append(f"thumb: {str(e)[:120]}")
+        # 11-28: a thumbnails.set fired seconds after videos.insert returns 200 but YouTube drops it while the upload is still
+        # processing — four scheduled Shorts showed no cover. Leave yt_thumbnail_at unset: `run` (publish-sync, 3×/day) sets
+        # the approved cover once the video is ≥ min_age_minutes old, exactly like Buffer-published videos.
+        out.append("thumb: set by publish-sync once processed")
+    except Exception as e: out.append(f"thumb: {str(e)[:120]}")
     try:
         if S:
             pid = ensure_playlist(yt, c, S["playlist"], f"{S['name']} — a new {S['topic']} every day from TheQuizWire.", S, "playlist_id", {})
