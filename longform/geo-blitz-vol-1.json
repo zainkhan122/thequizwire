@@ -1,0 +1,33 @@
+{
+ "slug": "geo-blitz-vol-1",
+ "series": "geo-blitz",
+ "title": "11 Geography Questions Most People Get Wrong — Can You Beat the Timer?",
+ "episodes": [
+  "series/geo-blitz/ep20-coldest-capital-ulaanbaatar",
+  "series/geo-blitz/ep21-most-lakes-canada",
+  "series/geo-blitz/ep22-most-oil-venezuela",
+  "series/geo-blitz/ep23-most-tsunamis-pacific",
+  "series/geo-blitz/ep24-most-time-zones-france",
+  "series/geo-blitz/ep25-most-pyramids-sudan",
+  "series/geo-blitz/ep26-longest-coastline-canada",
+  "series/geo-blitz/ep27-flattest-country-maldives",
+  "series/geo-blitz/ep28-river-most-water-amazon",
+  "series/geo-blitz/ep29-most-islands-sweden",
+  "series/geo-blitz/ep30-highest-capital-la-paz"
+ ],
+ "source": {
+  "tags": {
+   "ep20-coldest-capital-ulaanbaatar": "longform-src-geo-1",
+   "ep21-most-lakes-canada": "longform-src-geo-1",
+   "ep22-most-oil-venezuela": "longform-src-geo-1",
+   "ep23-most-tsunamis-pacific": "longform-src-geo-1",
+   "ep24-most-time-zones-france": "longform-src-geo-1",
+   "ep25-most-pyramids-sudan": "longform-src-geo-1",
+   "ep26-longest-coastline-canada": "longform-src-geo-1",
+   "ep27-flattest-country-maldives": "longform-src-geo-1",
+   "ep28-river-most-water-amazon": "longform-src-geo-1",
+   "ep29-most-islands-sweden": "longform-src-geo-1",
+   "ep30-highest-capital-la-paz": "longform-src-geo-1"
+  }
+ }
+}
