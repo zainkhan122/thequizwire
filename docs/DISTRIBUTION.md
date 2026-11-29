@@ -170,3 +170,13 @@ Every episode therefore ships its own style-B cover (`reelkit/cover.py`, `<stem>
 and the cover MUST be set as the YouTube thumbnail: automatically via `tools/yt_enrich.py thumbnails.set` once the `YT_*` secrets exist,
 until then by hand in YouTube Studio from the cover zip the agent delivers with each batch. `dispatch.sh` fails an episode without a cover.
 Never alter or re-create posts that are already scheduled or sent; copy/cover rules apply to future videos only.
+
+## Health report (owner-facing, 2026-11-29)
+`tools/health.py` is the single answer to "is the scheduler working?". `health.yml` runs it at 10:29Z and 18:53Z and right after
+every daily / render / dispatch / publish-sync run, and posts the report to the open **"Scheduler health"** issue (#1): the issue
+body is always the latest state, a comment is added for each scheduled report and whenever the status changes — GitHub
+notifies the owner, nobody has to open Actions. Anything ❌ fails the workflow (second notification) and names the exact run.
+Checks: today planned · every planned episode posted on every channel (or pending) · a YouTube Short for each of the next 7 days ·
+cover on every direct upload · failed runs not recovered · Buffer limit windows + stale pending rows · lint-clean backlog · YT quota.
+Note on timing: GitHub fired the old `0 7` / `30 9` crons 9–10 h late every day 23–28 Nov; daily.yml now has four odd-minute crons
+(06:17, 07:41, 09:19, 11:47Z) and `--if-unplanned` makes the extras no-ops.
