@@ -112,6 +112,16 @@ def previous_episodes(ep, E, n=2):
     return [d for _, d in sorted(out)[-n:]][::-1]        # nearest first
 
 
+def shipped(ep, E):
+    """Already live: episode.json status says so, or dispatch/ledger.json has a sent/scheduled YouTube post for it (status is not
+    always flipped after dispatch — 2026-11-29: ep20–ep30 were 'ready' in the file and live on the channel)."""
+    if E.get("status") in ("published", "sent", "archived"): return True
+    try:
+        L = json.loads((Path(__file__).resolve().parents[1] / "dispatch/ledger.json").read_text()).get("posts", [])
+        return any(p.get("episode") == Path(ep).name and p.get("platform") == "youtube" and p.get("state") in ("sent", "scheduled") for p in L)
+    except Exception: return False
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("ep"); ap.add_argument("--hf"); ap.add_argument("--release", action="store_true")
     ap.add_argument("--allow-inactive", action="store_true"); ap.add_argument("--report")
@@ -204,7 +214,7 @@ def main():
         hook_n, q_n = norm(spoken[0]["text"]), norm(q.get("question", ""))
         if hook_n != q_n: G.append(f"Q17: the hook line must be the on-screen question verbatim — VO '{spoken[0]['text']}' vs question '{q.get('question','')}'")
     # ---- Q19/Q20 anti-template gates (owner 2026-10-19)
-    if "_template" not in str(ep) and E.get("status") not in ("published", "sent", "archived"):   # fixtures and already-published pilots exempt; everything that can still ship is gated
+    if "_template" not in str(ep) and not shipped(ep, E):   # fixtures and already-published episodes exempt; everything that can still ship is gated
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent)); import shapelint as _sl
             _F, _W = _sl.run(ep); G += _F; W += _W
@@ -386,6 +396,9 @@ def main():
                     for k in ("opener", "reveal", "outro"):
                         if me.get(k) == p1.get(k) == p2.get(k): F.append(f"Q16: variety.{k}='{me.get(k)}' three episodes in a row")
                     if me["_stem"] and me["_stem"] == p1["_stem"] == p2["_stem"]: F.append(f"Q16: hook line opens with '{me['_stem']}…' three episodes in a row")
+    if shipped(ep, E):   # re-render of a live episode (long-form sources, fixes): novelty/recency and cover gates are about what ships NEXT, not about this one
+        demoted = [f for f in F if f.startswith("Q25:") or (f.startswith("Q16:") and ("previous" in f or "in a row" in f))]
+        F = [f for f in F if f not in demoted]; W += [f"(shipped) {f}" for f in demoted]
     for w in W: print("  WARN ", w)
     for f in F: print("  FAIL ", f)
     extra = f" · story {story_share:.0%} · motion {motion:.0%}" if story_share is not None else ""
