@@ -210,11 +210,25 @@ def truth_check(ep):
     return F
 
 
+def cue_check(ep):
+    """Q25: every voice.json cue word occurs in its own line's text (plan.py raises KeyError on CI otherwise — 2026-11-29: four
+    backlog episodes had their hook stems reworded 'Where…'↔'Which…' with the cue left behind, and all four died in `plan`)."""
+    F = []
+    try: V = json.loads((Path(ep) / "voice.json").read_text())
+    except Exception: return F
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    for ln in V.get("lines", []):
+        words = {norm(w) for w in ln.get("text", "").split()}
+        for name, word in (ln.get("cues") or {}).items():
+            if norm(word.partition("#")[0]) not in words: F.append(f"Q25: cue '{name}' = '{word}' is not a word of {ln.get('id')} ('{ln.get('text', '')[:50]}…')")
+    return F
+
+
 def run(ep):
     F1, secs = brief_check(ep)
     F2, W = shape_check(ep, secs) if (Path(ep) / "visuals.json").exists() else ([], [])
     F3, W3 = balance_check(ep) if (Path(ep) / "visuals.json").exists() else ([], [])
-    return F1 + F2 + F3 + truth_check(ep), W + W3 + secs.get("_warn", [])
+    return F1 + F2 + F3 + truth_check(ep) + cue_check(ep), W + W3 + secs.get("_warn", [])
 
 
 if __name__ == "__main__":

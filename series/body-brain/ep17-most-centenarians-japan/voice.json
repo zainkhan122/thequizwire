@@ -25,7 +25,7 @@
    "direction": "the question, cold — curiosity comes from the map moving under it",
    "text": "Which country has the most people aged 100 or more?",
    "cues": {
-    "where": "where",
+    "which": "which",
     "most": "most"
    }
   },
