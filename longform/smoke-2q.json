@@ -1,0 +1,15 @@
+{
+ "slug": "smoke-2q",
+ "series": "geo-blitz",
+ "title": "Two-question smoke test — long-form pipeline",
+ "episodes": [
+  "series/geo-blitz/ep32-eight-thousanders-nepal",
+  "series/body-brain/ep13-most-coffee-per-person-finland"
+ ],
+ "source": {
+  "tags": {
+   "ep32-eight-thousanders-nepal": "wide-test-4",
+   "ep13-most-coffee-per-person-finland": "wide-test-5"
+  }
+ }
+}

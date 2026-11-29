@@ -1,0 +1,58 @@
+# Long-form 16:9 compilation ("Quiz + Why") — reelkit/longform.py stitches per-episode wide renders (render.yml `wide` stage,
+# <STEM>.wide.mp4 in each episode's release) into one YouTube video: intro → [bumper → question]×N → outro, chapters, thumbnail.
+# Start: Actions → longform → Run workflow (spec = longform/<slug>.json), or `gh workflow run longform.yml -f spec=longform/<slug>.json`.
+# Output: release `longform-<slug>` with <slug>.mp4, <slug>.jpg, chapters.txt, description.md, manifest.json. Nothing is uploaded to YouTube.
+name: longform
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'Compilation spec (e.g. longform/geo-blitz-vol-1.json)'
+        required: true
+      tag:
+        description: 'Release tag (default: longform-<slug>)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: longform-${{ inputs.spec }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain (ffmpeg + Pillow only — no TTS/browser; sources are finished renders)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install -q pillow
+          ffmpeg -version | head -1
+      - name: Assemble
+        id: a
+        run: |
+          set -o pipefail
+          SPEC="${{ inputs.spec }}"; [ -f "$SPEC" ] || { echo "::error::spec not found: $SPEC"; exit 1; }
+          SLUG=$(python3 -c "import json;print(json.load(open('$SPEC'))['slug'])")
+          TAG="${{ inputs.tag }}"; TAG="${TAG:-longform-$SLUG}"; echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          python3 reelkit/longform.py build "$SPEC" --out "$RUNNER_TEMP/lf" --fetch --preset medium 2>&1 | tee "$RUNNER_TEMP/longform.log"
+      - name: Failure → summary
+        if: failure()
+        run: { echo "### ❌ longform ${{ inputs.spec }} failed"; echo '```'; tail -40 "$RUNNER_TEMP/longform.log" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish release
+        run: |
+          cd "$RUNNER_TEMP/lf"
+          TAG="${{ steps.a.outputs.tag }}"; SLUG="${{ steps.a.outputs.slug }}"
+          TITLE=$(python3 -c "import json;print(json.load(open('manifest.json'))['title'])")
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TITLE" --notes "long-form compilation · spec ${{ inputs.spec }} · $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "$SLUG.mp4" "$SLUG.jpg" chapters.txt description.md manifest.json
+          { echo "### $TITLE → release \`$TAG\`"; echo; python3 -c "
+          import json;m=json.load(open('manifest.json'));print(f\"{m['questions']} questions · {int(m['seconds']//60)}:{int(m['seconds']%60):02d} · {m['output']['bytes']/1e6:.0f} MB\");print();print('| # | question | from |');print('|---|---|---|')
+          [print(f\"| {s['n']} | {s['title']} | {s['from']} |\") for s in m['sources']]"; echo; echo '```'; cat chapters.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
