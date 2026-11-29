@@ -28,7 +28,8 @@ RESOLUTION = "landscape" if WIDE else "portrait"
 # wide zones
 COL_X, COL_W = 80, 860                                # info column
 STAGE_X0, STAGE_X1 = 1000, 1860                       # where floating props (stickers / characters / photos) live over the map
-MAP_ANCHOR_WIDE = [1260, 560]                         # camera focus right of centre so the subject is not under the info column
+MAP_ANCHOR_WIDE = [1260, 560]
+K_WIDE = 0.85                                         # zoom factor applied to authored flat-map k in wide (frame is 1080 tall, the short map box 1180–1920)                         # camera focus right of centre so the subject is not under the info column
 
 
 def kb_frame():

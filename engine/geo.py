@@ -129,6 +129,7 @@ class Scene:
     # ---------------------------------------------------------------- camera
     def _cam_vars(self, k=None, lonlat=None, bbox=None, xy=None, lon=None, lat=None, ease="power2.inOut", dur=0.0, fit_pad=None):
         v = {"duration": round(dur, 3), "ease": ease}
+        if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic": k = round(k * layout.K_WIDE, 4)   # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
         if k is not None: v["k"] = k
         if lonlat is not None: v["lonlat"] = lonlat
         if bbox is not None: v["bbox"] = bbox
