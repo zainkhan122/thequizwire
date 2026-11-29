@@ -1,4 +1,4 @@
-# Channel stats — 2026-11-29T08:36Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-11-29T08:51Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +0 in 7 d · 19140 total
@@ -6,7 +6,7 @@
 - wild-files: 26 posts · +0 in 7 d · 12438 total
 - body-brain: 18 posts · +0 in 7 d · 7347 total
 
-## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (173.5 h left) — no call made
+## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (173.3 h left) — no call made
 last 24 h:
 - ep29-most-islands-sweden (geo-blitz): +? · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +? · 1283 total
@@ -21,7 +21,7 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/56 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (173.5 h left) — no call made
+## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (173.3 h left) — no call made
 last 24 h:
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
@@ -34,7 +34,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 
 ## twitter — 0 posts · metric — · buffer insights · 0/57 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 47/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 3680 units on 2026-11-29
+## YouTube API: 53/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 5691 units on 2026-11-29
 
 ## Every post
 
