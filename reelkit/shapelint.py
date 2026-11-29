@@ -221,6 +221,13 @@ def cue_check(ep):
         words = {norm(w) for w in ln.get("text", "").split()}
         for name, word in (ln.get("cues") or {}).items():
             if norm(word.partition("#")[0]) not in words: F.append(f"Q25: cue '{name}' = '{word}' is not a word of {ln.get('id')} ('{ln.get('text', '')[:50]}…')")
+    # same failure family: research.json claim VO anchors must still be sentences of the (possibly reworded) narration
+    try: R = json.loads((Path(ep) / "research.json").read_text())
+    except Exception: return F
+    narr = re.sub(r"\s+", " ", " ".join(l.get("text", "") for l in V.get("lines", [])).lower())
+    for c in R.get("claims", []):
+        for a in c.get("vo", []):
+            if a.lower().strip() not in narr: F.append(f"Q25: research {c.get('id')} VO anchor '{a[:50]}' is no longer in the narration (factcheck drift FAIL on CI)")
     return F
 
 
