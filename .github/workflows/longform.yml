@@ -45,7 +45,8 @@ jobs:
           python3 reelkit/longform.py build "$SPEC" --out "$RUNNER_TEMP/lf" --fetch --preset medium 2>&1 | tee "$RUNNER_TEMP/longform.log"
       - name: Failure → summary
         if: failure()
-        run: { echo "### ❌ longform ${{ inputs.spec }} failed"; echo '```'; tail -40 "$RUNNER_TEMP/longform.log" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          { echo "### ❌ longform ${{ inputs.spec }} failed"; echo '```'; tail -40 "$RUNNER_TEMP/longform.log" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish release
         run: |
           cd "$RUNNER_TEMP/lf"
@@ -53,6 +54,12 @@ jobs:
           TITLE=$(python3 -c "import json;print(json.load(open('manifest.json'))['title'])")
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TITLE" --notes "long-form compilation · spec ${{ inputs.spec }} · $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)"
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "$SLUG.mp4" "$SLUG.jpg" chapters.txt description.md manifest.json
-          { echo "### $TITLE → release \`$TAG\`"; echo; python3 -c "
-          import json;m=json.load(open('manifest.json'));print(f\"{m['questions']} questions · {int(m['seconds']//60)}:{int(m['seconds']%60):02d} · {m['output']['bytes']/1e6:.0f} MB\");print();print('| # | question | from |');print('|---|---|---|')
-          [print(f\"| {s['n']} | {s['title']} | {s['from']} |\") for s in m['sources']]"; echo; echo '```'; cat chapters.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$TITLE" "$TAG" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          m = json.load(open("manifest.json")); title, tag = sys.argv[1:3]
+          print(f"### {title} → release `{tag}`\n")
+          print(f"{m['questions']} questions · {int(m['seconds'] // 60)}:{int(m['seconds'] % 60):02d} · {m['output']['bytes'] / 1e6:.0f} MB\n")
+          print("| # | question | from |\n|---|---|---|")
+          for s in m["sources"]: print(f"| {s['n']} | {s['title']} | {s['from']} |")
+          print("\n```\n" + open("chapters.txt").read() + "```")
+          PY
