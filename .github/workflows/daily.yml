@@ -4,9 +4,11 @@
 # `status: ready` once the gates pass and the frames were reviewed; this workflow only consumes the backlog.
 name: daily
 on:
-  schedule:
-    - cron: '0 7 * * *'          # 07:00 UTC = 12:00 PKT = 03:00 ET → renders done well before the first US slot
-    - cron: '30 9 * * *'         # self-healing retry: GitHub skipped the 07:00 run on 2026-10-21; daily_pick --if-unplanned makes this a no-op when 07:00 ran
+  schedule:                      # target 07:00 UTC (12:00 PKT). GitHub fired the old ':00/:30' crons 9–10 h late every day 23–28 Nov
+    - cron: '17 6 * * *'         # (top-of-hour crons are the congested ones; publish-sync at :23 was near on time) → odd minutes,
+    - cron: '41 7 * * *'         # four chances; daily_pick --if-unplanned makes every extra run a no-op that only re-runs a
+    - cron: '19 9 * * *'         # failed render. Whichever fires first plans the day.
+    - cron: '47 11 * * *'
   workflow_dispatch:
     inputs:
       min: {description: 'min episodes', default: '1'}

@@ -1,0 +1,63 @@
+# Scheduler health — the owner's daily report. Runs tools/health.py (plan · dispatch · 7-day YouTube coverage · covers ·
+# workflow runs · Buffer limits/pending · backlog · quota), posts the report as a comment on the open "Scheduler health"
+# issue (GitHub emails/pushes it — no need to open Actions) and FAILS the workflow when anything needs action.
+name: health
+on:
+  schedule:
+    - cron: '29 10 * * *'        # after the morning pick + render (≈ 07–09Z)
+    - cron: '53 18 * * *'        # evening: did publish-sync retries / covers land
+  workflow_dispatch:
+  workflow_run:                  # also right after a daily / render / dispatch / publish-sync run ends — failures are reported within minutes
+    workflows: [daily, render, dispatch, publish-sync]
+    types: [completed]
+permissions:
+  contents: read
+  issues: write
+  actions: read
+concurrency:
+  group: health
+  cancel-in-progress: true
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Gate toolchain
+        run: python3 -c "import PIL, cairosvg" 2>/dev/null || python3 -m pip install -q pillow cairosvg 2>/dev/null || python3 -m pip install -q --break-system-packages pillow cairosvg
+      - name: Health check
+        id: h
+        continue-on-error: true
+        run: python3 tools/health.py --json /tmp/health.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report to the "Scheduler health" issue
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          H = json.load(open("/tmp/health.json")); repo = os.environ["GITHUB_REPOSITORY"]
+          trigger = os.environ.get("TRIGGER", "schedule")
+          gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True, check=True).stdout
+          issues = json.loads(gh("issue", "list", "-R", repo, "--label", "health", "--state", "open", "--json", "number,title", "-L", "5"))
+          num = issues[0]["number"] if issues else None
+          body = H["markdown"] + f"\n\n_trigger: {trigger} · run: https://github.com/{repo}/actions/runs/{os.environ['RUN_ID']}_"
+          if num is None:
+              subprocess.run(["gh", "label", "create", "health", "-R", repo, "--color", "0E8A16", "--description", "scheduler health reports", "--force"], capture_output=True)
+              num = gh("issue", "create", "-R", repo, "--title", "Scheduler health (auto-updated daily report)", "--label", "health", "--body", body).strip().rsplit("/", 1)[-1]
+              print("created issue", num)
+          else:
+              gh("issue", "edit", str(num), "-R", repo, "--body", body)
+          # one comment per run only when something changed or it is the scheduled report — avoids 10 identical pings a day
+          last = json.loads(gh("issue", "view", str(num), "-R", repo, "--json", "comments", "-q", "{c: .comments[-1].body}") or "{}").get("c", "")
+          changed = last.split("\n", 1)[0] != H["markdown"].split("\n", 1)[0]
+          if trigger in ("schedule", "workflow_dispatch") or not H["ok"] and changed or changed and "ALL GOOD" in H["head"]:
+              gh("issue", "comment", str(num), "-R", repo, "--body", body); print("commented")
+          print(H["head"])
+          PY
+        env:
+          TRIGGER: ${{ github.event_name == 'workflow_run' && format('after {0} ({1})', github.event.workflow_run.name, github.event.workflow_run.conclusion) || github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+      - name: Fail loudly if anything needs action
+        if: steps.h.outcome == 'failure'
+        run: echo "::error::scheduler health reported failures — see the Scheduler health issue"; exit 1
