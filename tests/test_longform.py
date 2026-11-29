@@ -13,7 +13,7 @@ def test_mmss():
 def test_cards_render(tmp_path):
     ch, reg = L.registry(); s = reg["geo-blitz"]
     L.card_intro(tmp_path / "i.jpg", s, "Can you beat this geography quiz? Eleven questions most people get wrong", 11, ch)
-    L.card_bumper(tmp_path / "b.jpg", s, 3, 11, "HARD", "How many peaks above eight thousand metres stand in NEPAL?")
+    L.card_bumper(tmp_path / "b.jpg", s, 3, 11, "HARD")
     L.card_outro(tmp_path / "o.jpg", s, 11, ch)
     L.thumbnail(tmp_path / "t.jpg", s, "Can you beat this geography quiz?", 11, None)
     from PIL import Image

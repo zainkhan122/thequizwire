@@ -63,13 +63,27 @@ def geo_anchor(anchor=None, anchor_wide=None):
     return list(anchor) if anchor else None
 
 
+PROP_SCALE_WIDE = 0.72                                # stickers/characters authored for a 1080-wide frame are too big next to a 16:9 map
+_prop_slots = {"right": 0, "bottom": 0}               # stacking order within a compose run (deterministic: element order in visuals.json)
+
+
+def prop_size(size):
+    return round(size * PROP_SCALE_WIDE) if WIDE else size
+
+
 def prop_xy(x, y, size_w=0, size_h=0, el=None):
-    """Sticker / character / photo position: vertical coords → the map side of the wide frame (clamped inside it)."""
+    """Sticker / character / photo position. Vertical coords → an L-shaped prop zone in the wide frame that stays clear of the
+    map subject (camera anchor [1260,560] ± ~450 px): props that sat over the map in the vertical cut (y < 1180) stack down
+    the right edge; props from the lower band stack along the bottom. size_w/size_h are the WIDE (already scaled) sizes.
+    (2026-11-29 owner review: props covered the subject and its labels; they were also too big.)"""
     if not WIDE: return x, y
     if el and "x_wide" in el: return el["x_wide"], el.get("y_wide", y)
-    nx = STAGE_X0 + (x / SW) * (STAGE_X1 - STAGE_X0)
-    ny = (y / SH) * H
-    nx = max(STAGE_X0, min(STAGE_X1 - size_w, nx)); ny = max(40, min(H - 40 - size_h, ny))
+    if y < 1180:
+        k = _prop_slots["right"]; _prop_slots["right"] += 1
+        nx = STAGE_X1 - size_w; ny = 110 + (k % 4) * (size_h + 40)        # 4 slots down the right edge; consecutive elements (one beat) never share one
+    else:
+        k = _prop_slots["bottom"]; _prop_slots["bottom"] += 1
+        ny = H - 60 - size_h; nx = STAGE_X1 - size_w - (k % 3) * (size_w + 40)   # 3 slots along the bottom, right to left
     return round(nx), round(ny)
 
 

@@ -127,18 +127,19 @@ class Composer:
             if getattr(self, "v3", False): self.body.append(self.Q.fact3(el["id"], el["text"], kicker=el.get("kicker", ""), y=el.get("y", 1250)))
             else: self.body.append(self.Q.fact(el["id"], el["text"], y=el.get("y", 1230), kicker=el.get("kicker", "")))
         elif k == "photo":
-            px, py = layout.prop_xy(el["x"], el["y"], el.get("w", 560), el.get("h", 420), el)
-            self.body.append(self.Q.photo(el["id"], f"assets/photos/{el['id']}.jpg", px, py, w=el.get("w", 560), h=el.get("h", 420), caption=el.get("caption", ""), credit="", rot=el.get("rot", 0), z=el.get("z", 58)))
+            pw, ph = layout.prop_size(el.get("w", 560)), layout.prop_size(el.get("h", 420))
+            px, py = layout.prop_xy(el["x"], el["y"], pw, ph, el)
+            self.body.append(self.Q.photo(el["id"], f"assets/photos/{el['id']}.jpg", px, py, w=pw, h=ph, caption=el.get("caption", ""), credit="", rot=el.get("rot", 0), z=el.get("z", 58)))
             if el.get("credit"): self.credit_bits.append(el["credit"])
         elif k == "sticker":
             src = f"assets/stickers/{el['emoji'].lower()}.svg" if el.get("emoji") else el["src"]
-            sx, sy = layout.prop_xy(el["x"], el["y"], el.get("size", 240), el.get("size", 240), el)
-            self.body.append(self.Q.sticker(el["id"], src, sx, sy, size=el.get("size", 240), rot=el.get("rot", 0), z=el.get("z", 60)))
+            ps = layout.prop_size(el.get("size", 240)); sx, sy = layout.prop_xy(el["x"], el["y"], ps, ps, el)
+            self.body.append(self.Q.sticker(el["id"], src, sx, sy, size=ps, rot=el.get("rot", 0), z=el.get("z", 60)))
             if el.get("credit"): self.credit_bits.append(el["credit"])
         elif k == "rig": self.body.append(props.rig_html(el))                                                            # animated prop (engine/props.py)
         elif k == "character":
-            r = el.get("size", 200) / 2; cx, cy = layout.prop_xy(el["x"] - r, el["y"] - r, 2 * r, 2 * r, el)     # characters are centre-anchored
-            self.body.append(self.Q.character(el["id"], el["flag"], face=el.get("face", "happy"), x=cx + r, y=cy + r, size=el.get("size", 200), rot=el.get("rot", 0), z=el.get("z", 62)))
+            ps = layout.prop_size(el.get("size", 200)); r = ps / 2; cx, cy = layout.prop_xy(el["x"] - r, el["y"] - r, ps, ps, el)     # characters are centre-anchored
+            self.body.append(self.Q.character(el["id"], el["flag"], face=el.get("face", "happy"), x=cx + r, y=cy + r, size=ps, rot=el.get("rot", 0), z=el.get("z", 62)))
         elif k in ("counter", "bars", "compare", "callouts", "strip", "split", "erase"):
             args = {kk: vv for kk, vv in el.items() if kk not in ("id", "type", "z", "x_wide", "y_wide", "w_wide", "h_wide")}
             if layout.WIDE and k != "callouts":                                                          # charts move to the info column

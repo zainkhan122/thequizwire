@@ -31,7 +31,8 @@ import naming  # noqa: E402
 W, H, FPS = 1920, 1080, 30
 FONTS = {"lilita": REPO / "fonts/LilitaOne-Regular.ttf", "oswald": REPO / "fonts/Oswald.ttf", "anton": REPO / "fonts/Anton-Regular.ttf"}
 INK, CREAM, YELLOW = "#141414", "#FFF6E5", "#FFD400"
-INTRO_S, BUMPER_S, OUTRO_S = 2.4, 1.4, 6.0
+INTRO_S, BUMPER_S, OUTRO_S = 2.4, 1.0, 6.0
+CTA_TAIL, FADE = 0.25, 0.3                      # each question ends CTA_TAIL s into its Short CTA scene ("follow us" belongs to the Short), with a FADE-s fade
 
 
 def ffmpeg():
@@ -123,14 +124,12 @@ def card_intro(path, series, title, n, channel):
     im.save(path, quality=95)
 
 
-def card_bumper(path, series, i, n, difficulty, question):
+def card_bumper(path, series, i, n, difficulty, question=None):
+    """Number + difficulty only — the episode itself asks the question (owner 2026-11-29: showing it here made it 'blink' twice)."""
     im, d = _base(series["color"])
-    f = _font("lilita", 190); _stroke_text(d, (96, 300), f"QUESTION {i}", f, YELLOW, 8)
-    d.text((96 + d.textlength(f"QUESTION {i}", font=f) + 40, 390), f"/ {n}", font=_font("lilita", 96), fill=CREAM)
-    d.text((96, 540), (difficulty or "").upper(), font=_font("oswald", 56), fill=series["color"])
-    fq = _font("oswald", 48); lines = _wrap(d, question, fq, W - 192)[:2]
-    y = 640
-    for ln in lines: d.text((96, y), ln, font=fq, fill=(200, 200, 200)); y += 60
+    f = _font("lilita", 210); _stroke_text(d, (96, 360), f"QUESTION {i}", f, YELLOW, 8)
+    d.text((96 + d.textlength(f"QUESTION {i}", font=f) + 40, 460), f"/ {n}", font=_font("lilita", 100), fill=CREAM)
+    d.text((100, 620), (difficulty or "").upper(), font=_font("oswald", 60), fill=series["color"])
     _logo(im, W - 96 - 120, 84, 120)
     im.save(path, quality=95)
 
@@ -172,6 +171,18 @@ def thumbnail(path, series, title, n, cover=None):
 
 
 # ---------------------------------------------------------------- sources
+def cut_point(ep, src, full):
+    """Seconds to keep of an episode: up to CTA_TAIL s into the Short's CTA scene, read from the real timeline shipped next to the
+    render (<STEM>.timeline.json — render.yml `wide` stage). Falls back to the repo timeline only if it is not an estimate."""
+    for cand in (src.parent / (naming.stem(ep) + ".timeline.json"), ep / "timeline.json"):
+        if not cand.exists(): continue
+        T = json.loads(cand.read_text())
+        if cand == ep / "timeline.json" and T.get("estimated"): continue
+        cta = [sc for sc in T.get("scenes", []) if sc.get("role") == "cta"]
+        if cta: return min(full, float(cta[0]["start"]) + CTA_TAIL), f"cta@{cta[0]['start']:.2f}s ({cand.name})"
+    return full, "no timeline — kept whole (CTA included)"
+
+
 def find_video(ep, videos, spec, fetch):
     stem = naming.stem(ep)
     cands = [ep / "out/final_wide.mp4"] + [Path(v) / f"{stem}.wide.mp4" for v in videos]
@@ -214,15 +225,15 @@ def build(a):
     for i, ep in enumerate(eps, 1):
         E = json.loads((ep / "episode.json").read_text())
         src, where = find_video(ep, a.videos, spec, a.fetch)
-        d = duration(ff, src)
+        full = duration(ff, src); d, how = cut_point(ep, src, full)
         if first_cover is None:   # thumbnail backdrop: a story-beat frame (map/visual with only a caption), not the cover with the question baked in
             first_cover = work / "thumb_src.jpg"
             sh(ff, "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{d * 0.62:.2f}", "-i", src, "-frames:v", "1", "-q:v", "2", first_cover)
         q = E.get("quiz", {}).get("question") or E.get("title", "")
         card_bumper(work / f"b{i:02d}.jpg", series, i, n, E.get("difficulty", ""), q); still(work / f"b{i:02d}.jpg", BUMPER_S, work / f"b{i:02d}.mp4")
-        segments.append((f"bumper{i}", work / f"b{i:02d}.mp4", BUMPER_S)); segments.append((f"q{i}", src, d))
+        segments.append((f"bumper{i}", work / f"b{i:02d}.mp4", BUMPER_S)); segments.append((f"q{i}", src, d))   # d < full → trimmed in the concat graph
         sources.append({"n": i, "episode": str(ep.relative_to(REPO)) if ep.is_relative_to(REPO) else str(ep), "title": E.get("title"), "series_number": E.get("number"),
-                        "file": str(src), "from": where, "sha256_12": sha(src), "seconds": round(d, 2), "correct": E.get("quiz", {}).get("answer_line")})
+                        "file": str(src), "from": where, "sha256_12": sha(src), "seconds": round(d, 2), "full_seconds": round(full, 2), "cut": how, "correct": E.get("quiz", {}).get("answer_line")})
     card_outro(work / "outro.jpg", series, n, channel); still(work / "outro.jpg", OUTRO_S, work / "outro.mp4")
     segments.append(("outro", work / "outro.mp4", OUTRO_S))
 
@@ -235,10 +246,15 @@ def build(a):
     chapters.append((t - OUTRO_S, "Your score?")); total = t
 
     # one-pass concat (filter) — inputs have identical geometry but different encoders/GOPs; the filter never desyncs
-    inputs = []; fc = []
+    inputs = []; pre = []; fc = []
     for k, (name, path, d) in enumerate(segments):
-        inputs += ["-i", str(path)]; fc.append(f"[{k}:v:0][{k}:a:0]")
-    fc = "".join(fc) + f"concat=n={len(segments)}:v=1:a=1[v][a]"
+        inputs += ["-i", str(path)]
+        if name.startswith("q"):   # trim the Short's CTA and fade the last FADE s (video + audio) into the next bumper
+            pre.append(f"[{k}:v:0]trim=0:{d:.3f},setpts=PTS-STARTPTS,fade=t=out:st={max(0, d - FADE):.3f}:d={FADE}[v{k}];"
+                       f"[{k}:a:0]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(0, d - FADE):.3f}:d={FADE}[a{k}]")
+            fc.append(f"[v{k}][a{k}]")
+        else: fc.append(f"[{k}:v:0][{k}:a:0]")
+    fc = ";".join(pre + ["".join(fc) + f"concat=n={len(segments)}:v=1:a=1[v][a]"])
     final = out / f"{spec['slug']}.mp4"
     sh(ff, "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", *enc, "-movflags", "+faststart", final)
     got = duration(ff, final)

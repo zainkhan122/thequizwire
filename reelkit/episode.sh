@@ -107,6 +107,7 @@ has wide   && { log "wide 16:9 composition (QW_FORMAT=wide)"
     ffmpeg -hide_banner -loglevel error -y -ss "${COVER_AT:-1.3}" -i "$WB/render.mp4" -frames:v 1 -q:v 2 "$EP/out/cover_wide.jpg"
     AT="$(python3 -c "import json;T=json.load(open('$EP/timeline.json'));print(','.join(str(round(min(s['start']+(2.0 if s.get('role')=='reveal' else 0.8),T['total']-0.5),1)) for s in T['scenes']))")"
     (cd "$HF" && hyperframes snapshot --at "$AT" --no-end --timeout 30000 -o "$WB/snaps" >/dev/null 2>&1) || true
+    cp "$EP/timeline.json" "$EP/out/$(python3 "$REPO/reelkit/naming.py" stem "$EP").timeline.json"   # real scene times travel with the release (longform.py trims the Short's CTA at scenes[role=cta].start)
     ls -la "$EP/out/final_wide.mp4"
   else echo "  hyperframes not installed — wide composition built at $HF (render in CI)"; fi
   unset QW_FORMAT; }
