@@ -1,4 +1,4 @@
-# Channel stats — 2026-11-29T08:23Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-11-29T08:27Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +0 in 7 d · 19140 total
@@ -34,7 +34,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 
 ## twitter — 0 posts · metric — · buffer insights · 0/57 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 28/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 2360 units on 2026-11-29
+## YouTube API: 40/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 3020 units on 2026-11-29
 
 ## Every post
 
