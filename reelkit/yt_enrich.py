@@ -307,6 +307,16 @@ def age_minutes(p):
     except ValueError: return 0
 
 
+def enrich_rows(L):
+    """YouTube rows `run` works on: Buffer-published videos (state sent) AND direct uploads (post_id yt:…, state scheduled
+    until publishAt) — the latter were invisible before 11-28, so a scheduled Short premiered with no cover. Order: direct
+    uploads by soonest publishAt first (cover must be on before the premiere), then published videos newest first."""
+    rows = [p for p in L["posts"] if p["platform"] == "youtube" and (p.get("state") == "sent" or (p.get("state") == "scheduled" and str(p.get("post_id", "")).startswith("yt:")))]
+    sch = sorted([p for p in rows if p.get("state") == "scheduled"], key=lambda p: p.get("due_at") or "")
+    pub = sorted([p for p in rows if p.get("state") != "scheduled"], key=lambda p: p.get("sent_at") or p.get("due_at") or "", reverse=True)
+    return sch + pub
+
+
 def steps_for(p, A):
     """Which of thumb/series/channel/tags a row still needs. Legacy rows (v1 `enriched_at`) already have series playlist + tags."""
     if p.get("enriched_at") and not p.get("yt_series_item"):
@@ -441,9 +451,7 @@ def cmd_run(a):
     # Buffer-published videos (state sent) AND direct uploads (post_id yt:…, state scheduled until publishAt) — the latter were
     # invisible to `run` before 11-28, so a scheduled Short had no cover until it flipped to sent. Order: direct uploads by
     # soonest publishAt first (cover must be on before the premiere), then published videos newest first.
-    rows = [p for p in L["posts"] if p["platform"] == "youtube" and (p.get("state") == "sent" or (p.get("state") == "scheduled" and str(p.get("post_id", "")).startswith("yt:")))]
-    rows.sort(key=lambda p: (0, p.get("due_at") or "") if p.get("state") == "scheduled" else (1, "~" + (p.get("sent_at") or p.get("due_at") or "")))
-    rows = [p for p in rows if p.get("state") == "scheduled"] + sorted([p for p in rows if p.get("state") != "scheduled"], key=lambda p: p.get("sent_at") or p.get("due_at") or "", reverse=True)
+    rows = enrich_rows(L)
     todo = [(p, steps_for(p, A)) for p in rows]; todo = [(p, s) for p, s in todo if s]
     if not todo and not (ROOT / "dispatch/yt_merges.json").exists(): print("yt_enrich: nothing to do"); return
     est = sum(EST[s] for _, ss in todo for s in ss)
@@ -460,7 +468,7 @@ def cmd_run(a):
             except Budget as e: left.append(m); print(f"::notice::merge {m['src']}→{m['dst']} waits for quota ({e})"); left += [x for x in q if x is not m and x not in left]; break
             except Exception as e: print(f"::warning::merge {m['src']}→{m['dst']} failed: {str(e)[:200]}"); left.append(m)
         if not a.dry_run: (MQ.write_text(json.dumps(left, indent=1) + "\n") if left else MQ.unlink())
-        L = json.loads(LEDGER.read_text()); rows = [p for p in L["posts"] if p["platform"] == "youtube" and p.get("state") == "sent"]
+        L = json.loads(LEDGER.read_text()); rows = enrich_rows(L)
         todo = [(p, steps_for(p, A)) for p in rows]; todo = [(p, s) for p, s in todo if s]
     try:
         for p, steps in todo:
