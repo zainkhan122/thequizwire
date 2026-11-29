@@ -195,7 +195,7 @@ CSS = f"""
 .compare .ccol:not(:first-of-type) .cblock{{background:{CREAM}}}
 .compare .cbase{{position:absolute;left:0;height:4px;background:{CREAM}}}
 .compare .cval{{position:absolute;text-align:center;font-family:'Anton';font-size:48px;color:{SAND};visibility:hidden;opacity:0}}
-.compare .clab{{position:absolute;text-align:center;font-family:'Oswald';font-weight:500;font-size:32px;letter-spacing:.08em;text-transform:uppercase;color:{CREAM}}}
+.compare .clab{{position:absolute;text-align:center;font-family:'Oswald';font-weight:500;font-size:32px;letter-spacing:.08em;text-transform:uppercase;color:{CREAM};-webkit-text-stroke:3px #1b1b1b;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.8)}}   /* legible mid-animation over a cream block / light water (ep31 'Caspian' 1.3:1) */
 .split .spanel{{position:absolute;left:0;width:100%;height:47%;border-radius:22px;background:rgba(27,27,27,.86);padding:22px 26px;box-sizing:border-box;visibility:hidden;opacity:0}}
 .split .spanel.l{{top:0}} .split .spanel.r{{bottom:0}}
 .split .slab{{font-family:'Oswald';font-weight:600;font-size:34px;letter-spacing:.14em;color:#FFD400}}
