@@ -49,7 +49,8 @@ jobs:
           else:
               gh("issue", "edit", str(num), "-R", repo, "--body", body)
           # one comment per run only when something changed or it is the scheduled report — avoids 10 identical pings a day
-          last = json.loads(gh("issue", "view", str(num), "-R", repo, "--json", "comments", "-q", "{c: .comments[-1].body}") or "{}").get("c", "")
+          cs = json.loads(gh("issue", "view", str(num), "-R", repo, "--json", "comments")).get("comments") or []
+          last = (cs[-1].get("body") if cs else "") or ""
           changed = last.split("\n", 1)[0] != H["markdown"].split("\n", 1)[0]
           if trigger in ("schedule", "workflow_dispatch") or not H["ok"] and changed or changed and "ALL GOOD" in H["head"]:
               gh("issue", "comment", str(num), "-R", repo, "--body", body); print("commented")
