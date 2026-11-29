@@ -105,7 +105,7 @@ has wide   && { log "wide 16:9 composition (QW_FORMAT=wide)"
       -b:v "${MASTER_BITRATE:-10M}" -maxrate "${MASTER_MAXRATE:-12M}" -bufsize "${MASTER_BUFSIZE:-24M}" -pix_fmt yuv420p -profile:v high -level 4.2 \
       -r "$FPS" -g "$((FPS * 2))" -bf 2 -threads "${THREADS:-2}" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest "$EP/out/final_wide.mp4"
     ffmpeg -hide_banner -loglevel error -y -ss "${COVER_AT:-1.3}" -i "$WB/render.mp4" -frames:v 1 -q:v 2 "$EP/out/cover_wide.jpg"
-    AT="$(python3 -c "import json;T=json.load(open('$EP/timeline.json'));print(','.join(str(round(min(s['start']+0.8,T['total']-0.5),1)) for s in T['scenes']))")"
+    AT="$(python3 -c "import json;T=json.load(open('$EP/timeline.json'));print(','.join(str(round(min(s['start']+(2.0 if s.get('role')=='reveal' else 0.8),T['total']-0.5),1)) for s in T['scenes']))")"
     (cd "$HF" && hyperframes snapshot --at "$AT" --no-end --timeout 30000 -o "$WB/snaps" >/dev/null 2>&1) || true
     ls -la "$EP/out/final_wide.mp4"
   else echo "  hyperframes not installed — wide composition built at $HF (render in CI)"; fi

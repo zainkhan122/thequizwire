@@ -74,6 +74,8 @@ class Scene:
         self.spec = {**spec}
         self.spec["w"], self.spec["h"] = box[2], box[3]
         self.spec["anchor"] = anchor or spec.get("anchor") or [box[2] / 2, box[3] * 0.5]
+        if layout.WIDE and self.spec.get("projection") != "orthographic" and "fitExtent" not in self.spec:
+            self.spec["fitExtent"] = layout.geo_fit_extent(self.spec["anchor"], self.spec.pop("fit_box_short", None))   # see layout.geo_fit_extent
         self.spec.setdefault("layers", [{"kind": "land"}, {"kind": "borders"}])
         self.sources = set(spec.get("sources", []))
         self.data, self.data_quality = self._load_data()

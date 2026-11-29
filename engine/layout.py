@@ -43,6 +43,20 @@ def geo_box(box=None, box_wide=None):
     return tuple(box) if box else (0, 0, SW, 1180)
 
 
+def geo_fit_extent(anchor, box=None):
+    """Wide only: the base projection is fitted into a short-sized box (the episode's vertical map box, default 1080×1180) centred on
+    the camera anchor, so k/lonlat cameras authored for the vertical format frame the same ground at the same scale.
+    (A full 1920×1080 fit zoomed landscape regions ~1.7× closer and pushed the subject off to the frame edge.)"""
+    if not WIDE: return None
+    _, _, fw, fh = geo_box_short(box)
+    ax, ay = anchor
+    return [[ax - fw / 2, ay - fh / 2], [ax + fw / 2, ay + fh / 2]]
+
+
+def geo_box_short(box=None):
+    return tuple(box) if box else (0, 0, SW, 1180)
+
+
 def geo_anchor(anchor=None, anchor_wide=None):
     if WIDE: return list(anchor_wide) if anchor_wide else list(MAP_ANCHOR_WIDE)
     return list(anchor) if anchor else None

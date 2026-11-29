@@ -66,7 +66,7 @@
     const proj = (PROJ[spec.projection] || PROJ.equalEarth)();
     if (spec.parallels && proj.parallels) proj.parallels(spec.parallels);
     const fit = spec.fit || { type: "world" };
-    const extent = [[pad, pad], [W - pad, H - pad]];
+    const extent = spec.fitExtent ? [[spec.fitExtent[0][0] + pad, spec.fitExtent[0][1] + pad], [spec.fitExtent[1][0] - pad, spec.fitExtent[1][1] - pad]] : [[pad, pad], [W - pad, H - pad]];
     if (spec.projection === "orthographic") {
       proj.rotate(spec.rotate || [0, 0, 0]).translate([W / 2, H / 2]).scale(spec.scale || Math.min(W, H) / 2 - pad);
     } else if (fit.type === "bbox") {

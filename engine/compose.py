@@ -98,6 +98,7 @@ class Composer:
                             {"type": "Feature", "id": d["id"], "properties": {k: d[k] for k in ("name", "controller", "claimants") if k in d}, "geometry": d["geometry"]}
                             for d in spec["disputed"] if d.get("geometry")]}}}
             box = layout.geo_box(st.get("box"), st.get("box_wide"))
+            if layout.WIDE and st.get("box"): spec = {**spec, "fit_box_short": st["box"]}
             sc = self.G.scene(st["scene"], spec, box=box, z=0, anchor=layout.geo_anchor(st.get("anchor"), st.get("anchor_wide")))
             self.stages[st["id"]] = sc
             self.clip(st["id"], t0, t1, sc.html(), z=z)
