@@ -91,7 +91,7 @@ def wide_css():
 .v3 .scrim-top{top:0;left:0;width:1120px;height:1080px;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.35) 78%,rgba(0,0,0,0) 100%)}
 .v3 .scrim-bot{top:760px;height:320px;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)}
 .v3 .bug{left:80px;top:44px;font-size:28px}
-.v3 .hook3{left:80px;top:140px;width:880px;text-align:left;font-size:92px;line-height:1.02}
+.v3 .hook3{left:80px;top:140px;width:900px;text-align:left;font-size:92px;line-height:1.02}
 .v3 .hook3.m{font-size:80px} .v3 .hook3.s{font-size:68px}
 .v3 .pills{left:80px;top:480px;width:720px;height:400px}
 .v3 .pill{width:720px;height:116px;font-size:54px;gap:22px;padding:0 28px 0 20px}
