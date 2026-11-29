@@ -29,7 +29,8 @@ from pathlib import Path
 ENGINE = Path(__file__).resolve().parent
 REPO = ENGINE.parent
 sys.path.insert(0, str(ENGINE))
-import fx, geo, quiz, charts, story, props  # noqa: E402
+import fx, geo, quiz, charts, story, props, layout  # noqa: E402
+W, H = layout.W, layout.H
 
 FONTS = ["Anton-Regular.ttf", "Oswald.ttf", "DMSerifDisplay-Regular.ttf", "DMSerifDisplay-Italic.ttf", "SpecialElite-Regular.ttf", "LilitaOne-Regular.ttf"]
 INK, CREAM, SEA = "#0B1620", "#EFE6D2", "#0F2A3A"
@@ -96,8 +97,8 @@ class Composer:
                         "geo": {**spec.get("geo", {}), "disputed": {"type": "FeatureCollection", "features": [
                             {"type": "Feature", "id": d["id"], "properties": {k: d[k] for k in ("name", "controller", "claimants") if k in d}, "geometry": d["geometry"]}
                             for d in spec["disputed"] if d.get("geometry")]}}}
-            box = tuple(st.get("box", (0, 0, 1080, 1180)))
-            sc = self.G.scene(st["scene"], spec, box=box, z=0, anchor=st.get("anchor"))
+            box = layout.geo_box(st.get("box"), st.get("box_wide"))
+            sc = self.G.scene(st["scene"], spec, box=box, z=0, anchor=layout.geo_anchor(st.get("anchor"), st.get("anchor_wide")))
             self.stages[st["id"]] = sc
             self.clip(st["id"], t0, t1, sc.html(), z=z)
         elif kind == "chart":
@@ -112,7 +113,7 @@ class Composer:
                 self.J(f"tl.fromTo('#{st['id']}_kb',{{scale:{a}}},{{scale:{b},duration:{f(t1 - t0)},ease:'none',immediateRender:false}},{f(t0)});")
             if st.get("credit"): self.credit_bits.append(st["credit"])
         elif kind == "color":
-            self.clip(st["id"], t0, t1, "", z=z, style=f"position:absolute;left:0;top:0;width:1080px;height:1920px;background:{st.get('color', SEA)}")
+            self.clip(st["id"], t0, t1, "", z=z, style=f"position:absolute;left:0;top:0;width:{W}px;height:{H}px;background:{st.get('color', SEA)}")
         else:
             raise ValueError(f"stage {st['id']}: unknown type {kind}")
 
@@ -125,17 +126,30 @@ class Composer:
             if getattr(self, "v3", False): self.body.append(self.Q.fact3(el["id"], el["text"], kicker=el.get("kicker", ""), y=el.get("y", 1250)))
             else: self.body.append(self.Q.fact(el["id"], el["text"], y=el.get("y", 1230), kicker=el.get("kicker", "")))
         elif k == "photo":
-            self.body.append(self.Q.photo(el["id"], f"assets/photos/{el['id']}.jpg", el["x"], el["y"], w=el.get("w", 560), h=el.get("h", 420), caption=el.get("caption", ""), credit="", rot=el.get("rot", 0), z=el.get("z", 58)))
+            px, py = layout.prop_xy(el["x"], el["y"], el.get("w", 560), el.get("h", 420), el)
+            self.body.append(self.Q.photo(el["id"], f"assets/photos/{el['id']}.jpg", px, py, w=el.get("w", 560), h=el.get("h", 420), caption=el.get("caption", ""), credit="", rot=el.get("rot", 0), z=el.get("z", 58)))
             if el.get("credit"): self.credit_bits.append(el["credit"])
         elif k == "sticker":
             src = f"assets/stickers/{el['emoji'].lower()}.svg" if el.get("emoji") else el["src"]
-            self.body.append(self.Q.sticker(el["id"], src, el["x"], el["y"], size=el.get("size", 240), rot=el.get("rot", 0), z=el.get("z", 60)))
+            sx, sy = layout.prop_xy(el["x"], el["y"], el.get("size", 240), el.get("size", 240), el)
+            self.body.append(self.Q.sticker(el["id"], src, sx, sy, size=el.get("size", 240), rot=el.get("rot", 0), z=el.get("z", 60)))
             if el.get("credit"): self.credit_bits.append(el["credit"])
         elif k == "rig": self.body.append(props.rig_html(el))                                                            # animated prop (engine/props.py)
         elif k == "character":
-            self.body.append(self.Q.character(el["id"], el["flag"], face=el.get("face", "happy"), x=el["x"], y=el["y"], size=el.get("size", 200), rot=el.get("rot", 0), z=el.get("z", 62)))
+            r = el.get("size", 200) / 2; cx, cy = layout.prop_xy(el["x"] - r, el["y"] - r, 2 * r, 2 * r, el)     # characters are centre-anchored
+            self.body.append(self.Q.character(el["id"], el["flag"], face=el.get("face", "happy"), x=cx + r, y=cy + r, size=el.get("size", 200), rot=el.get("rot", 0), z=el.get("z", 62)))
         elif k in ("counter", "bars", "compare", "callouts", "strip", "split", "erase"):
-            args = {kk: vv for kk, vv in el.items() if kk not in ("id", "type", "z")}
+            args = {kk: vv for kk, vv in el.items() if kk not in ("id", "type", "z", "x_wide", "y_wide", "w_wide", "h_wide")}
+            if layout.WIDE and k != "callouts":                                                          # charts move to the info column
+                d = {"bars": (60, 300, 900, None), "counter": (60, 520, 960, None), "split": (60, 310, 620, 540), "erase": (0, 560, 1080, 420), "compare": (60, 320, 960, None), "strip": (60, 900, 960, None)}[k]
+                hk = "h" if k in ("split", "erase") else None
+                x, y, w, h = layout.chart_box(args.get("x", d[0]), args.get("y", d[1]), args.get("w", d[2]), args.get(hk, d[3]) if hk else None, el)
+                if k != "erase": args["x"] = x; args["w"] = w
+                args["y"] = y
+                if hk and h is not None: args[hk] = h
+                if k == "compare": args["max_h"] = min(args.get("max_h", 700), layout.H - y - 180)
+            elif layout.WIDE:
+                args["x"], args["y"], args["w"], args["h"] = layout.STAGE_X0, 70, layout.STAGE_X1 - layout.STAGE_X0, round(args.get("h", 940) * (layout.STAGE_X1 - layout.STAGE_X0) / args.get("w", 1080))
             if k in ("bars", "compare"): args["rows" if k == "bars" else "items"] = [tuple(r) for r in args.pop("rows" if k == "bars" else "items")]
             if k == "callouts": args["points"] = [tuple(p) for p in args["points"]]
             html = getattr(self.CH, k)(el["id"], **args)
@@ -277,6 +291,7 @@ class Composer:
         (hf / "fonts").mkdir(exist_ok=True)
         for fn in FONTS: shutil.copy(REPO / "fonts" / fn, hf / "fonts" / fn)
         shutil.copy(ENGINE / "vendor" / "gsap.min.js", hf / "gsap.min.js")
+        KB = layout.kb_frame()
         css = f"""
 @font-face{{font-family:'Oswald';src:url('fonts/Oswald.ttf');font-weight:200 700}}
 @font-face{{font-family:'Anton';src:url('fonts/Anton-Regular.ttf')}}
@@ -285,28 +300,28 @@ class Composer:
 @font-face{{font-family:'Elite';src:url('fonts/SpecialElite-Regular.ttf')}}
 @font-face{{font-family:'Lilita';src:url('fonts/LilitaOne-Regular.ttf')}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-html,body{{width:1080px;height:1920px;overflow:hidden;background:{INK}}}
-#root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:{INK};color:{CREAM}}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{INK}}}
+#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{INK};color:{CREAM}}}
 .clipin{{position:absolute;left:0;top:0;width:100%;height:100%}}
-.clip{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}}
-.kb{{position:absolute;left:-108px;top:-201px;width:1296px;height:2322px;transform-origin:50% 50%}}
-.kb img{{position:absolute;left:0;top:0;width:1296px;height:2322px;object-fit:cover}}
-{fx.CSS}{geo.CSS}{quiz.CSS}{charts.CSS}{story.CSS}{props.CSS}
+.clip{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}}
+.kb{{position:absolute;left:{KB[0]}px;top:{KB[1]}px;width:{KB[2]}px;height:{KB[3]}px;transform-origin:50% 50%}}
+.kb img{{position:absolute;left:0;top:0;width:{KB[2]}px;height:{KB[3]}px;object-fit:cover}}
+{fx.CSS}{geo.CSS}{quiz.CSS}{charts.CSS}{story.CSS}{props.CSS}{layout.wide_css()}
 """
         title = f"{self.series['name']} #{self.E.get('number', '')}: {self.E['title']}"
         audio = f'<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{f(self.TOTAL)}" data-track-index="9"></audio>' if (hf / "assets" / "mix.wav").exists() else ""
         doc = f"""<!doctype html>
-<html lang="en" data-resolution="portrait">
+<html lang="en" data-resolution="{layout.RESOLUTION}">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, height=1920" />
+<meta name="viewport" content="width={W}, height={H}" />
 <title>{quiz.esc(title)}</title>
 <script src="gsap.min.js"></script>
 {geo.head_scripts()}
 <style>{css}</style>
 </head>
 <body>
-<div id="root" class="{"v3" if getattr(self, "v3", False) else ""}" data-composition-id="main" data-start="0" data-duration="{f(self.TOTAL)}" data-width="1080" data-height="1920">
+<div id="root" class="{"v3" if getattr(self, "v3", False) else ""}" data-composition-id="main" data-start="0" data-duration="{f(self.TOTAL)}" data-width="{W}" data-height="{H}">
 {audio}
 {chr(10).join(self.body)}
 </div>
@@ -322,7 +337,7 @@ tl.seek(0);
 """
         (hf / "index.html").write_text(doc)
         (hf / "hyperframes.json").write_text('{\n  "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",\n  "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},\n  "media": {"autoProxy": false}\n}\n')
-        (hf / "meta.json").write_text(json.dumps({"id": self.E["id"], "name": title, "estimated_timeline": bool(self.TL.get("estimated"))}) + "\n")
+        (hf / "meta.json").write_text(json.dumps({"id": self.E["id"], "name": title, "estimated_timeline": bool(self.TL.get("estimated")), "format": layout.FMT, "width": W, "height": H}) + "\n")
         (hf / "package.json").write_text(json.dumps({"name": self.E["id"], "private": True, "type": "module",
                                                       "scripts": {"check": "npx --yes hyperframes@0.8.137 check", "render": "npx --yes hyperframes@0.8.137 render"}}, indent=2) + "\n")
         return {"index_kb": len(doc) // 1024, "ops": len(self.js), "stages": len(self.stages), "total": self.TOTAL, "estimated": bool(self.TL.get("estimated")), "captions": getattr(self, "caption_count", 0)}

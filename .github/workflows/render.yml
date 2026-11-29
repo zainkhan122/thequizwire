@@ -26,6 +26,10 @@ on:
         description: 'After a successful render, queue the episode on Buffer (YouTube · Instagram · Facebook)'
         type: boolean
         default: false
+      wide:
+        description: 'Also render the native 16:9 version (final_wide.mp4, for long-form compilations)'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -114,6 +118,7 @@ jobs:
         run: |
           set -o pipefail
           bash reelkit/episode.sh "${{ matrix.ep }}" 2>&1 | tee "$RUNNER_TEMP/pipeline.log"
+          if [ "${{ inputs.wide }}" = "true" ]; then bash reelkit/episode.sh "${{ matrix.ep }}" wide 2>&1 | tee -a "$RUNNER_TEMP/pipeline.log" || echo "::warning::wide render failed — vertical master unaffected"; fi
       - name: Gate failures → summary
         if: failure()
         run: |
@@ -130,10 +135,21 @@ jobs:
           # takes + word times generated on the runner go back to the media release so a re-render is byte-identical
           python3 reelkit/media.py push "$EP" --include 'vo/*' || echo "::warning::media push skipped" 
           FILES="$EP/out/$STEM.mp4 $EP/out/$STEM.jpg $(ls $EP/out/*.json | tr '\n' ' ')"   # every gate report travels with the release
+          [ -f "$EP/out/final_wide.mp4" ] && { cp "$EP/out/final_wide.mp4" "$EP/out/$STEM.wide.mp4"; cp "$EP/out/cover_wide.jpg" "$EP/out/$STEM.wide.jpg"; FILES="$FILES $EP/out/$STEM.wide.mp4 $EP/out/$STEM.wide.jpg"; }
           NOTES=(); [ -f "$EP/POST_KIT.md" ] && { FILES="$FILES $EP/POST_KIT.md"; NOTES=(--notes-file "$EP/POST_KIT.md"); }
           python3 reelkit/media.py publish "$TAG" $FILES --title "$TITLE (render #${{ github.run_number }})" "${NOTES[@]}"
           echo "### $TITLE → release \`$TAG\` · \`$STEM.mp4\`" >> "$GITHUB_STEP_SUMMARY"
           cat "$EP/out/qa.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: inputs.wide
+        with:
+          name: wide-${{ strategy.job-index }}
+          path: |
+            ~/.cache/build/*/wide/snaps
+            ~/.cache/build/*/wide/hf/index.html
+            series/*/*/out/cover_wide.jpg
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -141,6 +157,8 @@ jobs:
           path: |
             ~/.cache/build/*/snaps
             ~/.cache/build/*/hf/index.html
+            ~/.cache/build/*/wide/snaps
+            ~/.cache/build/*/wide/hf/index.html
             ~/.cache/build/pipeline.log
           if-no-files-found: ignore
           retention-days: 5

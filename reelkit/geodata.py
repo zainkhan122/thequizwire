@@ -16,7 +16,7 @@ Sources (all public domain, credit "Natural Earth" on screen):
   world-atlas 2.0.2 (TopoJSON of Natural Earth 1:110m/50m/10m) via jsDelivr, fallback npm tarball
   Natural Earth 10m admin-0 disputed areas + disputed boundary lines (GeoJSON from nvkelso/natural-earth-vector)
 """
-import argparse, json, os, re, sys, time, urllib.request
+import os, argparse, json, os, re, sys, time, urllib.request
 from pathlib import Path
 
 CACHE = Path(os.environ.get("GEODATA_CACHE", Path.home() / ".cache/geodata"))
@@ -327,8 +327,9 @@ def prep(ep: Path, out: Path, fixtures=None, quiet=False):
                     for b in json.loads((ep / "visuals.json").read_text()).get("beats", []):
                         a = b.get("args") or {}
                         if b.get("do") in ("geo.cam_set", "geo.cam_to") and a.get("lonlat") and a.get("k"): cams.append((float(a["k"]), a["lonlat"]))
+                VW, VH = (1920, 1080) if os.environ.get("QW_FORMAT", "short") == "wide" else (1080, 1920)   # engine/layout.py formats
                 for k, (lon, lat) in cams:
-                    hw = 540 / (ppd * k) * 1.12; hh = 960 * _m.cos(_m.radians(min(abs(lat), 80))) / (ppd * k) * 1.12
+                    hw = (VW / 2) / (ppd * k) * 1.12; hh = (VH / 2) * _m.cos(_m.radians(min(abs(lat), 80))) / (ppd * k) * 1.12
                     fb = [min(fb[0], lon - hw), min(fb[1], lat - hh), max(fb[2], lon + hw), max(fb[3], lat + hh)]
                 fb = [max(-180, fb[0]), max(-82, fb[1]), min(180, fb[2]), min(82, fb[3])]
                 if fb != list(far["bbox"]) and not quiet: print(f"  · {sid}: far bbox grown to cover every camera → {[round(v, 1) for v in fb]}")
@@ -345,7 +346,8 @@ def prep(ep: Path, out: Path, fixtures=None, quiet=False):
                 lon, lat = nr["lonlat"]; kk = float(nr["k"]); padf = float(nr.get("pad", 1.35))
                 ppd = spec.get("w", 1080) / max(bb[2] - bb[0], 1e-6)
                 import math as _m2
-                hw = 540 / (ppd * kk) * padf; hh = 960 * _m2.cos(_m2.radians(min(abs(lat), 80))) / (ppd * kk) * padf
+                VW, VH = (1920, 1080) if os.environ.get("QW_FORMAT", "short") == "wide" else (1080, 1920)
+                hw = (VW / 2) / (ppd * kk) * padf; hh = (VH / 2) * _m2.cos(_m2.radians(min(abs(lat), 80))) / (ppd * kk) * padf
                 nb = [lon - hw, lat - hh, lon + hw, lat + hh]
                 nmeta = _bm.stitch(nb, int(1080 * padf * 1.6), out / f"{sid}_basemap_near{j}.jpg", bm.get("layer", "bluemarble"))   # the patch spans pad × one viewport width on screen (not k × the fit): 1.6 biases pick_zoom one level sharper. (2026-11-20: k × 1080 oversampled 4×, 18-Mpx JPEGs → Chromium re-decoded every frame, 7 s/frame)
                 near_out.append({"src": f"{sid}_basemap_near{j}.jpg", **{k: nmeta[k] for k in ("scale", "translate", "size", "zoom")}})

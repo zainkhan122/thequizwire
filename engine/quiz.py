@@ -21,6 +21,7 @@ Text goes in `tu` units so factcheck/textqa see every word. The card and its chi
 data-layout-allow-caption-zone (they ARE the band) and data-tq-dwell="off" where the copy is deliberately brief.
 """
 import html
+import layout
 
 SEA, LAND, SAND, RED, CREAM, INK = "#0F2A3A", "#1D3A4A", "#E3A72F", "#C8102E", "#EFE6D2", "#0B1620"
 RED_ON_DARK = "#FF4D4D"
@@ -410,7 +411,7 @@ class Quiz:
     OUTRO_SOCIAL = (("facebook", "#1877F2"), ("instagram", "#E1306C"), ("x", "#111111"), ("threads", "#101010"))
 
     def outro3(self, headline="DID YOU GET IT?", url="thequizwire.com"):
-        soc = "".join(f'<div class="o-soc" id="o_s{i}" style="left:{196 + i * 180}px;background:{col}"{ALLOW}{CAPZ}><img src="assets/brand/{n}.svg" alt=""></div>'
+        soc = "".join(f'<div class="o-soc" id="o_s{i}" style="left:{196 + (420 if layout.WIDE else 0) + i * 180}px;background:{col}"{ALLOW}{CAPZ}><img src="assets/brand/{n}.svg" alt=""></div>'
                       for i, (n, col) in enumerate(self.OUTRO_SOCIAL))
         return (f'<div id="o_dim" class="o-dim"></div>'
                 f'<div id="outro" class="outro3" data-fc="skip"{ALLOW}{CAPZ}>'

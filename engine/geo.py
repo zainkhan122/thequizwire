@@ -20,6 +20,7 @@ sandbox preview never blocks on a download (the fallback is flagged in meta so g
 Rules honoured: one paused timeline; fromTo has immediateRender:false; hidden elements get autoAlpha; no Date/random.
 """
 import json, html, shutil, re
+import layout
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
@@ -230,9 +231,9 @@ class Scene:
         sel = f"{self.id}_{layer}_{rid}"; ox, oy = offset
         self.G.J("{const o={p:0},el=document.getElementById('%s');let path=document.getElementById('%s');if(path&&path.tagName==='g')path=path.querySelector('path:last-child');"
                  "const put=()=>{if(!path||!el||!path.getPointAtLength||!path.getScreenCTM)return;const L=path.getTotalLength();if(!L)return;const pt=path.getPointAtLength(o.p*L).matrixTransform(path.getScreenCTM());"
-                 "const st=el.closest('.stage3')||document.body,r=st.getBoundingClientRect(),sx=1080/r.width,sy=1920/r.height;"
+                 "const st=el.closest('.stage3')||document.body,r=st.getBoundingClientRect(),sx=%d/r.width,sy=%d/r.height;"
                  "el.style.left=((pt.x-r.left)*sx-el.offsetWidth/2+%d)+'px';el.style.top=((pt.y-r.top)*sy-el.offsetHeight/2+%d)+'px';};"
-                 "tl.to(o,{p:1,duration:%s,ease:'%s',onStart:put,onUpdate:put},%s);}" % (sid, sel, ox, oy, f(t1 - t0), ease, f(t0)))
+                 "tl.to(o,{p:1,duration:%s,ease:'%s',onStart:put,onUpdate:put},%s);}" % (sid, sel, layout.W, layout.H, ox, oy, f(t1 - t0), ease, f(t0)))
 
     def rise(self, t, fid, eid, layer="highlight", dur=0.7, lift=0):
         """P2 device: a photo / sticker / character RISES out of a map feature — bottom-centre of #eid is placed on the feature's
@@ -240,9 +241,9 @@ class Scene:
         self.G.J("{const el=document.getElementById('%s');const put=()=>{const g=document.getElementById('%s_%s_%s');if(!el||!g||!g.getBBox||!g.getScreenCTM)return;"
                  "const bb=g.getBBox();const pt=new DOMPoint(bb.x+bb.width/2,bb.y+bb.height/2).matrixTransform(g.getScreenCTM());"
                  "const st=el.closest('.stage3')||document.body,r=st.getBoundingClientRect();"
-                 "el.style.left=((pt.x-r.left)*1080/r.width-el.offsetWidth/2)+'px';el.style.top=((pt.y-r.top)*1920/r.height-el.offsetHeight-%d)+'px';};"
+                 "el.style.left=((pt.x-r.left)*%d/r.width-el.offsetWidth/2)+'px';el.style.top=((pt.y-r.top)*%d/r.height-el.offsetHeight-%d)+'px';};"
                  "tl.call(put,[],%s);tl.fromTo(el,{autoAlpha:0,scaleY:0.05,scaleX:0.6,transformOrigin:'50%% 100%%'},{autoAlpha:1,scaleY:1,scaleX:1,duration:%s,ease:'back.out(1.7)',immediateRender:false},%s);}"
-                 % (eid, self.id, layer, fid, lift, f(t), f(dur), f(t + 0.02)))
+                 % (eid, self.id, layer, fid, layout.W, layout.H, lift, f(t), f(dur), f(t + 0.02)))
 
     def disputed_out(self, t, did, dur=0.3):
         """Fade a disputed outline and its policy plate (use before the outro / when the camera leaves the border)."""

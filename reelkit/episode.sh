@@ -27,7 +27,7 @@ STAGES="${*:-pull tts words trim plan voice geo score assets build static quizli
 _st=""; for _w in $STAGES; do [ "$_w" = lint ] && _w=check
   if [ "$_w" = preflight ]; then _w="plan geo score build static quizlint geolint facts provenance"; command -v hyperframes >/dev/null 2>&1 && _w="$_w check layout" || _w="$_w placelint"; fi
   _st="$_st $_w"; done; STAGES=" $_st "
-KNOWN="pull tts words trim plan voice geo score assets build static quizlint geolint facts provenance planlint placelint check textqa layout snap render encode qa"
+KNOWN="pull tts words trim plan voice geo score assets build static quizlint geolint facts provenance planlint placelint check textqa layout snap render encode qa wide"
 for _w in $STAGES; do [[ " $KNOWN " == *" $_w "* ]] || { echo "episode.sh: unknown stage '$_w' (known: $KNOWN)" >&2; exit 2; }; done
 FPS="${FPS:-30}"; CRF="${CRF:-18}"; WORKERS="${WORKERS:-auto}"; REL=""; [ "${RELEASE:-0}" = 1 ] && REL="--release"
 export HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1 DO_NOT_TRACK=1 HYPERFRAMES_SKIP_SKILLS=1
@@ -85,4 +85,29 @@ has encode && { log "upload master (H.264 High 4.2, ${MASTER_BITRATE:-10M} targe
     -r "$FPS" -g "$((FPS * 2))" -bf 2 -threads "${THREADS:-2}" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest "$EP/out/final.mp4"
   ffmpeg -hide_banner -loglevel error -y -ss "${COVER_AT:-1.3}" -i "$BUILD/render.mp4" -frames:v 1 -q:v 2 "$EP/out/cover.jpg"; ls -la "$EP/out"; }
 has qa     && { log "QA"; python3 "$REPO/reelkit/qa.py" "$EP/out/final.mp4" --words "$EP/timeline.json" --report "$EP/out/qa.json"; }
+# wide = the same episode (voice, timeline, mix) composed natively at 1920×1080 for long-form YouTube (engine/layout.py, owner 2026-11-29).
+# Runs AFTER the vertical master passed every gate: re-preps map data for the wide viewport, re-composes, renders and encodes
+# $EP/out/final_wide.mp4 (+ cover_wide.jpg). Layout/text gates are the vertical ones for now (the copy is identical).
+has wide   && { log "wide 16:9 composition (QW_FORMAT=wide)"
+  WB="$BUILD/wide"; mkdir -p "$WB"; cp "$BUILD/mix.wav" "$WB/mix.wav" 2>/dev/null || true
+  export QW_FORMAT=wide BUILD="$WB" HF="$WB/hf"
+  if [ -f "$EP/geo.json" ]; then python3 "$REPO/reelkit/geodata.py" prep "$EP" --out "$WB/geo" ${GEO_FIXTURE:+--fixture "$GEO_FIXTURE"}; fi
+  python3 "$REPO/reelkit/stickers.py" prep "$EP" "$WB"; python3 "$REPO/reelkit/brand.py" prep "$EP" "$WB"; python3 "$REPO/reelkit/photos.py" prep "$EP" "$WB"
+  if [ -f "$EP/clips.json" ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('$EP/clips.json'))['clips'] else 1)"; then python3 "$REPO/reelkit/clips.py" prep "$EP" "$HF"; fi
+  [ -f "$EP/make_assets.py" ] && python3 "$EP/make_assets.py" "$HF" || true
+  if [ -f "$EP/build.py" ]; then python3 "$EP/build.py" "$HF"; else python3 "$REPO/engine/compose.py" "$EP" "$HF"; fi
+  mkdir -p "$HF/assets"; cp "$WB/mix.wav" "$HF/assets/mix.wav" 2>/dev/null || true
+  ! grep -q 'id="mix"' "$HF/index.html" && { if [ -f "$EP/build.py" ]; then python3 "$EP/build.py" "$HF"; else python3 "$REPO/engine/compose.py" "$EP" "$HF" >/dev/null; fi; } || true
+  node "$REPO/reelkit/hfstatic.mjs" "$HF"
+  if command -v hyperframes >/dev/null 2>&1; then
+    (cd "$HF" && hyperframes render -f "$FPS" -w "$WORKERS" --crf "$CRF" -o "$WB/render.mp4" 2>&1 | grep -vE "@hf-progress|Render:trace|^\s+█" | tail -8)
+    ffmpeg -hide_banner -loglevel error -y -i "$WB/render.mp4" -i "$WB/mix.wav" -map 0:v -map 1:a -c:v libx264 -preset "${PRESET:-faster}" \
+      -b:v "${MASTER_BITRATE:-10M}" -maxrate "${MASTER_MAXRATE:-12M}" -bufsize "${MASTER_BUFSIZE:-24M}" -pix_fmt yuv420p -profile:v high -level 4.2 \
+      -r "$FPS" -g "$((FPS * 2))" -bf 2 -threads "${THREADS:-2}" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest "$EP/out/final_wide.mp4"
+    ffmpeg -hide_banner -loglevel error -y -ss "${COVER_AT:-1.3}" -i "$WB/render.mp4" -frames:v 1 -q:v 2 "$EP/out/cover_wide.jpg"
+    AT="$(python3 -c "import json;T=json.load(open('$EP/timeline.json'));print(','.join(str(round(min(s['start']+0.8,T['total']-0.5),1)) for s in T['scenes']))")"
+    (cd "$HF" && hyperframes snapshot --at "$AT" --no-end --timeout 30000 -o "$WB/snaps" >/dev/null 2>&1) || true
+    ls -la "$EP/out/final_wide.mp4"
+  else echo "  hyperframes not installed — wide composition built at $HF (render in CI)"; fi
+  unset QW_FORMAT; }
 log "done → $EP/out"
