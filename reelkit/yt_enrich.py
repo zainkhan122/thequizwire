@@ -301,7 +301,7 @@ def resolve_video_id(yt, p, uploads_cache):
 
 
 def age_minutes(p):
-    t = p.get("sent_at") or p.get("due_at")
+    t = (p.get("created_at") if str(p.get("post_id", "")).startswith("yt:") else None) or p.get("sent_at") or p.get("due_at")   # direct uploads: age since upload, not since the future publishAt
     if not t: return 0
     try: return (datetime.now(timezone.utc) - datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 60
     except ValueError: return 0
@@ -438,7 +438,12 @@ def cmd_run(a):
     c = cfg(); A = c["youtube_api"]; L = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": []}
     cid, sec, rt = creds(required=False); offline = a.dry_run and not (cid and sec and rt)
     if offline: print("yt_enrich: no YT_* secrets — offline plan only")
-    rows = [p for p in L["posts"] if p["platform"] == "youtube" and p.get("state") == "sent"]
+    # Buffer-published videos (state sent) AND direct uploads (post_id yt:…, state scheduled until publishAt) — the latter were
+    # invisible to `run` before 11-28, so a scheduled Short had no cover until it flipped to sent. Order: direct uploads by
+    # soonest publishAt first (cover must be on before the premiere), then published videos newest first.
+    rows = [p for p in L["posts"] if p["platform"] == "youtube" and (p.get("state") == "sent" or (p.get("state") == "scheduled" and str(p.get("post_id", "")).startswith("yt:")))]
+    rows.sort(key=lambda p: (0, p.get("due_at") or "") if p.get("state") == "scheduled" else (1, "~" + (p.get("sent_at") or p.get("due_at") or "")))
+    rows = [p for p in rows if p.get("state") == "scheduled"] + sorted([p for p in rows if p.get("state") != "scheduled"], key=lambda p: p.get("sent_at") or p.get("due_at") or "", reverse=True)
     todo = [(p, steps_for(p, A)) for p in rows]; todo = [(p, s) for p, s in todo if s]
     if not todo and not (ROOT / "dispatch/yt_merges.json").exists(): print("yt_enrich: nothing to do"); return
     est = sum(EST[s] for _, ss in todo for s in ss)
