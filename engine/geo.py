@@ -116,7 +116,12 @@ class Scene:
                         for x, y in arc_pts(ai): lo.append(x); la.append(y)
         if not lo: return None
         # drop far-flung specks (French Guiana-style exclaves): keep the 2–98 % spread of the points
-        lo.sort(); n = len(lo); i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
+        lo.sort(); n = len(lo)
+        gaps = [(lo[i + 1] - lo[i], i) for i in range(n - 1)] + [(lo[0] + 360 - lo[-1], n - 1)]
+        g, gi = max(gaps)                                                                 # the widest empty longitude gap: the feature lives in its complement
+        if gi < n - 1 and g > 60:                                                          # antimeridian straddler (Russia, Fiji, USA w/ Aleutians): bbox continues past 180°
+            lo = lo[gi + 1:] + [x + 360 for x in lo[:gi + 1]]
+        i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
         return [lo[i0], min(la), lo[i1], max(la)]                                      # latitude keeps the full extent (Canada's Arctic islands were cropped at the top)
 
     def _base_scale(self):
@@ -137,7 +142,8 @@ class Scene:
         hit = []
         for x0, y0, x1, y1 in self._hl:                                                        # the highlight layer(s) the camera is aimed at (20 % + 3° margin)
             mx, my = 0.2 * (x1 - x0) + 3, 0.2 * (y1 - y0) + 3
-            if x0 - mx <= lonlat[0] <= x1 + mx and y0 - my <= lonlat[1] <= y1 + my: hit.append(((x1 - x0) * (y1 - y0), [x0, y0, x1, y1]))
+            lon = lonlat[0] + 360 if lonlat[0] < x0 - mx and lonlat[0] + 360 <= x1 + mx else lonlat[0]   # bboxes may run past 180° (antimeridian straddlers)
+            if x0 - mx <= lon <= x1 + mx and y0 - my <= lonlat[1] <= y1 + my: hit.append(((x1 - x0) * (y1 - y0), [x0, y0, x1, y1]))
         if not hit: return None
         if len(hit) > 1:                                                                       # aimed between subject and rival (comparison shot): frame the pair
             x0, y0 = min(b[1][0] for b in hit), min(b[1][1] for b in hit); x1, y1 = max(b[1][2] for b in hit), max(b[1][3] for b in hit)
@@ -145,10 +151,17 @@ class Scene:
         w1 = s * math.radians(x1 - x0); h1 = s * (_merc(y1) - _merc(y0))                   # subject size at k = 1
         if w1 <= 0 or h1 <= 0: return None
         k_fit = min(layout.SUBJ_MAX_W / w1, layout.SUBJ_MAX_H / h1)
+        rk = getattr(self, "reveal_k", None) or k
+        if len(hit) == 1:
+            if k > 1.5 * k_fit and k > 1.4 * rk: return k * layout.K_WIDE, None          # a detail zoom inside the subject (Great Bear Lake, Meroë): keep the authored aim
+            if k < 0.95 * rk:                                                            # authored wider than the reveal (route to Giza, neighbour context): keep that relation
+                rn = max(rk * layout.K_SUBJECT_MIN, min(rk * layout.K_SUBJECT_WIDE, k_fit))
+                return k * rn / rk, None
         kn = max(k * layout.K_SUBJECT_MIN, min(k * layout.K_SUBJECT_WIDE, k_fit))     # tall subjects (Sweden, Canada) back off until they fit the 1080-px height
         centre = None
         if k * layout.K_SUBJECT_WIDE >= k_fit:                                           # the subject fills its area: it is the shot → centre it on the map anchor
-            centre = [(x0 + x1) / 2, math.degrees(2 * math.atan(math.exp((_merc(y0) + _merc(y1)) / 2)) - math.pi / 2)]   # (authored lonlat offsets framed it under a tall title)
+            cx = (x0 + x1) / 2; cx = cx - 360 if cx > 180 else cx
+            centre = [cx, math.degrees(2 * math.atan(math.exp((_merc(y0) + _merc(y1)) / 2)) - math.pi / 2)]   # (authored lonlat offsets framed it under a tall title)
         return kn, centre
 
     # ---------------------------------------------------------------- data

@@ -108,6 +108,8 @@ class Composer:
             self.stages[st["id"]] = sc
             rv = next((x for x in self.TL["scenes"] if x.get("role") == "reveal"), None)
             sc.reveal_t = rv["start"] if rv else 0.0                           # wide: subject-aware cameras only from the reveal on (hook/options keep the authored, non-spoiling framing)
+            rc = next((b for b in self.V.get("beats", []) if b.get("do") == "geo.cam_to" and rv and str(b.get("at", "")).startswith(rv["id"]) and "k" in b.get("args", {})), None)
+            sc.reveal_k = float(rc["args"]["k"]) if rc else None               # the authored reveal zoom: shots authored wider than it are context shots and scale with it
             self.clip(st["id"], t0, t1, sc.html(), z=z)
         elif kind == "chart":
             html = getattr(self.CH, st["chart"])(st["id"], **st.get("args", {}))
