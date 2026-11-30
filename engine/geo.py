@@ -233,7 +233,8 @@ class Scene:
         bm = (self.data or {}).get("basemap") if isinstance(self.data, dict) else None
         s = self._base_scale()
         if not (bm and bm.get("scale") and s): return None
-        return layout.RASTER_MAG * float(bm["scale"]) / s
+        sc = max([float(bm["scale"])] + [float(n["scale"]) for n in bm.get("near") or [] if n.get("scale")])   # a near patch under the deep shots lifts the budget
+        return layout.RASTER_MAG * sc / s
 
     def _k_floor_wide(self):
         """Smallest k at which the 1920-px frame spans ≤ 360° of longitude (mercator/bbox scenes only; else 0)."""
