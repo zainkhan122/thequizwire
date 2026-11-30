@@ -227,7 +227,12 @@
         `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="url(#${did}_g)" filter="url(#${did}_sh)"></circle>${craters}` +
         `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="${(r * 0.014).toFixed(2)}"></circle></g>`;
     }).join("");
-    el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${svgLayers}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
+    // world-wide mercator scenes (fit spans ≥ 300° of longitude): the vector layers repeat one world to each side like the far raster, so a camera
+    // anchored on the Pacific (ep23) shows the Japan arc of the Ring of Fire on the left instead of a gap. <use> clones follow every tween on the originals.
+    const fb = spec.fit && spec.fit.bbox, worldWide = spec.projection === "mercator" && fb && (fb[2] - fb[0]) >= 300;
+    const ww = worldWide ? 2 * Math.PI * C.proj.scale() : 0;
+    const vec = worldWide ? `<g id="${id}_vec">${svgLayers}</g><use href="#${id}_vec" transform="translate(${-ww} 0)"></use><use href="#${id}_vec" transform="translate(${ww} 0)"></use>` : svgLayers;
+    el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${vec}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
     const ui = el.querySelector(".geo-ui");
     const html = [];
     for (const p of C.pins) html.push(`<div class="geo-pin ${p.cls || ""}${p.side === "left" ? " left" : ""}" id="${id}_pin_${p.id}" style="visibility:hidden;opacity:0" data-layout-allow-overlap="true"><div class="ping" id="${id}_ping_${p.id}"></div><div class="pinhead"></div>${p.label ? `<div class="pinlabel tu" data-tq-safe="off" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">${esc(p.label)}</div>` : ""}</div>`);

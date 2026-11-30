@@ -116,14 +116,14 @@ def wide_css():
 .v3 .scrim-top{top:0;left:0;width:1040px;height:1080px;background:linear-gradient(90deg,rgba(0,0,0,.50) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,0) 100%)}   /* light backing for the column only — the map stays visible edge to edge (owner 2026-11-30) */
 .v3 .scrim-bot{top:760px;height:320px;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)}
 .v3 .bug{left:80px;top:44px;font-size:28px}
-.v3 .hook3{left:80px;top:140px;width:900px;text-align:left;font-size:92px;line-height:1.02}
-.v3 .hook3.m{font-size:80px} .v3 .hook3.s{font-size:68px}
-.v3 .pills{left:80px;top:480px;width:720px;height:400px}
+.v3 .hook3{left:80px;top:140px;width:900px;text-align:left;font-size:82px;line-height:1.02}   /* ≤ 3 lines above the pills even with a long word (ep31 "LANDLOCKED" wrapped to 4 at 92px and ran under option A) */
+.v3 .hook3.m{font-size:72px} .v3 .hook3.s{font-size:62px}
+.v3 .pills{left:80px;top:500px;width:720px;height:400px}
 .v3 .pill{width:720px;height:116px;font-size:54px;gap:22px;padding:0 28px 0 20px}
 .v3 .pill:nth-child(1){top:0} .v3 .pill:nth-child(2){top:140px} .v3 .pill:nth-child(3){top:280px}
 .v3 .pill .let{flex:0 0 66px;width:66px;height:66px;line-height:66px;font-size:40px}
 .v3 .pill .pflag{flex:0 0 76px;width:76px;height:76px} .v3 .pill .pemo{flex:0 0 72px;width:72px;height:72px}
-.v3 .ring3{left:840px;top:580px;width:200px;height:200px}
+.v3 .ring3{left:840px;top:600px;width:200px;height:200px}
 .v3 .tease3{left:80px;top:900px;width:720px;text-align:left;font-size:32px}
 .v3 .banner3{left:80px;top:170px;width:860px;text-align:left;font-size:124px}
 .v3 .banner3.m{font-size:100px} .v3 .banner3.s{font-size:80px}

@@ -67,6 +67,17 @@ class Geo:
         return " · ".join(sorted(srcs, key=lambda x: (x != "Natural Earth", x)))
 
 
+def _coords(g):
+    """Flat list of [lon, lat] from any GeoJSON geometry."""
+    t = g.get("type"); c = g.get("coordinates", [])
+    if t == "Point": return [c]
+    if t in ("LineString", "MultiPoint"): return list(c)
+    if t in ("MultiLineString", "Polygon"): return [p for r in c for p in r]
+    if t == "MultiPolygon": return [p for poly in c for r in poly for p in r]
+    if t == "GeometryCollection": return [p for gg in g.get("geometries", []) for p in _coords(gg)]
+    return []
+
+
 def _merc(lat):
     return math.log(math.tan(math.pi / 4 + math.radians(max(-85, min(85, lat))) / 2))
 
@@ -91,8 +102,14 @@ class Scene:
         """lon/lat bboxes, one per highlight layer, decoded from the shipped topology; None when unknown."""
         groups = [[str(i) for i in ly.get("ids", [])] for ly in self.spec.get("layers", []) if ly.get("kind") == "highlight" and ly.get("ids")]
         topo = (self.data or {}).get("topo") if isinstance(self.data, dict) else None
-        if not groups or not topo: return None
-        return [b for b in (self._ids_bbox(topo, set(g)) for g in groups) if b]
+        out = [b for b in (self._ids_bbox(topo, set(g)) for g in groups) if b] if (groups and topo) else []
+        if not out:                                                              # no highlight polygon: a drawn route (the Amazon) is the subject instead
+            for ly in self.spec.get("layers", []):
+                if ly.get("kind") != "route" or not ly.get("geojson"): continue
+                pts = [c for ft in ly["geojson"].get("features", []) for c in _coords(ft.get("geometry") or {})]
+                b = [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)] if pts else None
+                if b and b[2] - b[0] < 90 and b[3] - b[1] < 60: out.append(b)   # a river, not an ocean-wide ring (the Pacific tsunami arcs stay on the authored cameras)
+        return out or None
 
     def _ids_bbox(self, topo, ids):
         tr = topo.get("transform"); arcs = topo["arcs"]
