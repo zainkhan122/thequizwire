@@ -32,7 +32,8 @@ W, H, FPS = 1920, 1080, 30
 FONTS = {"lilita": REPO / "fonts/LilitaOne-Regular.ttf", "oswald": REPO / "fonts/Oswald.ttf", "anton": REPO / "fonts/Anton-Regular.ttf"}
 INK, CREAM, YELLOW = "#141414", "#FFF6E5", "#FFD400"
 INTRO_S, BUMPER_S, OUTRO_S = 2.4, 1.0, 6.0
-CTA_TAIL, FADE = 0.25, 0.3                      # each question ends CTA_TAIL s into its Short CTA scene ("follow us" belongs to the Short), with a FADE-s fade
+CTA_TAIL, FADE = 0.25, 0.3                      # each question ends CTA_TAIL s into its Short CTA scene ("follow us" belongs to the Short), with a FADE-s fade.
+                                                # Wide renders are already cut by compose (layout.CTA_HOLD_WIDE = 0.6 s): this trims the last 0.35 s of map hold, nothing else.
 
 
 def ffmpeg():
