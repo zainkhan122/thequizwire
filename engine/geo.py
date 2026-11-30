@@ -206,10 +206,11 @@ class Scene:
         return layout.W / (ppd * 356.0)
 
     # ---------------------------------------------------------------- camera
-    def _cam_vars(self, k=None, lonlat=None, bbox=None, xy=None, lon=None, lat=None, ease="power2.inOut", dur=0.0, fit_pad=None):
+    def _cam_vars(self, k=None, lonlat=None, bbox=None, xy=None, lon=None, lat=None, ease="power2.inOut", dur=0.0, fit_pad=None, t0=None):
         v = {"duration": round(dur, 3), "ease": ease}
         if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic":
-            ks = self._k_subject_wide(k, lonlat) if k >= 0.8 else None # subject shots zoom closer (see _k_subject_wide); world shots keep the authored ground
+            after_reveal = t0 is None or t0 >= getattr(self, "reveal_t", 0.0) - 0.01
+            ks = self._k_subject_wide(k, lonlat) if after_reveal else None   # subject shots zoom closer / re-centre (see _k_subject_wide); pre-reveal shots keep the authored ground
             if ks: k, lonlat = ks[0], ks[1] or lonlat
             else: k = k * layout.K_WIDE                                  # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
             k = round(max(k, self._k_floor_wide()), 4)                   # and never wider than the world: hook zoom-outs authored for a 1080-px frame left black beyond ±180°
@@ -224,13 +225,13 @@ class Scene:
 
     def cam_set(self, t, **kw):
         """Instant camera state at time t (use at scene start)."""
-        self.G.J(f"tl.set(GeoRT.cam('{self.id}'), GeoRT.camTarget('{self.id}', {self._cam_vars(dur=0, **kw)}), {f(t)});")
+        self.G.J(f"tl.set(GeoRT.cam('{self.id}'), GeoRT.camTarget('{self.id}', {self._cam_vars(dur=0, t0=t, **kw)}), {f(t)});")
         if t <= 0.001:                                                           # frame 0: a paused timeline seeked to 0 never renders a set() placed AT 0 →
-            self.G.J(f"GeoRT.setCam('{self.id}', {self._cam_vars(dur=0, **kw)});")   # the first frame showed the fitted view (k=1) then popped (2026-11-20)
+            self.G.J(f"GeoRT.setCam('{self.id}', {self._cam_vars(dur=0, t0=t, **kw)});")   # the first frame showed the fitted view (k=1) then popped (2026-11-20)
 
     def cam_to(self, t0, t1, **kw):
         """Smooth camera move t0->t1 (k = zoom factor about the anchor; lonlat|bbox|xy = focus). Globe: lonlat rotates to it."""
-        self.G.J(f"tl.to(GeoRT.cam('{self.id}'), GeoRT.camTarget('{self.id}', {self._cam_vars(dur=t1 - t0, **kw)}), {f(t0)});")
+        self.G.J(f"tl.to(GeoRT.cam('{self.id}'), GeoRT.camTarget('{self.id}', {self._cam_vars(dur=t1 - t0, t0=t0, **kw)}), {f(t0)});")
 
     def spin(self, t0, t1, lon, lat=None, k=None, ease="power1.inOut"):
         """Globe rotation (orthographic): bring lon/lat (degrees) to the centre."""

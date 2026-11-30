@@ -106,6 +106,8 @@ class Composer:
             if layout.WIDE and st.get("box"): spec = {**spec, "fit_box_short": st["box"]}
             sc = self.G.scene(st["scene"], spec, box=box, z=0, anchor=layout.geo_anchor(st.get("anchor"), st.get("anchor_wide")))
             self.stages[st["id"]] = sc
+            rv = next((x for x in self.TL["scenes"] if x.get("role") == "reveal"), None)
+            sc.reveal_t = rv["start"] if rv else 0.0                           # wide: subject-aware cameras only from the reveal on (hook/options keep the authored, non-spoiling framing)
             self.clip(st["id"], t0, t1, sc.html(), z=z)
         elif kind == "chart":
             html = getattr(self.CH, st["chart"])(st["id"], **st.get("args", {}))
