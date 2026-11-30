@@ -228,6 +228,13 @@ class Scene:
                 f'<script type="application/json" id="{data_id}">{_inline_json(self.data)}</script>'
                 f'<script>GeoRT.mount("{self.id}", JSON.parse(document.getElementById("{spec_id}").textContent), JSON.parse(document.getElementById("{data_id}").textContent));</script>')
 
+    def _k_raster_cap(self):
+        """Wide: the camera k at which the sharp basemap raster is magnified RASTER_MAG× (None without raster metadata, e.g. local previews)."""
+        bm = (self.data or {}).get("basemap") if isinstance(self.data, dict) else None
+        s = self._base_scale()
+        if not (bm and bm.get("scale") and s): return None
+        return layout.RASTER_MAG * float(bm["scale"]) / s
+
     def _k_floor_wide(self):
         """Smallest k at which the 1920-px frame spans ≤ 360° of longitude (mercator/bbox scenes only; else 0)."""
         fit = self.spec.get("fit") or {}
@@ -242,8 +249,12 @@ class Scene:
         v = {"duration": round(dur, 3), "ease": ease}
         if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic":
             after_reveal = t0 is None or t0 >= getattr(self, "reveal_t", 0.0) - 0.01
+            kw = k * layout.K_WIDE
             ks = self._k_subject_wide(k, lonlat) if after_reveal else None   # subject shots zoom closer / re-centre (see _k_subject_wide); pre-reveal shots keep the authored ground
-            if ks: k, lonlat = ks[0], ks[1] or lonlat
+            if ks:
+                k, lonlat = ks[0], ks[1] or lonlat
+                cap = self._k_raster_cap()                               # ...but never magnify the stitched raster past ~2.6× its pixels (Venezuela at 6.6× read as a blur)
+                if cap: k = max(min(k, cap), min(ks[0], kw))              # (never below the plain wide k)
             else: k = k * layout.K_WIDE                                  # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
             k = round(max(k, self._k_floor_wide()), 4)                   # and never wider than the world: hook zoom-outs authored for a 1080-px frame left black beyond ±180°
         if k is not None: v["k"] = k
