@@ -93,7 +93,7 @@
   },
   "geo/main.json": {
    "by": "reelkit/geodata.py",
-   "bytes": 106643,
+   "bytes": 106641,
    "credit": "Natural Earth",
    "kind": "data",
    "licence": "PD",
@@ -102,12 +102,12 @@
   },
   "geo/main_basemap.jpg": {
    "by": "reelkit/basemap.py",
-   "bytes": 742315,
+   "bytes": 895161,
    "credit": "NASA Blue Marble",
    "kind": "image",
    "licence": "PD-USGov",
    "provider": "NASA GIBS",
-   "source": "BlueMarble_ShadedRelief_Bathymetry z3 (72 tiles)"
+   "source": "BlueMarble_ShadedRelief_Bathymetry z3 (96 tiles)"
   },
   "geo/main_basemap_far.jpg": {
    "by": "reelkit/basemap.py",

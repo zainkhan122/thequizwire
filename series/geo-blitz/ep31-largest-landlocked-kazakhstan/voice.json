@@ -109,7 +109,7 @@
    "energy": 3,
    "pause_after": 0.5,
    "direction": "tighten on the launch site; a rocket sticker on 'space'; the Baikonur pin on 'satellite' with the BAIKONUR card; the Kazakh flag-ball grins on 'steppes' as Kazakhstan pulses; the pin leaves at the end",
-   "text": "Yet the road to space starts here. The first satellite and the first cosmonaut lifted off from a pad on these steppes.",
+   "text": "Yet the road to space starts here. The first satellite and the first cosmonaut were launched from a pad on these steppes.",
    "cues": {
     "space": "space",
     "satellite": "satellite",

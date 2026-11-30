@@ -19,7 +19,7 @@ sandbox preview never blocks on a download (the fallback is flagged in meta so g
 
 Rules honoured: one paused timeline; fromTo has immediateRender:false; hidden elements get autoAlpha; no Date/random.
 """
-import json, html, shutil, re
+import json, math, html, shutil, re
 import layout
 from pathlib import Path
 
@@ -67,6 +67,10 @@ class Geo:
         return " · ".join(sorted(srcs, key=lambda x: (x != "Natural Earth", x)))
 
 
+def _merc(lat):
+    return math.log(math.tan(math.pi / 4 + math.radians(max(-85, min(85, lat))) / 2))
+
+
 class Scene:
     def __init__(self, G, sid, spec, box, z, anchor):
         self.G, self.sid, self.box, self.z = G, sid, box, z
@@ -80,6 +84,70 @@ class Scene:
         self.sources = set(spec.get("sources", []))
         self.data, self.data_quality = self._load_data()
         self._lengths = {}
+        self._hl = self._subject_bbox() if layout.WIDE else None
+
+    # ---------------------------------------------------------------- wide: subject-aware zoom
+    def _subject_bbox(self):
+        """lon/lat bboxes, one per highlight layer, decoded from the shipped topology; None when unknown."""
+        groups = [[str(i) for i in ly.get("ids", [])] for ly in self.spec.get("layers", []) if ly.get("kind") == "highlight" and ly.get("ids")]
+        topo = (self.data or {}).get("topo") if isinstance(self.data, dict) else None
+        if not groups or not topo: return None
+        return [b for b in (self._ids_bbox(topo, set(g)) for g in groups) if b]
+
+    def _ids_bbox(self, topo, ids):
+        tr = topo.get("transform"); arcs = topo["arcs"]
+        def arc_pts(i):
+            a = arcs[~i if i < 0 else i]; x = y = 0; out = []
+            for d in a:
+                if tr: x += d[0]; y += d[1]; out.append((x * tr["scale"][0] + tr["translate"][0], y * tr["scale"][1] + tr["translate"][1]))
+                else: out.append((d[0], d[1]))
+            return out
+        def rings(g):
+            if g["type"] == "Polygon": return [r for r in g["arcs"]]
+            if g["type"] == "MultiPolygon": return [r for poly in g["arcs"] for r in poly]
+            if g["type"] == "GeometryCollection": return [r for gg in g["geometries"] for r in rings(gg)]
+            return []
+        lo, la = [], []
+        for obj in topo["objects"].values():
+            for g in obj.get("geometries", []):
+                if str(g.get("id")) not in ids: continue
+                for ring in rings(g):
+                    for ai in ring:
+                        for x, y in arc_pts(ai): lo.append(x); la.append(y)
+        if not lo: return None
+        # drop far-flung specks (French Guiana-style exclaves): keep the 2–98 % spread of the points
+        lo.sort(); la.sort(); n = len(lo); i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
+        return [lo[i0], la[i0], lo[i1], la[i1]]
+
+    def _base_scale(self):
+        """Mercator scale (px per radian) of the fitted base projection at k = 1, mirroring d3's fitExtent on the fit bbox."""
+        fit = self.spec.get("fit") or {}
+        if self.spec.get("projection") != "mercator" or fit.get("type") != "bbox": return None
+        fe = self.spec.get("fitExtent"); pad = self.spec.get("padding", 40)
+        fw = (fe[1][0] - fe[0][0] - 2 * pad) if fe else (self.spec["w"] - 2 * pad)
+        fh = (fe[1][1] - fe[0][1] - 2 * pad) if fe else (self.spec["h"] - 2 * pad)
+        x0, y0, x1, y1 = fit["bbox"]; dx = math.radians(x1 - x0); dy = _merc(y1) - _merc(y0)
+        return min(fw / max(dx, 1e-9), fh / max(dy, 1e-9))
+
+    def _k_subject_wide(self, k, lonlat):
+        """Wide only: a camera aimed at the highlight subject zooms in up to K_SUBJECT_WIDE× the authored k (the subject keeps the pixel size it
+        had on a phone-wide frame otherwise), capped so the subject still fits the map area right of the column (≤ SUBJ_MAX_W × SUBJ_MAX_H px)."""
+        s = self._base_scale()
+        if not (self._hl and s and lonlat): return None
+        hit = []
+        for x0, y0, x1, y1 in self._hl:                                                        # the highlight layer the camera is aimed at (smallest wins)
+            mx, my = 0.4 * (x1 - x0) + 3, 0.4 * (y1 - y0) + 3
+            if x0 - mx <= lonlat[0] <= x1 + mx and y0 - my <= lonlat[1] <= y1 + my: hit.append(((x1 - x0) * (y1 - y0), [x0, y0, x1, y1]))
+        if not hit: return None
+        x0, y0, x1, y1 = min(hit)[1]
+        w1 = s * math.radians(x1 - x0); h1 = s * (_merc(y1) - _merc(y0))                   # subject size at k = 1
+        if w1 <= 0 or h1 <= 0: return None
+        k_fit = min(layout.SUBJ_MAX_W / w1, layout.SUBJ_MAX_H / h1)
+        kn = max(k * layout.K_SUBJECT_MIN, min(k * layout.K_SUBJECT_WIDE, k_fit))     # tall subjects (Sweden, Canada) back off until they fit the 1080-px height
+        centre = None
+        if k * layout.K_SUBJECT_WIDE >= k_fit:                                           # the subject fills its area: it is the shot → centre it on the map anchor
+            centre = [(x0 + x1) / 2, math.degrees(2 * math.atan(math.exp((_merc(y0) + _merc(y1)) / 2)) - math.pi / 2)]   # (authored lonlat offsets framed it under a tall title)
+        return kn, centre
 
     # ---------------------------------------------------------------- data
     def _load_data(self):
@@ -139,7 +207,9 @@ class Scene:
     def _cam_vars(self, k=None, lonlat=None, bbox=None, xy=None, lon=None, lat=None, ease="power2.inOut", dur=0.0, fit_pad=None):
         v = {"duration": round(dur, 3), "ease": ease}
         if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic":
-            k = k * layout.K_WIDE                                        # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
+            ks = self._k_subject_wide(k, lonlat) if k >= 0.8 else None # subject shots zoom closer (see _k_subject_wide); world shots keep the authored ground
+            if ks: k, lonlat = ks[0], ks[1] or lonlat
+            else: k = k * layout.K_WIDE                                  # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
             k = round(max(k, self._k_floor_wide()), 4)                   # and never wider than the world: hook zoom-outs authored for a 1080-px frame left black beyond ±180°
         if k is not None: v["k"] = k
         if lonlat is not None: v["lonlat"] = lonlat

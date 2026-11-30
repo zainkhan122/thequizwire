@@ -28,9 +28,12 @@ RESOLUTION = "landscape" if WIDE else "portrait"
 # wide zones
 COL_X, COL_W = 80, 860                                # info column
 STAGE_X0, STAGE_X1 = 1000, 1860                       # where floating props (stickers / characters / photos) live over the map
-MAP_ANCHOR_WIDE = [1260, 560]
+MAP_ANCHOR_WIDE = [1400, 560]
 CTA_HOLD_WIDE = 0.6                                   # seconds of the CTA scene kept in wide (the reveal visual settles; no outro UI)
-K_WIDE = 0.92                                         # zoom factor applied to authored flat-map k in wide (frame is 1080 tall, the short map box 1180–1920)                         # camera focus right of centre so the subject is not under the info column
+K_WIDE = 0.92
+K_SUBJECT_WIDE = 1.8                                  # cameras aimed at the highlight subject zoom up to 1.8× the authored k (same pixels on a 1920 canvas read half-size)
+K_SUBJECT_MIN = 0.55                                  # ...and may back off to 0.55× when the subject is taller than the frame
+SUBJ_MAX_W, SUBJ_MAX_H = 640, 720                     # ...but the subject must still fit the map area right of the overlay column                                         # zoom factor applied to authored flat-map k in wide (frame is 1080 tall, the short map box 1180–1920)                         # camera focus right of centre so the subject is not under the info column
 
 
 def kb_frame():
