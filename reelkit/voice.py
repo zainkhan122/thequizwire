@@ -103,6 +103,8 @@ def syllables(text: str) -> int:
 
 SPELL = {  # UK → US so a British script and whisper's American output compare equal (units + common words only)
     "kilometre": "kilometer", "kilometres": "kilometers", "metre": "meter", "metres": "meters", "litre": "liter",
+    "km": "kilometers", "kilometer": "kilometers", "kilometres.": "kilometers",                                # whisper abbreviates spoken units after a number ("6400 km") — same word, not a skip
+
     "litres": "liters", "centre": "center", "centres": "centers", "colour": "color", "colours": "colors",
     "coloured": "colored", "harbour": "harbor", "harbours": "harbors", "neighbour": "neighbor", "neighbours": "neighbors",
     "neighbouring": "neighboring", "honour": "honor", "favourite": "favorite", "grey": "gray", "theatre": "theater",
