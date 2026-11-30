@@ -235,7 +235,8 @@
     const ww = worldWide ? 2 * Math.PI * C.proj.scale() : 0;
     const vec = worldWide ? `<g id="${id}_vec">${storyLayers}</g>` : storyLayers;
     el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${svgLayers}${vec}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
-    if (worldWide) {                                                           // real DOM copies, not <use>: the renderer did not style <use> shadow trees (black fills, ep23).
+    // real DOM copies, not <use>: the renderer did not style <use> shadow trees (black fills, ep23)
+    if (worldWide && typeof MutationObserver === "function" && typeof document.createElementNS === "function") try {   // (hfstatic's stub DOM has neither: skipped there)
       const src = el.querySelector("#" + CSS.escape(id + "_vec")), cam = src.parentNode, SYNC = ["style", "d", "class", "stroke-dasharray", "stroke-dashoffset", "transform", "opacity", "data-cx", "data-cy"];
       const copies = [-ww, ww].map(dx => {
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("transform", `translate(${dx} 0)`); g.setAttribute("class", "geo-wrap");
@@ -251,7 +252,7 @@
           for (const t of twins) { const n = t[i]; if (!n) continue; if (v == null) n.removeAttribute(m.attributeName); else n.setAttribute(m.attributeName, v); }
         }
       }).observe(src, { attributes: true, subtree: true, attributeFilter: SYNC });
-    }
+    } catch (e) { console.warn("geo world-wrap skipped", e); }
     const ui = el.querySelector(".geo-ui");
     const html = [];
     for (const p of C.pins) html.push(`<div class="geo-pin ${p.cls || ""}${p.side === "left" ? " left" : ""}" id="${id}_pin_${p.id}" style="visibility:hidden;opacity:0" data-layout-allow-overlap="true"><div class="ping" id="${id}_ping_${p.id}"></div><div class="pinhead"></div>${p.label ? `<div class="pinlabel tu" data-tq-safe="off" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">${esc(p.label)}</div>` : ""}</div>`);
