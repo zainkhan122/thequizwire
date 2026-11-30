@@ -139,7 +139,9 @@ class Scene:
         if gi < n - 1 and g > 60:                                                          # antimeridian straddler (Russia, Fiji, USA w/ Aleutians): bbox continues past 180°
             lo = lo[gi + 1:] + [x + 360 for x in lo[:gi + 1]]
         i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
-        return [lo[i0], min(la), lo[i1], max(la)]                                      # latitude keeps the full extent (Canada's Arctic islands were cropped at the top)
+        y0, y1 = min(la), max(la)
+        if y0 < 60 < 74 < y1: y1 = 74.0                                                   # a big northern country (Canada, Russia): the High Arctic islands are sparse specks in
+        return [lo[i0], y0, lo[i1], y1]                                                   # mercator and dragged the framing centre north (ep21 mainland sat at the bottom)
 
     def _base_scale(self):
         """Mercator scale (px per radian) of the fitted base projection at k = 1, mirroring d3's fitExtent on the fit bbox."""

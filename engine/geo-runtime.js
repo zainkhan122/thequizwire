@@ -179,9 +179,11 @@
       return `<g id="${pid}" class="${p.cls.trim()}" data-cx="${L.centroid[0].toFixed(1)}" data-cy="${L.centroid[1].toFixed(1)}"><defs><clipPath id="${pid}_clip"><path d="${p.d}"></path></clipPath></defs>` +
              `<path class="lift-shadow" d="${p.d}" filter="url(#${id}_liftShadow)"></path>${body}<path class="lift-outline" d="${p.d}" vector-effect="non-scaling-stroke"></path></g>`;
     };
+    const isBase = p => /\b(g-land|g-sphere|g-grat|g-border)\b/.test(p.cls);   // ground layers (under the raster) vs. the story layers that must wrap with it
     const svgLayers = `<defs><filter id="${id}_liftShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.6"></feDropShadow></filter>` +
       `<radialGradient id="${id}_ocean" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#1e5a9c"></stop><stop offset="0.55" stop-color="#0c3366"></stop><stop offset="1" stop-color="#061a3a"></stop></radialGradient></defs>` +
-      C.paths.map(p => {
+      C.paths.filter(isBase).map(p => `<path id="${id}_${p.id}" class="${p.cls.trim()}" d="${p.d}" vector-effect="non-scaling-stroke"${p.sphere ? ` style="fill:url(#${id}_ocean)"` : ""}></path>`).join("");
+    const storyLayers = C.paths.filter(p => !isBase(p)).map(p => {
         if (p.lift) return liftMarkup(p);
         const pl = /\b(g-route|draw)\b/.test(p.cls) ? ' pathLength="1000"' : "", st = p.sphere ? ` style="fill:url(#${id}_ocean)"` : "";
         if (!/\bneon\b/.test(p.cls)) return `<path id="${id}_${p.id}" class="${p.cls.trim()}" d="${p.d}" vector-effect="non-scaling-stroke"${pl}${st}></path>`;
@@ -231,8 +233,8 @@
     // anchored on the Pacific (ep23) shows the Japan arc of the Ring of Fire on the left instead of a gap. <use> clones follow every tween on the originals.
     const fb = spec.fit && spec.fit.bbox, worldWide = spec.projection === "mercator" && fb && (fb[2] - fb[0]) >= 300;
     const ww = worldWide ? 2 * Math.PI * C.proj.scale() : 0;
-    const vec = worldWide ? `<g id="${id}_vec">${svgLayers}</g><use href="#${id}_vec" transform="translate(${-ww} 0)"></use><use href="#${id}_vec" transform="translate(${ww} 0)"></use>` : svgLayers;
-    el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${vec}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
+    const vec = worldWide ? `<g id="${id}_vec">${storyLayers}</g><use href="#${id}_vec" transform="translate(${-ww} 0)"></use><use href="#${id}_vec" transform="translate(${ww} 0)"></use>` : storyLayers;
+    el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${svgLayers}${vec}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
     const ui = el.querySelector(".geo-ui");
     const html = [];
     for (const p of C.pins) html.push(`<div class="geo-pin ${p.cls || ""}${p.side === "left" ? " left" : ""}" id="${id}_pin_${p.id}" style="visibility:hidden;opacity:0" data-layout-allow-overlap="true"><div class="ping" id="${id}_ping_${p.id}"></div><div class="pinhead"></div>${p.label ? `<div class="pinlabel tu" data-tq-safe="off" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">${esc(p.label)}</div>` : ""}</div>`);
