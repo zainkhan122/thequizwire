@@ -126,10 +126,21 @@ class Scene:
                 f'<script type="application/json" id="{data_id}">{_inline_json(self.data)}</script>'
                 f'<script>GeoRT.mount("{self.id}", JSON.parse(document.getElementById("{spec_id}").textContent), JSON.parse(document.getElementById("{data_id}").textContent));</script>')
 
+    def _k_floor_wide(self):
+        """Smallest k at which the 1920-px frame spans ≤ 360° of longitude (mercator/bbox scenes only; else 0)."""
+        fit = self.spec.get("fit") or {}
+        if self.spec.get("projection") != "mercator" or fit.get("type") != "bbox": return 0.0
+        fe = self.spec.get("fitExtent"); pad = self.spec.get("padding", 40)
+        fw = (fe[1][0] - fe[0][0] - 2 * pad) if fe else (self.spec["w"] - 2 * pad)
+        ppd = fw / max(fit["bbox"][2] - fit["bbox"][0], 1e-6)          # px per degree at k = 1 (lon-fitted scenes; lat-fitted ones are narrower → safe)
+        return layout.W / (ppd * 356.0)
+
     # ---------------------------------------------------------------- camera
     def _cam_vars(self, k=None, lonlat=None, bbox=None, xy=None, lon=None, lat=None, ease="power2.inOut", dur=0.0, fit_pad=None):
         v = {"duration": round(dur, 3), "ease": ease}
-        if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic": k = round(k * layout.K_WIDE, 4)   # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
+        if k is not None and layout.WIDE and self.spec.get("projection") != "orthographic":
+            k = k * layout.K_WIDE                                        # 1080-tall frame vs the vertical map box: tall subjects (Finland) clipped at k authored for short
+            k = round(max(k, self._k_floor_wide()), 4)                   # and never wider than the world: hook zoom-outs authored for a 1080-px frame left black beyond ±180°
         if k is not None: v["k"] = k
         if lonlat is not None: v["lonlat"] = lonlat
         if bbox is not None: v["bbox"] = bbox

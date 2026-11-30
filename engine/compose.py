@@ -51,6 +51,10 @@ class Composer:
         self.series = next(s for s in reg["series"] if s["slug"] == self.E["series"])
         self.SC = {s["id"]: s for s in self.TL["scenes"]}
         self.TOTAL = self.TL["total"]
+        self.CUT = None                                   # wide: the Short's CTA scene (follow us / like / loop-back) is not part of a long-form question
+        if layout.WIDE:
+            cta = next((s for s in self.TL["scenes"] if s.get("role") == "cta"), None)
+            if cta: self.CUT = float(cta["start"]) + layout.CTA_HOLD_WIDE; self.TOTAL = round(min(self.TOTAL, self.CUT), 3)
         self.body, self.js, self.css = [], [], []
         self.J = self.js.append
         self.FX = fx.FX(self.J, ep / "clips.json", self.SC, seed=int(self.E.get("seed", 2026)), hf=hf)
@@ -67,7 +71,7 @@ class Composer:
         m = re.fullmatch(r"(end|s\w+?)(?:\.(end))?(?:@([\w-]+))?(?:([+-])([\d.]+))?", expr.strip())
         if not m: raise ValueError(f"bad time expr {expr!r}")
         base, end, cue, sign, off = m.groups()
-        if base == "end": t = self.TOTAL
+        if base == "end": t = self.TL["total"]                 # the authored end: in wide (TOTAL cut at the CTA) 'end-1.0' loop beats land past the cut and are dropped
         else:
             s = self.SC[base]
             if cue: t = self.TL["cues"][f"{base}@{cue}"]
@@ -127,7 +131,7 @@ class Composer:
             if getattr(self, "v3", False): self.body.append(self.Q.fact3(el["id"], el["text"], kicker=el.get("kicker", ""), y=el.get("y", 1250)))
             else: self.body.append(self.Q.fact(el["id"], el["text"], y=el.get("y", 1230), kicker=el.get("kicker", "")))
         elif k == "photo":
-            pw, ph = layout.prop_size(el.get("w", 560)), layout.prop_size(el.get("h", 420))
+            pw, ph = layout.photo_size(el.get("w", 560), el.get("h", 420))
             px, py = layout.prop_xy(el["x"], el["y"], pw, ph, el)
             self.body.append(self.Q.photo(el["id"], f"assets/photos/{el['id']}.jpg", px, py, w=pw, h=ph, caption=el.get("caption", ""), credit="", rot=el.get("rot", 0), z=el.get("z", 58)))
             if el.get("credit"): self.credit_bits.append(el["credit"])
@@ -162,6 +166,9 @@ class Composer:
     def beat(self, b):
         t = self.T(b["at"]); do = b["do"]; args = dict(b.get("args", {}))
         t1 = self.T(b["until"]) if "until" in b else None
+        if self.CUT is not None:
+            if t >= self.CUT - 0.05 or do == "cta_in": return          # beats of the dropped CTA scene (outro, loop hook, camera return)
+            if t1 is not None and t1 > self.TOTAL: t1 = self.TOTAL
         if do.startswith("geo."):
             sc = self.stages[b["stage"]]; m = getattr(sc, do[4:])
             if do in ("geo.cam_to", "geo.spin", "geo.route_draw", "geo.fade", "geo.travel"): m(t, t1 if t1 is not None else t + float(b.get("dur", 1.2)), **args)

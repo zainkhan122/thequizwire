@@ -29,7 +29,8 @@ RESOLUTION = "landscape" if WIDE else "portrait"
 COL_X, COL_W = 80, 860                                # info column
 STAGE_X0, STAGE_X1 = 1000, 1860                       # where floating props (stickers / characters / photos) live over the map
 MAP_ANCHOR_WIDE = [1260, 560]
-K_WIDE = 0.85                                         # zoom factor applied to authored flat-map k in wide (frame is 1080 tall, the short map box 1180–1920)                         # camera focus right of centre so the subject is not under the info column
+CTA_HOLD_WIDE = 0.6                                   # seconds of the CTA scene kept in wide (the reveal visual settles; no outro UI)
+K_WIDE = 0.92                                         # zoom factor applied to authored flat-map k in wide (frame is 1080 tall, the short map box 1180–1920)                         # camera focus right of centre so the subject is not under the info column
 
 
 def kb_frame():
@@ -65,6 +66,12 @@ def geo_anchor(anchor=None, anchor_wide=None):
 
 PROP_SCALE_WIDE = 0.72                                # stickers/characters authored for a 1080-wide frame are too big next to a 16:9 map
 _prop_slots = {"right": 0, "bottom": 0}               # stacking order within a compose run (deterministic: element order in visuals.json)
+
+
+def photo_size(w, h):
+    """Photos in wide: at most 300 px wide so they fit the right-edge prop strip (x 1560–1860) beside the subject."""
+    if not WIDE: return w, h
+    k = min(PROP_SCALE_WIDE, 300 / max(w, 1)); return round(w * k), round(h * k)
 
 
 def prop_size(size):
@@ -103,7 +110,7 @@ def wide_css():
     return """
 /* ---- wide (16:9) overrides — engine/layout.py ---- */
 .v3 .scrim{width:1920px}
-.v3 .scrim-top{top:0;left:0;width:1120px;height:1080px;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.35) 78%,rgba(0,0,0,0) 100%)}
+.v3 .scrim-top{top:0;left:0;width:1040px;height:1080px;background:linear-gradient(90deg,rgba(0,0,0,.50) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,0) 100%)}   /* light backing for the column only — the map stays visible edge to edge (owner 2026-11-30) */
 .v3 .scrim-bot{top:760px;height:320px;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)}
 .v3 .bug{left:80px;top:44px;font-size:28px}
 .v3 .hook3{left:80px;top:140px;width:900px;text-align:left;font-size:92px;line-height:1.02}
@@ -117,7 +124,8 @@ def wide_css():
 .v3 .tease3{left:80px;top:900px;width:720px;text-align:left;font-size:32px}
 .v3 .banner3{left:80px;top:170px;width:860px;text-align:left;font-size:124px}
 .v3 .banner3.m{font-size:100px} .v3 .banner3.s{font-size:80px}
-.v3 .bannersub{left:84px;top:320px;width:860px;text-align:left;font-size:44px}
+.v3 .bannersub{left:84px;top:320px;width:860px;text-align:left;font-size:40px;white-space:normal;line-height:1.25}
+.v3 .geo .geo-label.tag>span{font-size:28px;padding:4px 12px 3px}  .v3 .geo .geo-pin .pinlabel{font-size:28px}  .v3 .geo .geo-label.sea{font-size:30px}   /* map labels ~15 % smaller: the subject is smaller next to the column */
 .v3 .fact3{left:80px;width:860px;top:640px !important;text-align:left;font-size:66px}
 .v3 .fact3.m{font-size:58px} .v3 .fact3.s{font-size:50px}
 .v3 .fact3::before{left:-30px;right:-30px}

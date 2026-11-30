@@ -311,8 +311,12 @@ def prep(ep: Path, out: Path, fixtures=None, quiet=False):
             if not bb and (spec.get("fit") or {}).get("type", "world") == "world": bb = [-180, -60, 180, 75]
             if not bb: sys.exit(f"geodata: {sid}: basemap needs a bbox fit (or basemap.bbox)")
             sys.path.insert(0, str(Path(__file__).resolve().parent)); import basemap as _bm
+            WIDE = os.environ.get("QW_FORMAT", "short") == "wide"            # engine/layout.py: 1920×1080 frame around the same fit
             kmax = float(bm.get("k_max", 2.5)); width = int(spec.get("w", 1080) * kmax * 1.1)
             pad = float(bm.get("pad_deg", 0.0)) or (0.0 if bm.get("bbox") else 0.35 * max(bb[2] - bb[0], bb[3] - bb[1]))   # the 1080×1180 fit + camera pans show more than the bbox
+            if WIDE and not bm.get("pad_deg") and not bm.get("bbox"):
+                pad *= 2.0; width = int(min(width * 1.6, 7000))            # wide: the sharp raster must reach the frame edges beside the subject, not just the 1080-px fit
+                far = bm.get("far") or {"bbox": list(bb), "k_min": 0.3}; far = {**far, "bbox": [-180, -82, 180, 82]}; bm["far"] = far   # and the whole world sits under it
             meta = _bm.stitch([bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad], width, out / f"{sid}_basemap.jpg", bm.get("layer", "bluemarble"))
             data["basemap"] = {"src": f"{sid}_basemap.jpg", **{k: meta[k] for k in ("scale", "translate", "size", "zoom", "credit", "layer")}}
             far = bm.get("far")                                                 # v3 hook views: a coarse, wide raster under the detailed one (camera k < 1)

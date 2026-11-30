@@ -206,7 +206,11 @@
                `<mask id="${mid}_m" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2}" ry="${h / 2}" fill="url(#${mid}_rg)"></ellipse></mask></defs>` +
                `<g transform="matrix(${f} 0 0 ${f} ${ox} ${oy})"><image id="${mid}" class="geo-basemap" href="${nr.src}" width="${w}" height="${h}" mask="url(#${mid}_m)" preserveAspectRatio="none"></image></g>`;
       }).join("");
-      raster = (data.basemap.far ? place(data.basemap.far, "_far") : "") + place(data.basemap, "") + near;
+      const wrap = (bm, sfx) => {                                            // world-wide far raster: repeat it one world to each side so a camera anchored
+        const ww = 2 * Math.PI * C.proj.scale();                            // off-centre (wide frame) never shows black beyond the antimeridian
+        return `<g transform="translate(${-ww} 0)">${place(bm, sfx + "_w")}</g>` + place(bm, sfx) + `<g transform="translate(${ww} 0)">${place(bm, sfx + "_e")}</g>`;
+      };
+      raster = (data.basemap.far ? wrap(data.basemap.far, "_far") : "") + place(data.basemap, "") + near;
       el.classList.add("has-basemap");
     }
     // discs (owner 2026-11-19, true-scale props): a circle of `km` diameter at a lon/lat, drawn IN MAP UNITS so it zooms with the camera.

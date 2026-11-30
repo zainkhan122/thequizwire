@@ -93,7 +93,7 @@
   },
   "geo/main.json": {
    "by": "reelkit/geodata.py",
-   "bytes": 175038,
+   "bytes": 175061,
    "credit": "Natural Earth",
    "kind": "data",
    "licence": "PD",
@@ -102,21 +102,21 @@
   },
   "geo/main_basemap.jpg": {
    "by": "reelkit/basemap.py",
-   "bytes": 734530,
+   "bytes": 773642,
    "credit": "NASA Blue Marble",
    "kind": "image",
    "licence": "PD-USGov",
    "provider": "NASA GIBS",
-   "source": "BlueMarble_ShadedRelief_Bathymetry z7 (220 tiles)"
+   "source": "BlueMarble_ShadedRelief_Bathymetry z6 (126 tiles)"
   },
   "geo/main_basemap_far.jpg": {
    "by": "reelkit/basemap.py",
-   "bytes": 912561,
+   "bytes": 808097,
    "credit": "NASA Blue Marble",
    "kind": "image",
    "licence": "PD-USGov",
    "provider": "NASA GIBS",
-   "source": "BlueMarble_ShadedRelief_Bathymetry z5 (88 tiles)"
+   "source": "BlueMarble_ShadedRelief_Bathymetry z4 (238 tiles)"
   },
   "mix.wav": {
    "ai_voice": "Kokoro am_michael",
