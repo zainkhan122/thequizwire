@@ -122,7 +122,7 @@ def _fmt_num(x: float) -> str:
 def tokens(text: str):
     """Normalised comparison tokens; number runs (words or digits, decimals, scales) collapse to one numeric string.
     "three point two million" == "3.2 million" == whisper's "3 .2 million" == "3200000". Returns [(token, raw_word_index)]."""
-    raw = text.replace("—", " — ").split()
+    raw = text.replace("—", " — ").replace("%", " percent ").split()      # whisper writes "1 %" for "one percent": same word
     out = []
     run, run_idx = [], -1          # run: [(value, kind)] kind u=unit/digit literal, h=scale
     dec = None                     # decimal digits collected after "point" / a ".2" fragment (list of str)
@@ -203,7 +203,7 @@ def tokens(text: str):
 
 def marks(text: str, explicit: dict):
     """Pause targets: {raw_word_index: target_seconds} from … : — marks and explicit {"word": s}."""
-    raw = text.replace("—", " — ").split()
+    raw = text.replace("—", " — ").replace("%", " percent ").split()      # whisper writes "1 %" for "one percent": same word
     res = {}
     for i, rw in enumerate(raw):
         if rw.endswith(("…", "...", ":")) or (i + 1 < len(raw) and raw[i + 1] == "—"):
@@ -356,7 +356,7 @@ def measure(line: dict, y, words: list):
 # ---------------------------------------------------------------- plan
 def _spans(text: str):
     """[(token, [raw word indices])] — the raw words each comparison token covers (number runs span several words)."""
-    raw = text.replace("—", " — ").split()
+    raw = text.replace("—", " — ").replace("%", " percent ").split()      # whisper writes "1 %" for "one percent": same word
     isword = [bool(re.sub(r"[^\w']", "", w)) for w in raw]
     out, prev = [], -1
     for tok, idx in tokens(text):
