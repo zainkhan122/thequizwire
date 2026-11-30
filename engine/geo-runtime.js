@@ -233,8 +233,25 @@
     // anchored on the Pacific (ep23) shows the Japan arc of the Ring of Fire on the left instead of a gap. <use> clones follow every tween on the originals.
     const fb = spec.fit && spec.fit.bbox, worldWide = spec.projection === "mercator" && fb && (fb[2] - fb[0]) >= 300;
     const ww = worldWide ? 2 * Math.PI * C.proj.scale() : 0;
-    const vec = worldWide ? `<g id="${id}_vec">${storyLayers}</g><use href="#${id}_vec" transform="translate(${-ww} 0)"></use><use href="#${id}_vec" transform="translate(${ww} 0)"></use>` : storyLayers;
+    const vec = worldWide ? `<g id="${id}_vec">${storyLayers}</g>` : storyLayers;
     el.innerHTML = `<svg class="geo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="${id}_cam">${raster}${discs}${svgLayers}${vec}</g></svg><div class="geo-ui" id="${id}_ui"></div>`;
+    if (worldWide) {                                                           // real DOM copies, not <use>: the renderer did not style <use> shadow trees (black fills, ep23).
+      const src = el.querySelector("#" + CSS.escape(id + "_vec")), cam = src.parentNode, SYNC = ["style", "d", "class", "stroke-dasharray", "stroke-dashoffset", "transform", "opacity", "data-cx", "data-cy"];
+      const copies = [-ww, ww].map(dx => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("transform", `translate(${dx} 0)`); g.setAttribute("class", "geo-wrap");
+        const c = src.cloneNode(true); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(n => n.setAttribute("data-wrap-of", n.id)); c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+        g.appendChild(c); cam.appendChild(g); return c;
+      });
+      const originals = Array.from(src.querySelectorAll("*")), twins = copies.map(c => Array.from(c.querySelectorAll("*")));
+      const idx = new Map(); originals.forEach((n, i) => idx.set(n, i));
+      new MutationObserver(muts => {                                            // every tween on an original (opacity, dash draw-on, class flips) lands on both copies before paint
+        for (const m of muts) {
+          const i = idx.get(m.target); if (i == null) continue;
+          const v = m.target.getAttribute(m.attributeName);
+          for (const t of twins) { const n = t[i]; if (!n) continue; if (v == null) n.removeAttribute(m.attributeName); else n.setAttribute(m.attributeName, v); }
+        }
+      }).observe(src, { attributes: true, subtree: true, attributeFilter: SYNC });
+    }
     const ui = el.querySelector(".geo-ui");
     const html = [];
     for (const p of C.pins) html.push(`<div class="geo-pin ${p.cls || ""}${p.side === "left" ? " left" : ""}" id="${id}_pin_${p.id}" style="visibility:hidden;opacity:0" data-layout-allow-overlap="true"><div class="ping" id="${id}_ping_${p.id}"></div><div class="pinhead"></div>${p.label ? `<div class="pinlabel tu" data-tq-safe="off" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">${esc(p.label)}</div>` : ""}</div>`);
