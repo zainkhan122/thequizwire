@@ -83,6 +83,7 @@ class Composer:
     # ---------------------------------------------------------------- build
     def clip(self, id_, start, end, inner, z=10, style=""):
         self.clip_ids = getattr(self, "clip_ids", []) + [id_]
+        end = min(end, self.TOTAL)                                            # wide: the composition is cut at the CTA; a stage authored to "end" must not outlive it (hfstatic)
         # content lives in a child wrapper: the HyperFrames runtime owns the clip's visibility, so fades (end card)
         # tween #<id>_in, never the clip element itself (lint/gsap_animates_clip_element)
         self.body.append(f'<div id="{id_}" class="clip" data-start="{f(start)}" data-duration="{f(end - start)}" data-track-index="{z // 10}" style="z-index:{z};{style}">'
