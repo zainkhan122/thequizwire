@@ -116,8 +116,8 @@ class Scene:
                         for x, y in arc_pts(ai): lo.append(x); la.append(y)
         if not lo: return None
         # drop far-flung specks (French Guiana-style exclaves): keep the 2–98 % spread of the points
-        lo.sort(); la.sort(); n = len(lo); i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
-        return [lo[i0], la[i0], lo[i1], la[i1]]
+        lo.sort(); n = len(lo); i0, i1 = int(n * 0.02), max(int(n * 0.98), int(n * 0.02) + 1) - 1
+        return [lo[i0], min(la), lo[i1], max(la)]                                      # latitude keeps the full extent (Canada's Arctic islands were cropped at the top)
 
     def _base_scale(self):
         """Mercator scale (px per radian) of the fitted base projection at k = 1, mirroring d3's fitExtent on the fit bbox."""
@@ -135,11 +135,13 @@ class Scene:
         s = self._base_scale()
         if not (self._hl and s and lonlat): return None
         hit = []
-        for x0, y0, x1, y1 in self._hl:                                                        # the highlight layer the camera is aimed at (smallest wins)
-            mx, my = 0.4 * (x1 - x0) + 3, 0.4 * (y1 - y0) + 3
+        for x0, y0, x1, y1 in self._hl:                                                        # the highlight layer(s) the camera is aimed at (20 % + 3° margin)
+            mx, my = 0.2 * (x1 - x0) + 3, 0.2 * (y1 - y0) + 3
             if x0 - mx <= lonlat[0] <= x1 + mx and y0 - my <= lonlat[1] <= y1 + my: hit.append(((x1 - x0) * (y1 - y0), [x0, y0, x1, y1]))
         if not hit: return None
-        x0, y0, x1, y1 = min(hit)[1]
+        if len(hit) > 1:                                                                       # aimed between subject and rival (comparison shot): frame the pair
+            x0, y0 = min(b[1][0] for b in hit), min(b[1][1] for b in hit); x1, y1 = max(b[1][2] for b in hit), max(b[1][3] for b in hit)
+        else: x0, y0, x1, y1 = hit[0][1]
         w1 = s * math.radians(x1 - x0); h1 = s * (_merc(y1) - _merc(y0))                   # subject size at k = 1
         if w1 <= 0 or h1 <= 0: return None
         k_fit = min(layout.SUBJ_MAX_W / w1, layout.SUBJ_MAX_H / h1)
