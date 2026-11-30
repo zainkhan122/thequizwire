@@ -3524,7 +3524,9 @@
    "yt_video_id": "D45Bfu25vkw",
    "yt_playlist_id": "PLDv1VGWRbAeY",
    "yt_series_item": "UExEdjFWR1dSYkFlWS5DMkU4NTY1QUFGQTYwMDE3",
-   "yt_tags_at": "2026-11-29T08:23:36+00:00"
+   "yt_tags_at": "2026-11-29T08:23:36+00:00",
+   "yt_thumbnail_at": "2026-11-30T09:57:33+00:00",
+   "yt_thumbnail_src": "hosted"
   },
   {
    "episode": "ep25-most-pyramids-sudan",
@@ -3611,7 +3613,9 @@
    "yt_video_id": "lQNZV4EzC0I",
    "yt_playlist_id": "PLI_QR7mmV4wE",
    "yt_series_item": "UExJX1FSN21tVjR3RS4zRDBDOEZDOUM0MDY5NEEz",
-   "yt_tags_at": "2026-11-29T08:23:37+00:00"
+   "yt_tags_at": "2026-11-29T08:23:37+00:00",
+   "yt_thumbnail_at": "2026-11-30T09:57:30+00:00",
+   "yt_thumbnail_src": "hosted"
   },
   {
    "episode": "ep19-most-medals-winter-olympics-2026-norway",
@@ -3698,7 +3702,9 @@
    "yt_video_id": "Xe5zxBEv934",
    "yt_playlist_id": "PLI_QR7mmV4wE",
    "yt_series_item": "UExJX1FSN21tVjR3RS5CMEQ2Mjk5NTc3NDZFRUNB",
-   "yt_tags_at": "2026-11-29T08:23:37+00:00"
+   "yt_tags_at": "2026-11-29T08:23:37+00:00",
+   "yt_thumbnail_at": "2026-11-30T09:57:27+00:00",
+   "yt_thumbnail_src": "hosted"
   },
   {
    "episode": "ep20-most-rugby-world-cups-south-africa",
@@ -5366,48 +5372,48 @@
    "platform": "instagram",
    "post_id": "6b0b1fa06deb644351cd579f",
    "channel_id": "695bfd29457dae6a34df0f74",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/2e9d69686dc7/Which-country-DISCOVERED-penicillin.mp4",
    "due_at": "2026-11-30T00:00:00.000Z",
    "created_at": "2026-11-28T18:38:24.090Z",
    "recorded_at": "2026-11-28T18:38:24+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:06+00:00"
+   "sent_at": "2026-11-30T00:02:00.619Z",
+   "external_link": "https://www.instagram.com/reel/DgWEcY1y1JG/",
+   "refreshed_at": "2026-11-30T09:56:46+00:00"
   },
   {
    "episode": "ep16-who-discovered-penicillin-britain-fleming",
    "platform": "facebook",
    "post_id": "6b0b1fa164285fb3372a28f1",
    "channel_id": "695a159a457dae6a34d901bc",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/2e9d69686dc7/Which-country-DISCOVERED-penicillin.mp4",
    "due_at": "2026-11-30T00:00:00.000Z",
    "created_at": "2026-11-28T18:38:25.915Z",
    "recorded_at": "2026-11-28T18:38:26+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:08+00:00"
+   "sent_at": "2026-11-30T00:01:11.406Z",
+   "external_link": "https://www.facebook.com/reel/1651064086799052/",
+   "refreshed_at": "2026-11-30T09:56:48+00:00"
   },
   {
    "episode": "ep16-who-discovered-penicillin-britain-fleming",
    "platform": "twitter",
    "post_id": "6b0b1fa364285fb3372a29d2",
    "channel_id": "69f30e2a5c4c051afaf58634",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/2e9d69686dc7/Which-country-DISCOVERED-penicillin.mp4",
    "due_at": "2026-11-29T22:00:00.000Z",
    "created_at": "2026-11-28T18:38:27.921Z",
    "recorded_at": "2026-11-28T18:38:28+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:10+00:00"
+   "sent_at": "2026-11-29T22:01:22.628Z",
+   "external_link": "https://x.com/2049746939164676096/status/2127161019348766730",
+   "refreshed_at": "2026-11-30T09:56:50+00:00"
   },
   {
    "episode": "ep22-table-tennis-invented-england",
@@ -5445,7 +5451,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:12+00:00"
+   "refreshed_at": "2026-11-30T09:56:52+00:00"
   },
   {
    "episode": "ep22-table-tennis-invented-england",
@@ -5461,7 +5467,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:14+00:00"
+   "refreshed_at": "2026-11-30T09:56:54+00:00"
   },
   {
    "episode": "ep22-table-tennis-invented-england",
@@ -5477,7 +5483,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:16+00:00"
+   "refreshed_at": "2026-11-30T09:56:56+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
@@ -5493,7 +5499,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:18+00:00"
+   "refreshed_at": "2026-11-30T09:56:58+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
@@ -5509,7 +5515,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:20+00:00"
+   "refreshed_at": "2026-11-30T09:57:00+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
@@ -5525,7 +5531,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:22+00:00"
+   "refreshed_at": "2026-11-30T09:57:02+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5563,7 +5569,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:24+00:00"
+   "refreshed_at": "2026-11-30T09:57:04+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5579,7 +5585,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:26+00:00"
+   "refreshed_at": "2026-11-30T09:57:06+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5595,7 +5601,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:28+00:00"
+   "refreshed_at": "2026-11-30T09:57:08+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
@@ -5635,7 +5641,9 @@
    "external_link": "https://youtu.be/TrkT5eUiHe4",
    "yt_tags_at": "2026-11-29T08:50:49+00:00",
    "yt_playlist_id": "PLI_QR7mmV4wE",
-   "yt_series_item": "UExJX1FSN21tVjR3RS40QTA3NTU2RkM1QzlCMzYx"
+   "yt_series_item": "UExJX1FSN21tVjR3RS40QTA3NTU2RkM1QzlCMzYx",
+   "yt_thumbnail_at": "2026-11-30T09:57:23+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep23-most-olympic-hockey-golds-india",
@@ -5651,7 +5659,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:30+00:00"
+   "refreshed_at": "2026-11-30T09:57:10+00:00"
   },
   {
    "episode": "ep23-most-olympic-hockey-golds-india",
@@ -5667,7 +5675,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:32+00:00"
+   "refreshed_at": "2026-11-30T09:57:12+00:00"
   },
   {
    "episode": "ep23-most-olympic-hockey-golds-india",
@@ -5683,7 +5691,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-11-29T17:57:34+00:00"
+   "refreshed_at": "2026-11-30T09:57:14+00:00"
   }
  ]
 }
