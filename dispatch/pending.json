@@ -196,6 +196,62 @@
    "queued_at": "2026-11-30T19:35:26+00:00",
    "last_try": "2026-11-30T19:35:26+00:00",
    "tries": 1
+  },
+  {
+   "episode": "ep21-strongest-bite-saltwater-crocodile",
+   "ep_dir": "series/wild-files/ep21-strongest-bite-saltwater-crocodile",
+   "platform": "threads",
+   "account": "BUFFER_API_KEY",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/41a9dcaf8337/Which-animal-has-the-STRONGEST-bite.mp4",
+   "payload": {
+    "channelId": "6a6dd3b24b2d03035f7e82e8",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which animal has the strongest bite — the hippo, the lion or the crocodile? Scientists measured all of them; one came out at more than three times the big cat's force, the strongest bite ever measured on a living animal, yet a rubber band can hold its jaws shut.\n\n#predators",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/41a9dcaf8337/Which-animal-has-the-STRONGEST-bite.mp4"
+      }
+     }
+    ],
+    "dueAt": "2026-12-01T15:00:00Z"
+   },
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (133.5 h left) — no call made",
+   "queued_at": "2026-12-01T00:36:01+00:00",
+   "last_try": "2026-12-01T00:36:01+00:00",
+   "tries": 1
+  },
+  {
+   "episode": "ep24-first-world-cup-uruguay",
+   "ep_dir": "series/sports-sprint/ep24-first-world-cup-uruguay",
+   "platform": "threads",
+   "account": "BUFFER_API_KEY",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/5e06ce625ce1/Where-was-the-FIRST-FIFA-World-Cup-played.mp4",
+   "payload": {
+    "channelId": "6a6dd3b24b2d03035f7e82e8",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Where was the first FIFA World Cup played — Brazil, Italy or Uruguay? One city, thirteen teams, a stadium finished days after the opening match; most of Europe stayed home and the few who came spent two weeks on a ship.\n\n#footballhistory",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/5e06ce625ce1/Where-was-the-FIRST-FIFA-World-Cup-played.mp4"
+      }
+     }
+    ],
+    "dueAt": "2026-12-02T15:00:00Z"
+   },
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (133.5 h left) — no call made",
+   "queued_at": "2026-12-01T00:36:09+00:00",
+   "last_try": "2026-12-01T00:36:09+00:00",
+   "tries": 1
   }
  ]
 }
