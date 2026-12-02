@@ -1,18 +1,18 @@
-# Channel stats — 2026-12-01T07:46Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-02T02:44Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +0 in 7 d · 19146 total
 - sports-sprint: 26 posts · +0 in 7 d · 10791 total
-- wild-files: 26 posts · +0 in 7 d · 12439 total
-- body-brain: 18 posts · +0 in 7 d · 7348 total
+- wild-files: 26 posts · +0 in 7 d · 12440 total
+- body-brain: 18 posts · +0 in 7 d · 7349 total
 
-## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (126.4 h left) — no call made
+## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (107.4 h left) — no call made
 last 24 h:
-- ep18-newest-un-member (geo-blitz): +4 · 852 total
+- ep05-first-heart-transplant (body-brain): +1 · 1068 total
+- ep11-most-elephants-botswana (wild-files): +1 · 1008 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
 series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
@@ -21,7 +21,7 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/58 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (126.4 h left) — no call made
+## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (107.4 h left) — no call made
 last 24 h:
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
@@ -109,17 +109,17 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 725 | 0 | None | 446 | None | None |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | None | None | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | None | None | None | 0 | 0 |
-| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1067 | 0 | None | None | None | None |
+| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1068 | 1 | None | None | None | None |
 | ep14-cricket-world-cup-wins | youtube | Sat 12:00 | views | 674 | 0 | None | None | None | None |
 | ep18-newest-un-member | threads | Fri 19:00 | views | 11 | None | None | None | 0 | 0 |
-| ep18-newest-un-member | youtube | Fri 12:00 | views | 852 | 4 | None | None | None | None |
+| ep18-newest-un-member | youtube | Fri 12:00 | views | 852 | 0 | None | None | None | None |
 | ep13-first-marathon-greece | threads | Fri 10:00 | views | 6 | None | None | None | 0 | 0 |
 | ep16-longest-border-canada-usa | threads | Thu 19:00 | views | 3 | None | None | None | 0 | 0 |
 | ep13-first-marathon-greece | youtube | Thu 19:00 | views | 969 | 0 | None | None | None | None |
 | ep16-longest-border-canada-usa | youtube | Thu 12:00 | views | 1027 | 0 | None | None | None | None |
 | ep11-most-elephants-botswana | threads | Thu 10:00 | views | 4 | None | None | None | 0 | 0 |
 | ep12-most-world-cups-brazil | threads | Wed 19:00 | views | 4 | None | None | None | 0 | 0 |
-| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | 0 | None | None | None | None |
+| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1008 | 1 | None | None | None | None |
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | None | None | None | None |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | None | None | None | 1 | 0 |
 | ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1009 | 0 | None | None | None | None |
