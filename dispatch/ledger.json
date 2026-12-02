@@ -5490,48 +5490,48 @@
    "platform": "instagram",
    "post_id": "6b0b23bc64285fb3372b93f5",
    "channel_id": "695bfd29457dae6a34df0f74",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/ae560b0cb17c/Where-do-the-MOST-bird-species-live.mp4",
    "due_at": "2026-12-02T00:00:00.000Z",
    "created_at": "2026-11-28T18:55:56.337Z",
    "recorded_at": "2026-11-28T18:55:56+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:01+00:00"
+   "sent_at": "2026-12-02T00:06:23.097Z",
+   "external_link": "https://www.instagram.com/reel/DgbOP8XTF1Z/",
+   "refreshed_at": "2026-12-02T07:01:21+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
    "platform": "facebook",
    "post_id": "6b0b23bec2c05b6cf4931af6",
    "channel_id": "695a159a457dae6a34d901bc",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/ae560b0cb17c/Where-do-the-MOST-bird-species-live.mp4",
    "due_at": "2026-12-02T00:00:00.000Z",
    "created_at": "2026-11-28T18:55:58.021Z",
    "recorded_at": "2026-11-28T18:55:58+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:03+00:00"
+   "sent_at": "2026-12-02T00:02:23.798Z",
+   "external_link": "https://www.facebook.com/reel/1261791699773816/",
+   "refreshed_at": "2026-12-02T07:01:23+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
    "platform": "twitter",
    "post_id": "6b0b23c064285fb3372b9675",
    "channel_id": "69f30e2a5c4c051afaf58634",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/ae560b0cb17c/Where-do-the-MOST-bird-species-live.mp4",
    "due_at": "2026-12-01T22:00:00.000Z",
    "created_at": "2026-11-28T18:55:59.999Z",
    "recorded_at": "2026-11-28T18:56:00+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:05+00:00"
+   "sent_at": "2026-12-01T22:02:40.844Z",
+   "external_link": "https://x.com/2049746939164676096/status/2127886123166818469",
+   "refreshed_at": "2026-12-02T07:01:25+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5569,7 +5569,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:07+00:00"
+   "refreshed_at": "2026-12-02T07:01:27+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5585,7 +5585,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:09+00:00"
+   "refreshed_at": "2026-12-02T07:01:29+00:00"
   },
   {
    "episode": "ep32-eight-thousanders-nepal",
@@ -5601,7 +5601,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:11+00:00"
+   "refreshed_at": "2026-12-02T07:01:31+00:00"
   },
   {
    "episode": "ep20-most-bird-species-colombia",
@@ -5659,7 +5659,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:13+00:00"
+   "refreshed_at": "2026-12-02T07:01:33+00:00"
   },
   {
    "episode": "ep23-most-olympic-hockey-golds-india",
@@ -5675,7 +5675,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:15+00:00"
+   "refreshed_at": "2026-12-02T07:01:35+00:00"
   },
   {
    "episode": "ep23-most-olympic-hockey-golds-india",
@@ -5691,7 +5691,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:17+00:00"
+   "refreshed_at": "2026-12-02T07:01:37+00:00"
   },
   {
    "episode": "geo-blitz-vol-1",
@@ -5720,7 +5720,7 @@
    "platform": "facebook",
    "post_id": "6b0db5a271b2629fee323dbb",
    "channel_id": "695a159a457dae6a34d901bc",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/longform/ae5ce06dd112/geo-blitz-vol-1.social.mp4",
    "due_at": "2026-12-02T00:00:00.000Z",
    "created_at": "2026-11-30T17:42:58.684Z",
@@ -5728,16 +5728,16 @@
    "account": "BUFFER_API_KEY_2",
    "kind": "longform",
    "title": null,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:19+00:00"
+   "sent_at": "2026-12-02T00:01:54.167Z",
+   "external_link": "https://www.facebook.com/reel/1654498112334941/",
+   "refreshed_at": "2026-12-02T07:01:39+00:00"
   },
   {
    "episode": "geo-blitz-vol-1",
    "platform": "instagram",
    "post_id": "6b0db5a371b2629fee323de9",
    "channel_id": "695bfd29457dae6a34df0f74",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/longform/ae5ce06dd112/geo-blitz-vol-1.social.mp4",
    "due_at": "2026-12-02T01:00:00.000Z",
    "created_at": "2026-11-30T17:42:59.906Z",
@@ -5745,9 +5745,9 @@
    "account": "BUFFER_API_KEY_2",
    "kind": "longform",
    "title": null,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:21+00:00"
+   "sent_at": "2026-12-02T01:03:41.084Z",
+   "external_link": "https://www.instagram.com/reel/DgbU8SBh-me/",
+   "refreshed_at": "2026-12-02T07:01:41+00:00"
   },
   {
    "episode": "ep13-most-coffee-per-person-finland",
@@ -5766,7 +5766,9 @@
    "external_link": "https://youtu.be/mr1juY-bLL0",
    "yt_tags_at": "2026-11-30T19:35:20+00:00",
    "yt_playlist_id": "PLepe-4Y03_y0",
-   "yt_series_item": "UExlcGUtNFkwM195MC5GM0Q3M0MzMzY5NTJFNTdE"
+   "yt_series_item": "UExlcGUtNFkwM195MC5GM0Q3M0MzMzY5NTJFNTdE",
+   "yt_thumbnail_at": "2026-12-02T07:02:20+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep13-most-coffee-per-person-finland",
@@ -5782,7 +5784,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:23+00:00"
+   "refreshed_at": "2026-12-02T07:01:43+00:00"
   },
   {
    "episode": "ep13-most-coffee-per-person-finland",
@@ -5798,7 +5800,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:25+00:00"
+   "refreshed_at": "2026-12-02T07:01:45+00:00"
   },
   {
    "episode": "ep13-most-coffee-per-person-finland",
@@ -5814,7 +5816,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:27+00:00"
+   "refreshed_at": "2026-12-02T07:01:47+00:00"
   },
   {
    "episode": "ep21-strongest-bite-saltwater-crocodile",
@@ -5833,7 +5835,9 @@
    "external_link": "https://youtu.be/ZbPWjqexqdQ",
    "yt_tags_at": "2026-12-01T00:35:56+00:00",
    "yt_playlist_id": "PLUiUpLO-bwgo",
-   "yt_series_item": "UExVaVVwTE8tYndnby43NDhFRTgwOTRERTU4Rjg3"
+   "yt_series_item": "UExVaVVwTE8tYndnby43NDhFRTgwOTRERTU4Rjg3",
+   "yt_thumbnail_at": "2026-12-02T07:02:25+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep21-strongest-bite-saltwater-crocodile",
@@ -5849,7 +5853,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:29+00:00"
+   "refreshed_at": "2026-12-02T07:01:49+00:00"
   },
   {
    "episode": "ep21-strongest-bite-saltwater-crocodile",
@@ -5865,7 +5869,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:31+00:00"
+   "refreshed_at": "2026-12-02T07:01:51+00:00"
   },
   {
    "episode": "ep21-strongest-bite-saltwater-crocodile",
@@ -5881,7 +5885,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:33+00:00"
+   "refreshed_at": "2026-12-02T07:01:53+00:00"
   },
   {
    "episode": "ep24-first-world-cup-uruguay",
@@ -5900,7 +5904,9 @@
    "external_link": "https://youtu.be/iigndl-btXc",
    "yt_tags_at": "2026-12-01T00:36:04+00:00",
    "yt_playlist_id": "PLI_QR7mmV4wE",
-   "yt_series_item": "UExJX1FSN21tVjR3RS5BRjJDODk5REM0NjkzMUIy"
+   "yt_series_item": "UExJX1FSN21tVjR3RS5BRjJDODk5REM0NjkzMUIy",
+   "yt_thumbnail_at": "2026-12-02T07:02:29+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep24-first-world-cup-uruguay",
@@ -5916,7 +5922,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:35+00:00"
+   "refreshed_at": "2026-12-02T07:01:55+00:00"
   },
   {
    "episode": "ep24-first-world-cup-uruguay",
@@ -5932,7 +5938,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:37+00:00"
+   "refreshed_at": "2026-12-02T07:01:57+00:00"
   },
   {
    "episode": "ep24-first-world-cup-uruguay",
@@ -5948,7 +5954,7 @@
    "account": "BUFFER_API_KEY_2",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-01T07:46:40+00:00"
+   "refreshed_at": "2026-12-02T07:01:59+00:00"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -5967,7 +5973,9 @@
    "external_link": "https://youtu.be/GhzWK63VT4o",
    "yt_tags_at": "2026-12-02T02:58:43+00:00",
    "yt_playlist_id": "PLDv1VGWRbAeY",
-   "yt_series_item": "UExEdjFWR1dSYkFlWS40QTA3NTU2RkM1QzlCMzYx"
+   "yt_series_item": "UExEdjFWR1dSYkFlWS40QTA3NTU2RkM1QzlCMzYx",
+   "yt_thumbnail_at": "2026-12-02T07:02:34+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -5980,7 +5988,10 @@
    "created_at": "2026-12-02T02:58:45.265Z",
    "recorded_at": "2026-12-02T02:58:45+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:01+00:00"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -5993,7 +6004,10 @@
    "created_at": "2026-12-02T02:58:46.824Z",
    "recorded_at": "2026-12-02T02:58:46+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:03+00:00"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -6006,7 +6020,10 @@
    "created_at": "2026-12-02T02:58:48.869Z",
    "recorded_at": "2026-12-02T02:58:49+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:05+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6025,7 +6042,9 @@
    "external_link": "https://youtu.be/I7b8pHhguz8",
    "yt_tags_at": "2026-12-02T02:58:51+00:00",
    "yt_playlist_id": "PLepe-4Y03_y0",
-   "yt_series_item": "UExlcGUtNFkwM195MC4zRjM0MkVCRTg0MkYyQTM0"
+   "yt_series_item": "UExlcGUtNFkwM195MC4zRjM0MkVCRTg0MkYyQTM0",
+   "yt_thumbnail_at": "2026-12-02T07:02:40+00:00",
+   "yt_thumbnail_src": "approved"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6038,7 +6057,10 @@
    "created_at": "2026-12-02T02:58:53.290Z",
    "recorded_at": "2026-12-02T02:58:53+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:07+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6051,7 +6073,10 @@
    "created_at": "2026-12-02T02:58:54.928Z",
    "recorded_at": "2026-12-02T02:58:55+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:09+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6064,7 +6089,10 @@
    "created_at": "2026-12-02T02:58:56.935Z",
    "recorded_at": "2026-12-02T02:58:57+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-02T07:02:11+00:00"
   }
  ]
 }

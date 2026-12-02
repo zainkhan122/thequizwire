@@ -1,27 +1,27 @@
-# Channel stats — 2026-12-02T02:44Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-02T07:02Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +0 in 7 d · 19146 total
 - sports-sprint: 26 posts · +0 in 7 d · 10791 total
-- wild-files: 26 posts · +0 in 7 d · 12440 total
+- wild-files: 26 posts · +0 in 7 d · 12442 total
 - body-brain: 18 posts · +0 in 7 d · 7349 total
 
-## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (107.4 h left) — no call made
+## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (103.1 h left) — no call made
 last 24 h:
+- ep10-komodo-dragons-indonesia (wild-files): +2 · 799 total
 - ep05-first-heart-transplant (body-brain): +1 · 1068 total
 - ep11-most-elephants-botswana (wild-files): +1 · 1008 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
-- ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights · 0/59 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## instagram — 0 posts · metric — · buffer insights · 0/61 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## facebook — 0 posts · metric — · buffer insights · 0/58 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## facebook — 0 posts · metric — · buffer insights · 0/60 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (107.4 h left) — no call made
+## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (103.1 h left) — no call made
 last 24 h:
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
@@ -32,9 +32,9 @@ series (7 d): geo-blitz +0 (19) · sports-sprint +0 (13) · wild-files +0 (13) �
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights · 0/59 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## twitter — 0 posts · metric — · buffer insights · 0/60 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 6919 units on 2026-11-30
+## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 3612 units on 2026-12-01
 
 ## Every post
 
@@ -123,7 +123,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | None | None | None | None |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | None | None | None | 1 | 0 |
 | ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1009 | 0 | None | None | None | None |
-| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 797 | 0 | None | None | None | None |
+| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 799 | 2 | None | None | None | None |
 | ep04-tallest-men-netherlands | threads | Mon 19:00 | views | 1 | None | None | None | 0 | 0 |
 | ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1206 | 0 | None | None | None | None |
 | ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | 0 | None | None | None | None |
