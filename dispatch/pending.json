@@ -252,6 +252,62 @@
    "queued_at": "2026-12-01T00:36:09+00:00",
    "last_try": "2026-12-01T00:36:09+00:00",
    "tries": 1
+  },
+  {
+   "episode": "ep31-largest-landlocked-kazakhstan",
+   "ep_dir": "series/geo-blitz/ep31-largest-landlocked-kazakhstan",
+   "platform": "threads",
+   "account": "BUFFER_API_KEY",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/05b10a38f895/Which-is-the-LARGEST-landlocked-country.mp4",
+   "payload": {
+    "channelId": "6a6dd3b24b2d03035f7e82e8",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which is the largest landlocked country — Mongolia, Kazakhstan or Bolivia? The biggest country with no coastline is wider than Western Europe, its longest shore is on a lake, and the first human ever sent into space lifted off from inside it.\n\n#landlocked",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/05b10a38f895/Which-is-the-LARGEST-landlocked-country.mp4"
+      }
+     }
+    ],
+    "dueAt": "2026-12-02T15:00:00Z"
+   },
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (107.2 h left) — no call made",
+   "queued_at": "2026-12-02T02:58:49+00:00",
+   "last_try": "2026-12-02T02:58:49+00:00",
+   "tries": 1
+  },
+  {
+   "episode": "ep15-most-tea-per-person-turkey",
+   "ep_dir": "series/body-brain/ep15-most-tea-per-person-turkey",
+   "platform": "threads",
+   "account": "BUFFER_API_KEY",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/e941de5d7880/Who-drinks-the-MOST-tea-per-person.mp4",
+   "payload": {
+    "channelId": "6a6dd3b24b2d03035f7e82e8",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Who drinks the most tea per person — the United Kingdom, China or Turkey? One of them drinks more than three kilos per person every year, almost all of it grown on its own wet hills, and serves it dozens of times a day in small curved glasses.\n\n#tealovers",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/e941de5d7880/Who-drinks-the-MOST-tea-per-person.mp4"
+      }
+     }
+    ],
+    "dueAt": "2026-12-03T15:00:00Z"
+   },
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (107.2 h left) — no call made",
+   "queued_at": "2026-12-02T02:58:57+00:00",
+   "last_try": "2026-12-02T02:58:57+00:00",
+   "tries": 1
   }
  ]
 }
