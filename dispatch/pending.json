@@ -400,8 +400,8 @@
    },
    "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
    "queued_at": "2026-12-05T15:54:40+00:00",
-   "last_try": "2026-12-05T15:54:40+00:00",
-   "tries": 1
+   "last_try": "2026-12-05T16:39:47+00:00",
+   "tries": 2
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -433,8 +433,8 @@
    },
    "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
    "queued_at": "2026-12-05T15:54:40+00:00",
-   "last_try": "2026-12-05T15:54:40+00:00",
-   "tries": 1
+   "last_try": "2026-12-05T16:39:47+00:00",
+   "tries": 2
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -466,8 +466,8 @@
    },
    "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
    "queued_at": "2026-12-05T15:54:40+00:00",
-   "last_try": "2026-12-05T15:54:40+00:00",
-   "tries": 1
+   "last_try": "2026-12-05T16:39:47+00:00",
+   "tries": 2
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -492,10 +492,10 @@
     ],
     "dueAt": "2026-12-06T00:00:00Z"
    },
-   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (22.2 h left) — no call made",
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (21.5 h left) — no call made",
    "queued_at": "2026-12-05T15:54:40+00:00",
-   "last_try": "2026-12-05T15:54:40+00:00",
-   "tries": 1
+   "last_try": "2026-12-05T16:39:47+00:00",
+   "tries": 2
   }
  ]
 }
