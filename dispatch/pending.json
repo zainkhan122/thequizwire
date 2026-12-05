@@ -364,6 +364,138 @@
    "queued_at": "2026-12-04T15:15:42+00:00",
    "last_try": "2026-12-04T19:58:40+00:00",
    "tries": 5
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "ep_dir": "series/geo-blitz/ep34-river-crosses-equator-twice-congo",
+   "platform": "instagram",
+   "account": "BUFFER_API_KEY_2",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "payload": {
+    "channelId": "695bfd29457dae6a34df0f74",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which river crosses the Equator TWICE? 🧭\nThe Amazon giant, the longest river, or the third one? Only one river bends north over the Equator and then swings back south across it on its way to the sea, and two capital cities stare at each other across its water near the end.\nWhich did you pick?\n\n#geoquiz #rivers #geography #quiz #didyouknow",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+       "metadata": {
+        "thumbnailOffset": 0
+       }
+      }
+     }
+    ],
+    "metadata": {
+     "instagram": {
+      "type": "reel",
+      "shouldShareToFeed": true,
+      "isAiGenerated": true
+     }
+    },
+    "dueAt": "2026-12-12T00:00:00Z"
+   },
+   "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
+   "queued_at": "2026-12-05T15:54:40+00:00",
+   "last_try": "2026-12-05T15:54:40+00:00",
+   "tries": 1
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "ep_dir": "series/geo-blitz/ep34-river-crosses-equator-twice-congo",
+   "platform": "facebook",
+   "account": "BUFFER_API_KEY_2",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "payload": {
+    "channelId": "695a159a457dae6a34d901bc",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which river crosses the Equator twice — Amazon, Nile or Congo?\nOnly one river bends north over the line and then swings back south across it on its way to the sea. It also drops further below its surface than any other river, and near its end two capital cities stare at each other across the water, the closest pair in the world. Pick your river before the line is drawn.\n\n#geoquiz #rivers",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4"
+      }
+     }
+    ],
+    "metadata": {
+     "facebook": {
+      "type": "reel"
+     }
+    },
+    "dueAt": "2026-12-12T00:00:00Z"
+   },
+   "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
+   "queued_at": "2026-12-05T15:54:40+00:00",
+   "last_try": "2026-12-05T15:54:40+00:00",
+   "tries": 1
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "ep_dir": "series/geo-blitz/ep34-river-crosses-equator-twice-congo",
+   "platform": "twitter",
+   "account": "BUFFER_API_KEY_2",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "payload": {
+    "channelId": "69f30e2a5c4c051afaf58634",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which river crosses the Equator TWICE?\nAmazon, Nile or Congo? One giant arc north over the line and back south again — and the Amazon never even touches it.\n\n#GeoQuiz #Rivers",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4"
+      }
+     }
+    ],
+    "metadata": {
+     "twitter": {
+      "isAiGenerated": true
+     }
+    },
+    "dueAt": "2026-12-11T22:00:00Z"
+   },
+   "reason": "posting limit reached: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
+   "queued_at": "2026-12-05T15:54:40+00:00",
+   "last_try": "2026-12-05T15:54:40+00:00",
+   "tries": 1
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "ep_dir": "series/geo-blitz/ep34-river-crosses-equator-twice-congo",
+   "platform": "threads",
+   "account": "BUFFER_API_KEY",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "payload": {
+    "channelId": "6a6dd3b24b2d03035f7e82e8",
+    "mode": "customScheduled",
+    "schedulingType": "automatic",
+    "needsApproval": false,
+    "aiAssisted": false,
+    "source": "thequizwire-reelkit",
+    "text": "Which river crosses the Equator twice — Amazon, Nile or Congo? Only one bends north over the line and then swings back south across it on its way to the sea; it also drops further below its surface than any river on Earth, and two capital cities face each other across its water near the end.\n\n#equator",
+    "assets": [
+     {
+      "video": {
+       "url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4"
+      }
+     }
+    ],
+    "dueAt": "2026-12-06T00:00:00Z"
+   },
+   "reason": "rate limited until 2026-12-06T14:08:00+00:00 (22.2 h left) — no call made",
+   "queued_at": "2026-12-05T15:54:40+00:00",
+   "last_try": "2026-12-05T15:54:40+00:00",
+   "tries": 1
   }
  ]
 }
