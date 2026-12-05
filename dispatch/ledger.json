@@ -6252,6 +6252,45 @@
    "yt_series_item": "UExEdjFWR1dSYkFlWS4xOTEzQzhBQzU3MDNDNjcz",
    "yt_thumbnail_at": "2026-12-05T18:10:11+00:00",
    "yt_thumbnail_src": "approved"
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "platform": "instagram",
+   "post_id": "6b146746b4760ec00e0c2fe7",
+   "channel_id": "695bfd29457dae6a34df0f74",
+   "state": "scheduled",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "due_at": "2026-12-12T00:00:00.000Z",
+   "created_at": "2026-12-05T19:34:30.293Z",
+   "recorded_at": "2026-12-05T19:34:30+00:00",
+   "title": null,
+   "account": "BUFFER_API_KEY_2"
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "platform": "facebook",
+   "post_id": "6b1467471835e1e9e9dc5790",
+   "channel_id": "695a159a457dae6a34d901bc",
+   "state": "scheduled",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "due_at": "2026-12-12T00:00:00.000Z",
+   "created_at": "2026-12-05T19:34:31.724Z",
+   "recorded_at": "2026-12-05T19:34:31+00:00",
+   "title": null,
+   "account": "BUFFER_API_KEY_2"
+  },
+  {
+   "episode": "ep34-river-crosses-equator-twice-congo",
+   "platform": "twitter",
+   "post_id": "6b146749917a597feb4fd801",
+   "channel_id": "69f30e2a5c4c051afaf58634",
+   "state": "scheduled",
+   "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
+   "due_at": "2026-12-11T22:00:00.000Z",
+   "created_at": "2026-12-05T19:34:33.698Z",
+   "recorded_at": "2026-12-05T19:34:33+00:00",
+   "title": null,
+   "account": "BUFFER_API_KEY_2"
   }
  ]
 }
