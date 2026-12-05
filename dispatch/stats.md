@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-05T15:41Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-05T18:10Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +11 in 7 d · 19151 total
@@ -6,7 +6,7 @@
 - body-brain: 18 posts · +5 in 7 d · 7352 total
 - sports-sprint: 26 posts · +0 in 7 d · 10791 total
 
-## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (22.4 h left) — no call made
+## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (20.0 h left) — no call made
 last 24 h:
 - ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
@@ -21,7 +21,7 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/63 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (22.4 h left) — no call made
+## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (20.0 h left) — no call made
 last 24 h:
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
@@ -34,7 +34,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 
 ## twitter — 0 posts · metric — · buffer insights · 0/63 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 60 units on 2026-12-05
+## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 1821 units on 2026-12-05
 
 ## Every post
 
@@ -126,7 +126,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 799 | 0 | 3 | None | None | None |
 | ep04-tallest-men-netherlands | threads | Mon 19:00 | views | 1 | None | None | None | 0 | 0 |
 | ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1206 | 0 | 1 | None | None | None |
-| ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | -1 | 0 | None | None | None |
+| ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | 0 | 0 | None | None | None |
 | ep11-first-modern-olympics-athens | threads | Sun 10:00 | views | 1 | None | None | None | 0 | 0 |
 | ep15-no-rivers-saudi-arabia | threads | Sat 19:00 | views | 0 | None | None | None | 0 | 0 |
 | ep15-no-rivers-saudi-arabia | youtube | Sat 19:00 | views | 1214 | 0 | 0 | None | None | None |
