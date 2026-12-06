@@ -1,27 +1,27 @@
-# Channel stats — 2026-12-05T18:10Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-06T08:57Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- geo-blitz: 40 posts · +11 in 7 d · 19151 total
-- wild-files: 26 posts · +8 in 7 d · 12443 total
+- geo-blitz: 40 posts · +12 in 7 d · 19152 total
+- wild-files: 26 posts · +5 in 7 d · 12443 total
 - body-brain: 18 posts · +5 in 7 d · 7352 total
 - sports-sprint: 26 posts · +0 in 7 d · 10791 total
 
-## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (20.0 h left) — no call made
+## youtube — 56 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (5.2 h left) — no call made
 last 24 h:
+- ep11-budapest-buda-pest (geo-blitz): +1 · 613 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): geo-blitz +11 (21) · wild-files +8 (13) · body-brain +5 (9) · sports-sprint +0 (13)
+series (7 d): geo-blitz +12 (21) · wild-files +5 (13) · body-brain +5 (9) · sports-sprint +0 (13)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights · 0/64 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## instagram — 0 posts · metric — · buffer insights · 0/65 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## facebook — 0 posts · metric — · buffer insights · 0/63 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## facebook — 0 posts · metric — · buffer insights · 0/64 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (20.0 h left) — no call made
+## threads — 54 posts · metric views · buffer insights skipped: rate limited until 2026-12-06T14:08:00+00:00 (5.2 h left) — no call made
 last 24 h:
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
@@ -32,9 +32,9 @@ series (7 d): geo-blitz +0 (19) · sports-sprint +0 (13) · wild-files +0 (13) �
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights · 0/63 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## twitter — 0 posts · metric — · buffer insights · 0/64 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 1821 units on 2026-12-05
+## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 60 units on 2026-12-06
 
 ## Every post
 
@@ -61,7 +61,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep11-stethoscope-invented-paris-laennec | threads | Thu 10:00 | views | 1 | None | None | None | 0 | 0 |
 | ep26-longest-coastline-canada | threads | Wed 19:00 | views | 7 | None | None | None | 0 | 0 |
 | ep26-longest-coastline-canada | youtube | Wed 19:00 | views | 690 | 0 | 0 | None | None | None |
-| ep16-most-camels-somalia | youtube | Wed 12:00 | views | 1202 | 0 | 2 | None | None | None |
+| ep16-most-camels-somalia | youtube | Wed 12:00 | views | 1202 | 0 | 1 | None | None | None |
 | ep16-most-camels-somalia | threads | Wed 10:00 | views | 0 | None | None | None | 0 | 0 |
 | ep10-first-anaesthesia-boston-ether | threads | Tue 19:00 | views | 3 | None | None | None | 0 | 0 |
 | ep10-first-anaesthesia-boston-ether | youtube | Tue 19:00 | views | 1045 | 0 | 3 | None | None | None |
@@ -95,7 +95,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep14-fastest-animal-peregrine | youtube | Fri 19:00 | views | 1032 | 0 | 0 | 840 | None | None |
 | ep17-first-olympic-gold-connolly | youtube | Fri 12:00 | views | 39 | 0 | 0 | None | None | None |
 | ep20-coldest-capital-ulaanbaatar | youtube | Fri 12:00 | views | 542 | 0 | 0 | 161 | None | None |
-| ep13-most-wild-lions-tanzania | youtube | Thu 12:00 | views | 550 | 0 | 2 | 34 | None | None |
+| ep13-most-wild-lions-tanzania | youtube | Thu 12:00 | views | 550 | 0 | 1 | 34 | None | None |
 | ep13-most-wild-lions-tanzania | threads | Thu 10:00 | views | 2 | None | None | 0 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | threads | Wed 19:00 | views | 4 | None | None | 4 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | youtube | Wed 19:00 | views | 934 | 0 | 0 | 591 | None | None |
@@ -123,7 +123,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | 0 | None | None | None |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | None | None | None | 1 | 0 |
 | ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1009 | 0 | 1 | None | None | None |
-| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 799 | 0 | 3 | None | None | None |
+| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 799 | 0 | 2 | None | None | None |
 | ep04-tallest-men-netherlands | threads | Mon 19:00 | views | 1 | None | None | None | 0 | 0 |
 | ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1206 | 0 | 1 | None | None | None |
 | ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | 0 | 0 | None | None | None |
@@ -147,6 +147,6 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep13-southern-alps-new-zealand | youtube | Fri 09:00 | views | 1119 | 0 | 1 | None | None | None |
 | ep12-coldest-desert-antarctica | youtube | Fri 09:00 | views | 1020 | 0 | 0 | None | None | None |
 | ep11-budapest-buda-pest | threads | Fri 09:00 | views | 3 | None | None | None | 0 | 0 |
-| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 612 | 0 | 0 | None | None | None |
+| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 613 | 1 | 1 | None | None | None |
 | ep10-nile-basin-countries | threads | Fri 08:00 | views | 2 | None | None | None | 0 | 0 |
 | ep10-nile-basin-countries | youtube | Fri 08:00 | views | 543 | 0 | 0 | None | None | None |
