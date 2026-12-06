@@ -1,19 +1,20 @@
-# Channel stats — 2026-12-06T15:43Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-06T17:59Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 40 posts · +0 in 7 d · 19138 total
 - sports-sprint: 26 posts · +0 in 7 d · 10792 total
 - wild-files: 26 posts · +0 in 7 d · 12428 total
 - body-brain: 18 posts · +0 in 7 d · 7340 total
+- geo-stories: 11 posts · +0 in 7 d · 1127 total
 
-## youtube — 56 posts · metric views · buffer insights · 56/56 sent posts with metrics
+## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
 - ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
 - ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9)
+series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
@@ -21,25 +22,36 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/64 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 54 posts · metric views · buffer insights · 54/54 sent posts with metrics
+## threads — 62 posts · metric views · buffer insights · 62/62 sent posts with metrics
 last 24 h:
+- st04-diomede-islands-see-tomorrow (geo-stories): +? · 25 total
+- st07-lesotho-kingdom-in-the-sky (geo-stories): +? · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +? · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +? · 15 total
 - ep18-most-world-cup-goals-mbappe (sports-sprint): +? · 12 total
-- ep18-newest-un-member (geo-blitz): +? · 11 total
-- ep14-cricket-world-cup-wins (sports-sprint): +? · 11 total
-series (7 d): geo-blitz +0 (19) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9)
+series (7 d): geo-blitz +0 (19) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 → slots: ['19:00', '10:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/64 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 56/56 thumbnails · 56 series-playlist items · 32 channel-playlist items · 56 tagged · quota 60 units on 2026-12-06
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 276 units on 2026-12-06
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
+| st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | None | None | None | 0 | 0 |
+| st06-challenger-deep-swallows-everest | threads | Mon 19:00 | views | 3 | None | None | None | 0 | 0 |
+| st05-closest-us-state-to-africa | threads | Sun 19:00 | views | 1 | None | None | None | 0 | 0 |
+| st04-diomede-islands-see-tomorrow | threads | Sat 19:00 | views | 25 | None | None | None | 0 | 0 |
+| st08-australia-wider-than-the-moon | threads | Fri 19:00 | views | 6 | None | None | None | 0 | 0 |
+| st03-point-nemo-farthest-from-land | youtube | Fri 12:00 | views | 250 | None | None | None | 1 | 0 |
+| st03-point-nemo-farthest-from-land | threads | Fri 10:00 | views | 3 | None | None | None | 0 | 0 |
+| st02-bir-tawil-land-nobody-wants | threads | Thu 19:00 | views | 8 | None | None | None | 0 | 0 |
+| st02-bir-tawil-land-nobody-wants | youtube | Thu 19:00 | views | 554 | None | None | None | 1 | 0 |
+| st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | None | None | None | 1 | 0 |
+| st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | None | None | None | 0 | 0 |
 | ep30-highest-capital-la-paz | threads | Tue 19:00 | views | 2 | None | None | None | 0 | 0 |
 | ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1013 | 0 | None | 935 | 25 | 0 |
 | ep19-biggest-eyes-colossal-squid | threads | Tue 10:00 | views | 4 | None | None | 3 | 0 | 0 |
