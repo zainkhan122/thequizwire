@@ -1,9 +1,9 @@
-# Channel stats — 2026-12-07T09:55Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-07T19:43Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - sports-sprint: 26 posts · +0 in 7 d · 10792 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
-- geo-blitz: 40 posts · +-5 in 7 d · 19138 total
+- geo-blitz: 40 posts · +-9 in 7 d · 19138 total
 - body-brain: 19 posts · +-10 in 7 d · 7340 total
 - wild-files: 26 posts · +-11 in 7 d · 12428 total
 
@@ -14,7 +14,7 @@ last 24 h:
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
 - ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): sports-sprint +0 (13) · geo-stories +0 (3) · geo-blitz +-5 (21) · body-brain +-10 (9) · wild-files +-11 (13)
+series (7 d): sports-sprint +0 (13) · geo-stories +0 (3) · geo-blitz +-9 (21) · body-brain +-10 (9) · wild-files +-11 (13)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
@@ -24,11 +24,11 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## threads — 63 posts · metric views · buffer insights · 63/63 sent posts with metrics
 last 24 h:
+- st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
+- st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +0 · 15 total
 - ep18-most-world-cup-goals-mbappe (sports-sprint): +0 · 12 total
-- ep18-newest-un-member (geo-blitz): +0 · 11 total
-- ep14-cricket-world-cup-wins (sports-sprint): +0 · 11 total
 series (7 d): geo-blitz +0 (19) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (10) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 → slots: ['19:00', '10:00']
@@ -42,17 +42,17 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
 | ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 0 | 0 | 0 | None | 1 | 0 |
-| st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | None | None | None | 0 | 0 |
-| st06-challenger-deep-swallows-everest | threads | Mon 19:00 | views | 3 | None | None | None | 0 | 0 |
-| st05-closest-us-state-to-africa | threads | Sun 19:00 | views | 1 | None | None | None | 0 | 0 |
-| st04-diomede-islands-see-tomorrow | threads | Sat 19:00 | views | 25 | None | None | None | 0 | 0 |
-| st08-australia-wider-than-the-moon | threads | Fri 19:00 | views | 6 | None | None | None | 0 | 0 |
-| st03-point-nemo-farthest-from-land | youtube | Fri 12:00 | views | 250 | None | None | None | 1 | 0 |
-| st03-point-nemo-farthest-from-land | threads | Fri 10:00 | views | 3 | None | None | None | 0 | 0 |
-| st02-bir-tawil-land-nobody-wants | threads | Thu 19:00 | views | 8 | None | None | None | 0 | 0 |
-| st02-bir-tawil-land-nobody-wants | youtube | Thu 19:00 | views | 554 | None | None | None | 1 | 0 |
-| st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | None | None | None | 1 | 0 |
-| st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | None | None | None | 0 | 0 |
+| st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | 0 | None | None | 0 | 0 |
+| st06-challenger-deep-swallows-everest | threads | Mon 19:00 | views | 3 | 0 | None | None | 0 | 0 |
+| st05-closest-us-state-to-africa | threads | Sun 19:00 | views | 1 | 0 | None | None | 0 | 0 |
+| st04-diomede-islands-see-tomorrow | threads | Sat 19:00 | views | 25 | 0 | None | None | 0 | 0 |
+| st08-australia-wider-than-the-moon | threads | Fri 19:00 | views | 6 | 0 | None | None | 0 | 0 |
+| st03-point-nemo-farthest-from-land | youtube | Fri 12:00 | views | 250 | 0 | None | None | 1 | 0 |
+| st03-point-nemo-farthest-from-land | threads | Fri 10:00 | views | 3 | 0 | None | None | 0 | 0 |
+| st02-bir-tawil-land-nobody-wants | threads | Thu 19:00 | views | 8 | 0 | None | None | 0 | 0 |
+| st02-bir-tawil-land-nobody-wants | youtube | Thu 19:00 | views | 554 | 0 | None | None | 1 | 0 |
+| st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | 0 | None | None | 1 | 0 |
+| st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | 0 | None | None | 0 | 0 |
 | ep30-highest-capital-la-paz | threads | Tue 19:00 | views | 2 | 0 | None | None | 0 | 0 |
 | ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1013 | 0 | 0 | 935 | 25 | 0 |
 | ep19-biggest-eyes-colossal-squid | threads | Tue 10:00 | views | 4 | 0 | None | 3 | 0 | 0 |
@@ -98,7 +98,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep23-most-tsunamis-pacific | threads | Mon 10:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep08-most-doctors-cuba | threads | Sun 19:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep08-most-doctors-cuba | youtube | Sun 19:00 | views | 714 | 0 | 0 | None | 27 | 0 |
-| ep22-most-oil-venezuela | youtube | Sun 12:00 | views | 1059 | -1 | 0 | None | 22 | 0 |
+| ep22-most-oil-venezuela | youtube | Sun 12:00 | views | 1059 | 0 | 0 | None | 22 | 0 |
 | ep22-most-oil-venezuela | threads | Sun 10:00 | views | 0 | 0 | None | None | 0 | 0 |
 | ep21-most-lakes-canada | threads | Sat 19:00 | views | 6 | 0 | None | None | 0 | 0 |
 | ep21-most-lakes-canada | youtube | Sat 19:00 | views | 1040 | 0 | 0 | None | 18 | 2 |
@@ -108,11 +108,11 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep14-fastest-animal-peregrine | youtube | Fri 19:00 | views | 1032 | 0 | 0 | 840 | 29 | 1 |
 | ep17-first-olympic-gold-connolly | youtube | Fri 12:00 | views | 39 | 0 | 0 | None | 0 | 0 |
 | ep20-coldest-capital-ulaanbaatar | youtube | Fri 12:00 | views | 542 | 0 | 0 | 161 | 46 | 0 |
-| ep13-most-wild-lions-tanzania | youtube | Thu 12:00 | views | 546 | -4 | -3 | 34 | 30 | 0 |
+| ep13-most-wild-lions-tanzania | youtube | Thu 12:00 | views | 546 | 0 | -3 | 34 | 30 | 0 |
 | ep13-most-wild-lions-tanzania | threads | Thu 10:00 | views | 2 | 0 | None | 0 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | threads | Wed 19:00 | views | 4 | 0 | None | 4 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | youtube | Wed 19:00 | views | 934 | 0 | 0 | 591 | 51 | 0 |
-| ep06-most-stroke-deaths-china | youtube | Wed 12:00 | views | 927 | -1 | -1 | 310 | 57 | 0 |
+| ep06-most-stroke-deaths-china | youtube | Wed 12:00 | views | 927 | 0 | -1 | 310 | 57 | 0 |
 | ep06-most-stroke-deaths-china | threads | Wed 10:00 | views | 3 | 0 | None | 3 | 0 | 0 |
 | ep19-coldest-inhabited-oymyakon | threads | Tue 19:00 | views | 0 | 0 | None | 0 | 0 | 0 |
 | ep19-coldest-inhabited-oymyakon | youtube | Tue 19:00 | views | 1042 | 0 | 0 | 920 | 25 | 0 |
@@ -122,23 +122,23 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 725 | 0 | 0 | 446 | 16 | 0 |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | 0 | None | None | 0 | 0 |
-| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1058 | -10 | -9 | None | 85 | 0 |
+| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1058 | 0 | -9 | None | 85 | 0 |
 | ep14-cricket-world-cup-wins | youtube | Sat 12:00 | views | 674 | 0 | 0 | None | 7 | 0 |
 | ep18-newest-un-member | threads | Fri 19:00 | views | 11 | 0 | None | None | 0 | 0 |
-| ep18-newest-un-member | youtube | Fri 12:00 | views | 843 | -9 | -5 | None | 50 | 1 |
+| ep18-newest-un-member | youtube | Fri 12:00 | views | 843 | 0 | -9 | None | 50 | 1 |
 | ep13-first-marathon-greece | threads | Fri 10:00 | views | 6 | 0 | None | None | 0 | 0 |
 | ep16-longest-border-canada-usa | threads | Thu 19:00 | views | 3 | 0 | None | None | 0 | 0 |
 | ep13-first-marathon-greece | youtube | Thu 19:00 | views | 969 | 0 | 0 | None | 117 | 0 |
 | ep16-longest-border-canada-usa | youtube | Thu 12:00 | views | 1027 | 0 | 0 | None | 76 | 0 |
 | ep11-most-elephants-botswana | threads | Thu 10:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep12-most-world-cups-brazil | threads | Wed 19:00 | views | 4 | 0 | None | None | 0 | 0 |
-| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | -1 | 0 | None | 79 | 0 |
+| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | 0 | 0 | None | 79 | 0 |
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | 0 | None | 48 | 0 |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | 0 | None | None | 1 | 0 |
-| ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1008 | -1 | -1 | None | 124 | 2 |
-| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 792 | -7 | -5 | None | 118 | 0 |
+| ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1008 | 0 | -1 | None | 124 | 2 |
+| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 792 | 0 | -5 | None | 118 | 0 |
 | ep04-tallest-men-netherlands | threads | Mon 19:00 | views | 1 | 0 | None | None | 0 | 0 |
-| ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1203 | -3 | -3 | None | 69 | 1 |
+| ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1203 | 0 | -3 | None | 69 | 1 |
 | ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | 0 | 0 | None | 35 | 0 |
 | ep11-first-modern-olympics-athens | threads | Sun 10:00 | views | 1 | 0 | None | None | 0 | 0 |
 | ep15-no-rivers-saudi-arabia | threads | Sat 19:00 | views | 0 | 0 | None | None | 0 | 0 |
@@ -146,9 +146,9 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep09-galapagos-penguin-equator | threads | Sat 10:00 | views | 0 | 0 | None | None | 0 | 0 |
 | ep08-most-wild-tigers-india | threads | Sat 10:00 | views | 2 | 0 | None | None | 1 | 0 |
 | ep07-arctic-tern-migration | threads | Sat 09:00 | views | 1 | 0 | None | None | 0 | 0 |
-| ep09-galapagos-penguin-equator | youtube | Sat 09:00 | views | 1149 | -2 | -2 | None | 62 | 0 |
+| ep09-galapagos-penguin-equator | youtube | Sat 09:00 | views | 1149 | 0 | -2 | None | 62 | 0 |
 | ep10-grand-slam-on-grass-wimbledon | threads | Sat 09:00 | views | 0 | 0 | None | None | 0 | 0 |
-| ep08-most-wild-tigers-india | youtube | Sat 09:00 | views | 1098 | -1 | -1 | None | 86 | 0 |
+| ep08-most-wild-tigers-india | youtube | Sat 09:00 | views | 1098 | 0 | -1 | None | 86 | 0 |
 | ep07-arctic-tern-migration | youtube | Sat 09:00 | views | 1033 | 0 | 0 | None | 19 | 0 |
 | ep09-basketball-invented-springfield | threads | Fri 11:00 | views | 0 | 0 | None | None | 0 | 0 |
 | ep10-grand-slam-on-grass-wimbledon | youtube | Fri 11:00 | views | 1221 | 0 | 0 | None | 97 | 2 |
@@ -157,9 +157,9 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=4 med 2.0
 | ep13-southern-alps-new-zealand | threads | Fri 10:00 | views | 15 | 0 | None | None | 1 | 0 |
 | ep14-most-time-zones-france | youtube | Fri 10:00 | views | 1267 | 0 | 0 | None | 113 | 1 |
 | ep12-coldest-desert-antarctica | threads | Fri 09:00 | views | 6 | 0 | None | None | 0 | 0 |
-| ep13-southern-alps-new-zealand | youtube | Fri 09:00 | views | 1117 | -2 | -1 | None | 129 | 0 |
+| ep13-southern-alps-new-zealand | youtube | Fri 09:00 | views | 1117 | 0 | -1 | None | 129 | 0 |
 | ep12-coldest-desert-antarctica | youtube | Fri 09:00 | views | 1020 | 0 | 0 | None | 161 | 3 |
 | ep11-budapest-buda-pest | threads | Fri 09:00 | views | 3 | 0 | None | None | 0 | 0 |
-| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 611 | -2 | -1 | None | 48 | 2 |
+| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 611 | 0 | -1 | None | 48 | 2 |
 | ep10-nile-basin-countries | threads | Fri 08:00 | views | 2 | 0 | None | None | 0 | 0 |
 | ep10-nile-basin-countries | youtube | Fri 08:00 | views | 543 | 0 | 0 | None | 31 | 0 |
