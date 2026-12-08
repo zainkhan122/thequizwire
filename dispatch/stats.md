@@ -1,11 +1,11 @@
-# Channel stats — 2026-12-08T05:43Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-08T21:27Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- body-brain: 20 posts · +295 in 7 d · 7645 total
+- body-brain: 20 posts · +294 in 7 d · 7645 total
 - sports-sprint: 26 posts · +0 in 7 d · 10792 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 - geo-blitz: 40 posts · +-9 in 7 d · 19138 total
-- wild-files: 26 posts · +-11 in 7 d · 12428 total
+- wild-files: 26 posts · +-12 in 7 d · 12428 total
 
 ## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
@@ -14,7 +14,7 @@ last 24 h:
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
 - ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): sports-sprint +0 (13) · geo-stories +0 (3) · geo-blitz +-9 (21) · body-brain +-10 (9) · wild-files +-11 (13)
+series (7 d): sports-sprint +0 (13) · geo-stories +0 (3) · geo-blitz +-9 (21) · body-brain +-11 (9) · wild-files +-12 (13)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
@@ -35,7 +35,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=5 med 4
 
 ## twitter — 0 posts · metric — · buffer insights · 0/66 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 120 units on 2026-12-07
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 60 units on 2026-12-08
 
 ## Every post
 
@@ -123,7 +123,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=5 med 4
 | ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 725 | 0 | 0 | 446 | 16 | 0 |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | 0 | None | None | 0 | 0 |
-| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1058 | 0 | -9 | None | 85 | 0 |
+| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1058 | 0 | -10 | None | 85 | 0 |
 | ep14-cricket-world-cup-wins | youtube | Sat 12:00 | views | 674 | 0 | 0 | None | 7 | 0 |
 | ep18-newest-un-member | threads | Fri 19:00 | views | 11 | 0 | None | None | 0 | 0 |
 | ep18-newest-un-member | youtube | Fri 12:00 | views | 843 | 0 | -9 | None | 50 | 1 |
@@ -133,7 +133,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=5 med 4
 | ep16-longest-border-canada-usa | youtube | Thu 12:00 | views | 1027 | 0 | 0 | None | 76 | 0 |
 | ep11-most-elephants-botswana | threads | Thu 10:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep12-most-world-cups-brazil | threads | Wed 19:00 | views | 4 | 0 | None | None | 0 | 0 |
-| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | 0 | 0 | None | 79 | 0 |
+| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | 0 | -1 | None | 79 | 0 |
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | 0 | None | 48 | 0 |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | 0 | None | None | 1 | 0 |
 | ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1008 | 0 | -1 | None | 124 | 2 |
