@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""tools/daily_pick.py — choose today's 1–3 episodes from the authored backlog (GitHub Actions `daily` workflow).
+"""tools/daily_pick.py — choose today's single episode by default from the authored backlog (GitHub Actions `daily` workflow).
 
-  python3 tools/daily_pick.py [--date YYYY-MM-DD] [--min 1] [--max 3] [--dry]
+  python3 tools/daily_pick.py [--date YYYY-MM-DD] [--min 1] [--max 1] [--dry]
 
 Backlog = every `series/*/ep*/episode.json` with `"status": "ready"` (set by the author once the local gates pass and the
 episode has been reviewed) that has no scheduled/sent post in dispatch/ledger.json and is not already in dispatch/daily.json.
-Count = a date-seeded random int in [min, max] (so reruns on the same day pick the same set; the cadence looks human:
-some days one, some days three). Order = series rotation (the series published least recently goes first), then episode
+Default count is one. The production workflow hard-codes min=max=1 to protect shared Buffer queue slots; explicit CLI
+flags remain available for deliberate one-off planning. Order = editorial ship-by date, then series rotation, then episode
 number. Prints the chosen episode dirs space-separated on stdout; records the plan in dispatch/daily.json unless --dry.
 """
 import argparse, json, random, sys
@@ -26,7 +26,7 @@ def v4_ok(ep):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--date"); ap.add_argument("--min", type=int, default=1); ap.add_argument("--max", type=int, default=3); ap.add_argument("--dry", action="store_true"); ap.add_argument("--if-unplanned", action="store_true", help="print nothing if today is already planned (safe cron retry)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--date"); ap.add_argument("--min", type=int, default=1); ap.add_argument("--max", type=int, default=1); ap.add_argument("--dry", action="store_true"); ap.add_argument("--if-unplanned", action="store_true", help="print nothing if today is already planned (safe cron retry)")
     a = ap.parse_args(); day = a.date or date.today().isoformat()
     ledger = json.loads((ROOT / "dispatch/ledger.json").read_text()).get("posts", [])
     done = {p["episode"] for p in ledger if p.get("state") in ("scheduled", "sending", "sent")}
