@@ -1,19 +1,19 @@
-# Channel stats — 2026-12-09T21:09Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-10T00:08Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - body-brain: 20 posts · +310 in 7 d · 7651 total
-- geo-blitz: 40 posts · +0 in 7 d · 19138 total
-- sports-sprint: 27 posts · +0 in 7 d · 10792 total
-- wild-files: 26 posts · +0 in 7 d · 12428 total
+- sports-sprint: 27 posts · +4 in 7 d · 10798 total
+- geo-blitz: 40 posts · +0 in 7 d · 19142 total
+- wild-files: 26 posts · +0 in 7 d · 12431 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
-- ep29-most-islands-sweden (geo-blitz): +0 · 1398 total
-- ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1283 total
-- ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
+- ep29-most-islands-sweden (geo-blitz): +3 · 1401 total
+- ep19-biggest-eyes-colossal-squid (wild-files): +2 · 1285 total
+- ep21-first-f1-championship-race-silverstone (sports-sprint): +2 · 315 total
+- ep30-highest-capital-la-paz (geo-blitz): +1 · 1014 total
+- ep17-longest-flight-without-landing-swift (wild-files): +1 · 432 total
 series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
@@ -29,8 +29,8 @@ last 24 h:
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-series (7 d): body-brain +310 (11) · geo-blitz +0 (19) · sports-sprint +0 (14) · wild-files +0 (13) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=6 med 2.0
+series (7 d): body-brain +310 (11) · sports-sprint +4 (14) · geo-blitz +0 (19) · wild-files +0 (13) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=7 med 4
 → slots: ['19:00', '10:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/67 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
@@ -41,7 +41,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=6 med 2.0
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
+| ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | None | 4 | 4 | 0 | 0 |
 | ep16-who-discovered-penicillin-britain-fleming | threads | Mon 19:00 | views | 5 | 5 | 5 | 0 | 0 | 0 |
 | ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 305 | 0 | 305 | 305 | 1 | 0 |
 | st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | 0 | None | None | 0 | 0 |
@@ -56,15 +56,15 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=6 med 2.0
 | st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | 0 | None | None | 1 | 0 |
 | st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | 0 | None | None | 0 | 0 |
 | ep30-highest-capital-la-paz | threads | Tue 19:00 | views | 2 | 0 | None | None | 0 | 0 |
-| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1013 | 0 | None | 935 | 25 | 0 |
+| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1014 | 1 | None | 935 | 25 | 0 |
 | ep19-biggest-eyes-colossal-squid | threads | Tue 10:00 | views | 4 | 0 | None | 3 | 0 | 0 |
 | ep29-most-islands-sweden | threads | Mon 19:00 | views | 5 | 0 | None | None | 0 | 0 |
-| ep19-biggest-eyes-colossal-squid | youtube | Mon 19:00 | views | 1283 | 0 | None | None | 65 | 0 |
-| ep29-most-islands-sweden | youtube | Mon 12:00 | views | 1398 | 0 | None | None | 75 | 0 |
+| ep19-biggest-eyes-colossal-squid | youtube | Mon 19:00 | views | 1285 | 2 | None | None | 65 | 0 |
+| ep29-most-islands-sweden | youtube | Mon 12:00 | views | 1401 | 3 | None | None | 75 | 0 |
 | ep21-first-f1-championship-race-silverstone | threads | Mon 10:00 | views | 10 | 0 | None | None | 0 | 0 |
 | ep17-longest-flight-without-landing-swift | threads | Sun 19:00 | views | 0 | 0 | None | None | 0 | 0 |
-| ep21-first-f1-championship-race-silverstone | youtube | Sun 19:00 | views | 313 | 0 | None | None | 15 | 0 |
-| ep17-longest-flight-without-landing-swift | youtube | Sun 12:00 | views | 431 | 0 | None | None | 81 | 0 |
+| ep21-first-f1-championship-race-silverstone | youtube | Sun 19:00 | views | 315 | 2 | None | None | 15 | 0 |
+| ep17-longest-flight-without-landing-swift | youtube | Sun 12:00 | views | 432 | 1 | None | None | 81 | 0 |
 | ep18-loudest-animal-sperm-whale | threads | Sat 19:00 | views | 9 | 0 | None | None | 0 | 0 |
 | ep28-river-most-water-amazon | youtube | Sat 19:00 | views | 1101 | 0 | None | None | 60 | 0 |
 | ep18-loudest-animal-sperm-whale | youtube | Sat 12:00 | views | 1044 | 0 | None | None | 65 | 0 |
