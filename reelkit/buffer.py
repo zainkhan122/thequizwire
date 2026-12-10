@@ -448,7 +448,7 @@ def _create_rows(c, L, P, clients, existing, lim, down, taken, jobs, live, no_ve
     """Shared by dispatch and retry: for every (episode, channel) row create the Buffer post, or queue it in pending.json
     with the reason. A channel whose Buffer account is rate-limited gets no API call; YouTube falls back to a direct
     Data-API upload when the OAuth secrets are present. Returns (created, skipped, failed, deferred)."""
-    cap = int(c["buffer"].get("queue_limit_per_channel", 14)); T = dict(created=0, skipped=0, failed=0, deferred=0)
+    cap = int(c["buffer"].get("queue_limit_per_channel", 10)); T = dict(created=0, skipped=0, failed=0, deferred=0)
     for name, ep_dir, kit, media_url, rows in jobs:
         print(f"== {name}")
         if no_verify and not live: print(f"   media (unverified, dry-run): {media_url}")

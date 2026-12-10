@@ -51,7 +51,7 @@
   },
   "mode": "addToQueue",
   "scheduling_type": "automatic",
-  "queue_limit_per_channel": 14,
+  "queue_limit_per_channel": 10,
   "request_spacing_seconds": 2.0,
   "max_attempts": 4,
   "discovered_at": "2026-10-16T09:37:37+00:00",
