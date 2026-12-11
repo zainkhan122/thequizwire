@@ -32,8 +32,8 @@ W, H, FPS = 1920, 1080, 30
 FONTS = {"lilita": REPO / "fonts/LilitaOne-Regular.ttf", "oswald": REPO / "fonts/Oswald.ttf", "anton": REPO / "fonts/Anton-Regular.ttf"}
 INK, CREAM, YELLOW = "#141414", "#FFF6E5", "#FFD400"
 INTRO_S, BUMPER_S, OUTRO_S = 2.4, 1.0, 6.0
-CTA_TAIL, FADE = 0.25, 0.3                      # each question ends CTA_TAIL s into its Short CTA scene ("follow us" belongs to the Short), with a FADE-s fade.
-                                                # Wide renders are already cut by compose (layout.CTA_HOLD_WIDE = 0.6 s): this trims the last 0.35 s of map hold, nothing else.
+CTA_TAIL, FADE = 0.0, 0.3                       # stop at the Short-only CTA scene boundary; the last FADE s is the preceding story's silent handoff.
+                                                # Wide renders retain 0.6 s of CTA, but the final voice line starts there and must not be cut mid-sentence.
 
 
 def ffmpeg():
@@ -173,14 +173,21 @@ def thumbnail(path, series, title, n, cover=None):
 
 # ---------------------------------------------------------------- sources
 def cut_point(ep, src, full):
-    """Seconds to keep of an episode: up to CTA_TAIL s into the Short's CTA scene, read from the real timeline shipped next to the
-    render (<STEM>.timeline.json — render.yml `wide` stage). Falls back to the repo timeline only if it is not an estimate."""
+    """Keep the complete story and stop at the Short-only CTA boundary, before its spoken line begins.
+
+    Read the real scene start from the timeline shipped next to the render (<STEM>.timeline.json — render.yml `wide` stage).
+    The wide MP4 intentionally ends 0.6 s into that CTA, so its duration is shorter than timeline.total; that is expected.
+    Falls back to the repo timeline only if it is not an estimate."""
     for cand in (src.parent / (naming.stem(ep) + ".timeline.json"), ep / "timeline.json"):
         if not cand.exists(): continue
         T = json.loads(cand.read_text())
         if cand == ep / "timeline.json" and T.get("estimated"): continue
         cta = [sc for sc in T.get("scenes", []) if sc.get("role") == "cta"]
-        if cta: return min(full, float(cta[0]["start"]) + CTA_TAIL), f"cta@{cta[0]['start']:.2f}s ({cand.name})"
+        if cta:
+            start = float(cta[0]["start"])
+            if full + 0.05 < start:
+                sys.exit(f"longform: {src.name} ends at {full:.2f}s before its CTA/story boundary {start:.2f}s — wide source is truncated")
+            return min(full, start + CTA_TAIL), f"cta@{start:.2f}s ({cand.name})"
     return full, "no timeline — kept whole (CTA included)"
 
 

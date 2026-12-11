@@ -10,6 +10,22 @@ def test_mmss():
     assert L.mmss(0) == "00:00" and L.mmss(61.4) == "01:01" and L.mmss(3600) == "1:00:00"
 
 
+def test_cut_point_stops_before_short_cta(tmp_path):
+    ep = tmp_path / "ep"; ep.mkdir()
+    (ep / "episode.json").write_text(json.dumps({"title": "Question"}))
+    rel = tmp_path / "release"; rel.mkdir()
+    src = rel / "Question.wide.mp4"; src.touch()
+    (rel / "Question.timeline.json").write_text(json.dumps({"estimated": False, "scenes": [{"role": "cta", "start": 31.178}]}))
+    keep, why = L.cut_point(ep, src, 31.8)    # wide source runs 0.6 s into CTA, but CTA speech belongs to the Short
+    assert abs(keep - 31.178) < 1e-6 and why.startswith("cta@31.18s")
+    try:
+        L.cut_point(ep, src, 31.0)
+    except SystemExit as ex:
+        assert "truncated" in str(ex)
+    else:
+        assert False, "a wide source ending before the CTA/story boundary must be refused"
+
+
 def test_cards_render(tmp_path):
     ch, reg = L.registry(); s = reg["geo-blitz"]
     L.card_intro(tmp_path / "i.jpg", s, "Can you beat this geography quiz? Eleven questions most people get wrong", 11, ch)
