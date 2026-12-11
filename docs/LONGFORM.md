@@ -15,6 +15,9 @@ channel's public face; a **native 16:9 composition** (the vertical Short is neve
    (sources + sha of every input). A missing wide render is a hard error — never fewer questions than the title promises.
 4. Upload is manual for now (title/description/chapters from the release). Measured: 2-question smoke ≈ 2 min on the free runner.
 
+## Weekly category rotation and deduplication
+`longform-publish.yml` reads the latest `dispatch/ledger.json` before any media hosting or schedule writes. The weekly quiz-compilation order is **Geo Blitz → Wild Files → Sports Sprint → Body & Brain** (the feed order in `docs/VARIETY.md`; Geo Stories is a separate story format). The publisher refuses an out-of-turn category and rejects any source episode already used by an active/sent long-form compilation. It also records `series` and `source_episodes` on new ledger rows so future checks do not depend only on filenames. Re-running the same slug is allowed for partial-publication recovery; existing channel rows remain idempotently skipped.
+
 ## Gotchas
 - Only episodes rendered after 2026-11-29 have wide masters; older published Shorts must be re-rendered (`cloud.py render --tag …`).
 - shapelint Q25 (cue words / research VO anchors must exist in the narration) exists because reworded hooks killed four backlog renders.

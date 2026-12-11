@@ -7,14 +7,15 @@ on:
       slug:
         description: 'Compilation slug (longform/<slug>/copy.json; cover.jpg can come from the release asset <slug>.jpg)'
         required: true
-        default: 'geo-blitz-vol-1'
+        default: 'sports-sprint-vol-1'
       release:
         description: 'Release tag holding <slug>.mp4'
         required: true
-        default: 'longform-geo-blitz-vol-1'
+        default: 'longform-sports-sprint-vol-1'
       publish_at:
-        description: 'Local wall time, e.g. 2026-12-01T19:00'
+        description: 'Local wall time, e.g. 2026-12-20T19:00'
         required: true
+        default: '2026-12-20T19:00'
       tz:
         description: 'IANA timezone of publish_at'
         default: 'America/New_York'

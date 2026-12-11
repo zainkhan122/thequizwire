@@ -109,3 +109,45 @@ def test_media_release_prune_uses_sent_plus_retention(monkeypatch, tmp_path):
     assert deleted == [2]
     assert not index["release_assets"]
     assert saved and saved[0][1]["release_assets"] == ["tag/video.mp4"]
+
+
+def _write_longform_spec(root, slug, series, episodes):
+    path = root / "longform" / f"{slug}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"slug": slug, "series": series, "episodes": episodes}))
+
+
+def test_longform_dedupe_requires_next_category_after_wild_files(tmp_path, monkeypatch, capsys):
+    _write_longform_spec(tmp_path, "geo-blitz-vol-1", "geo-blitz", ["series/geo-blitz/ep1"])
+    _write_longform_spec(tmp_path, "wild-files-vol-1", "wild-files", ["series/wild-files/ep1"])
+    monkeypatch.setattr(lp, "ROOT", tmp_path)
+    sports = {"slug": "sports-sprint-vol-1", "series": "sports-sprint", "episodes": ["series/sports-sprint/ep12", "series/sports-sprint/ep13"]}
+    ledger = {"posts": [
+        {"kind": "longform", "episode": "geo-blitz-vol-1", "platform": "youtube", "state": "scheduled", "due_at": "2026-12-02T00:00:00Z"},
+        {"kind": "longform", "episode": "wild-files-vol-1", "platform": "youtube", "state": "scheduled", "due_at": "2026-12-14T00:00:00Z"},
+        {"kind": "longform", "episode": "wild-files-vol-1", "platform": "instagram", "state": "sent", "due_at": "2026-12-14T01:00:00Z"},
+    ]}
+    lp.longform_dedupe_preflight("sports-sprint-vol-1", sports, ledger)
+    assert "sports-sprint is next" in capsys.readouterr().out
+    geo = {"slug": "geo-blitz-vol-2", "series": "geo-blitz", "episodes": ["series/geo-blitz/ep2"]}
+    with pytest.raises(SystemExit, match="next weekly category after wild-files.*is sports-sprint, not geo-blitz"):
+        lp.longform_dedupe_preflight("geo-blitz-vol-2", geo, ledger)
+
+
+def test_longform_dedupe_rejects_reused_source_episode(tmp_path, monkeypatch):
+    _write_longform_spec(tmp_path, "sports-sprint-vol-1", "sports-sprint", ["series/sports-sprint/ep12"])
+    monkeypatch.setattr(lp, "ROOT", tmp_path)
+    current = {"slug": "sports-sprint-vol-2", "series": "sports-sprint", "episodes": ["series/sports-sprint/ep12", "series/sports-sprint/ep13"]}
+    ledger = {"posts": [{"kind": "longform", "episode": "sports-sprint-vol-1", "platform": "youtube", "state": "sent",
+                         "due_at": "2026-12-20T00:00:00Z"}]}
+    with pytest.raises(SystemExit, match="reuses source episode.*sports-sprint-vol-1.*ep12"):
+        lp.longform_dedupe_preflight("sports-sprint-vol-2", current, ledger)
+
+
+def test_longform_dedupe_allows_idempotent_resume_of_same_slug(tmp_path, monkeypatch):
+    spec = {"slug": "wild-files-vol-1", "series": "wild-files", "episodes": ["series/wild-files/ep10"]}
+    _write_longform_spec(tmp_path, "wild-files-vol-1", "wild-files", spec["episodes"])
+    monkeypatch.setattr(lp, "ROOT", tmp_path)
+    ledger = {"posts": [{"kind": "longform", "episode": "wild-files-vol-1", "platform": "youtube", "state": "scheduled",
+                         "due_at": "2026-12-14T00:00:00Z"}]}
+    lp.longform_dedupe_preflight("wild-files-vol-1", spec, ledger)

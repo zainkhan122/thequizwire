@@ -7,8 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       spec:
-        description: 'Compilation spec (e.g. longform/geo-blitz-vol-1.json)'
+        description: 'Compilation spec (e.g. longform/sports-sprint-vol-1.json)'
         required: true
+        default: 'longform/sports-sprint-vol-1.json'
       tag:
         description: 'Release tag (default: longform-<slug>)'
         required: false

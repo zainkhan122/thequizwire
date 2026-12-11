@@ -55,6 +55,76 @@ _OPENER = urllib.request.build_opener(_StripAuthOnRedirect())
 def log(*a): print(*a, flush=True)
 
 
+# Weekly long-form category rotation documented in docs/VARIETY.md. Geo Stories is a separate story format;
+# the weekly quiz compilations rotate Geo Blitz → Wild Files → Sports Sprint → Body & Brain.
+LONGFORM_ROTATION = ("geo-blitz", "wild-files", "sports-sprint", "body-brain")
+LONGFORM_ACTIVE_STATES = {"scheduled", "sending", "sent"}
+
+
+def _source_ids(values):
+    return sorted({Path(str(v)).name for v in values or [] if str(v).strip()})
+
+
+def _spec_for_slug(slug):
+    path = ROOT / "longform" / f"{slug}.json"
+    if not path.is_file(): return None
+    try: spec = json.loads(path.read_text())
+    except Exception as e: sys.exit(f"longform_publish: cannot read prior longform spec {path}: {e}")
+    return spec
+
+
+def _ledger_time(row):
+    for key in ("due_at", "created_at", "recorded_at"):
+        value = row.get(key)
+        if not value: continue
+        try:
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if dt.tzinfo is None: dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            pass
+    return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def longform_dedupe_preflight(slug, spec, ledger):
+    """Fail before hosting or scheduling if the category is out of rotation or source episodes were reused."""
+    if spec.get("slug") != slug: sys.exit(f"longform_publish: spec slug {spec.get('slug')!r} does not match {slug!r}")
+    series = spec.get("series")
+    if series not in LONGFORM_ROTATION:
+        sys.exit(f"longform_publish: {series!r} is not in the weekly long-form quiz rotation {', '.join(LONGFORM_ROTATION)}")
+    episode_ids = _source_ids(spec.get("episodes"))
+    if not episode_ids: sys.exit(f"longform_publish: {slug} has no source episodes")
+    if len(episode_ids) != len(spec.get("episodes", [])):
+        sys.exit(f"longform_publish: {slug} repeats a source episode internally")
+    wrong_series = [e for e in spec.get("episodes", []) if not str(e).replace("\\", "/").startswith(f"series/{series}/")]
+    if wrong_series: sys.exit(f"longform_publish: {slug} contains episode(s) outside {series}: {wrong_series}")
+
+    active = [p for p in ledger.get("posts", []) if p.get("kind") == "longform" and p.get("state") in LONGFORM_ACTIVE_STATES and p.get("episode")]
+    by_slug = {}
+    for row in active: by_slug.setdefault(row["episode"], []).append(row)
+    resuming = slug in by_slug
+    prior = []
+    for old_slug, rows in by_slug.items():
+        if old_slug == slug: continue  # idempotent recovery for a partially scheduled slug is supported below
+        old_spec = _spec_for_slug(old_slug)
+        old_series = (old_spec or {}).get("series") or next((r.get("series") for r in rows if r.get("series")), None)
+        old_episodes = _source_ids((old_spec or {}).get("episodes") or next((r.get("source_episodes") for r in rows if r.get("source_episodes")), []))
+        if not old_series or not old_episodes:
+            sys.exit(f"longform_publish: cannot verify dedup against active compilation {old_slug}; add its spec or ledger source_episodes metadata")
+        overlap = sorted(set(episode_ids) & set(old_episodes))
+        if overlap: sys.exit(f"longform_publish: {slug} reuses source episode(s) already in {old_slug}: {', '.join(overlap)}")
+        prior.append((old_slug, rows, old_series))
+
+    if prior and not resuming:
+        rot = [item for item in prior if item[2] in LONGFORM_ROTATION]
+        if rot:
+            last_slug, last_rows, last_series = max(rot, key=lambda item: max(_ledger_time(r) for r in item[1]))
+            expected = LONGFORM_ROTATION[(LONGFORM_ROTATION.index(last_series) + 1) % len(LONGFORM_ROTATION)]
+            if series != expected:
+                sys.exit(f"longform_publish: next weekly category after {last_series} ({last_slug}) is {expected}, not {series}")
+    log(f"dedupe/rotation preflight: {series} is next; {len(episode_ids)} unique source episodes; no active compilation overlap")
+
+
 def gh_token(): return os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or sys.exit("longform_publish: GH_TOKEN missing")
 
 
@@ -358,6 +428,11 @@ def main():
     when = datetime.fromisoformat(a.publish_at).replace(tzinfo=ZoneInfo(a.tz)).astimezone(timezone.utc)
     if when < datetime.now(timezone.utc) + timedelta(minutes=30): sys.exit("longform_publish: --publish-at must be ≥ 30 min ahead")
     slug = a.slug; d = ROOT / "longform" / slug
+    spec_path = ROOT / "longform" / f"{slug}.json"
+    if not spec_path.is_file(): sys.exit(f"longform_publish: missing longform/{slug}.json — cannot run category/source dedup")
+    spec = json.loads(spec_path.read_text())
+    L = B.load_ledger()
+    longform_dedupe_preflight(slug, spec, L)
     copy = json.loads((d / "copy.json").read_text()); cover = d / "cover.jpg"
     if cover.exists() and cover.stat().st_size > 2_000_000: sys.exit("longform_publish: local cover.jpg > 2 MB")
     plats = [p.strip() for p in a.channels.split(",") if p.strip()]
@@ -373,7 +448,7 @@ def main():
         if not cover.exists() or cover.stat().st_size != asset["size"]: download(asset, cover)
     if cover.stat().st_size > 2_000_000: sys.exit("longform_publish: cover image > 2 MB")
     log(f"master: {master.stat().st_size / 1e6:.1f} MB · {ffprobe_duration(master):.1f} s · cover {cover.stat().st_size / 1000:.0f} KB")
-    L = B.load_ledger(); new_rows = []; social = [p for p in plats if p in ("facebook", "instagram")]; social_urls = {}
+    new_rows = []; social = [p for p in plats if p in ("facebook", "instagram")]; social_urls = {}
     if social:
         sm = work / f"{slug}.social.mp4"
         if not sm.exists(): social_encode(master, sm)
@@ -394,6 +469,9 @@ def main():
         urls = {"mp4": social_urls[sm.name]}
         new_rows += buffer_schedule(slug, copy, urls, social, when, a.dry_run)
     if new_rows and not a.dry_run:
+        source_episodes = _source_ids(spec.get("episodes"))
+        for row in new_rows:
+            row.update({"series": spec["series"], "source_episodes": source_episodes})
         L = B.load_ledger(); L.setdefault("posts", []).extend(new_rows); B.save_ledger(L); log(f"ledger: +{len(new_rows)} row(s)")
     log("done")
 
