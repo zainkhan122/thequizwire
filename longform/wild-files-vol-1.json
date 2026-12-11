@@ -1,0 +1,25 @@
+{
+ "slug": "wild-files-vol-1",
+ "series": "wild-files",
+ "title": "11 Wild Files Questions Most People Get Wrong — Can You Beat the Timer?",
+ "episodes": [
+  "series/wild-files/ep10-komodo-dragons-indonesia",
+  "series/wild-files/ep12-polar-bears-penguins",
+  "series/wild-files/ep14-fastest-animal-peregrine",
+  "series/wild-files/ep15-longest-living-animal-greenland-shark",
+  "series/wild-files/ep17-longest-flight-without-landing-swift",
+  "series/wild-files/ep19-biggest-eyes-colossal-squid",
+  "series/wild-files/ep20-most-bird-species-colombia",
+  "series/wild-files/ep21-strongest-bite-saltwater-crocodile",
+  "series/wild-files/ep22-deepest-diving-mammal-cuviers-beaked-whale",
+  "series/wild-files/ep23-smallest-bird-bee-hummingbird-cuba",
+  "series/wild-files/ep24-most-wild-rhinos-south-africa"
+ ],
+ "source": {
+  "tags": {
+   "ep21-strongest-bite-saltwater-crocodile": "daily-2026-12-01",
+   "ep23-smallest-bird-bee-hummingbird-cuba": "daily-2026-12-04",
+   "ep24-most-wild-rhinos-south-africa": "daily-2026-12-10"
+  }
+ }
+}
