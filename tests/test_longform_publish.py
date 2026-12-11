@@ -144,10 +144,66 @@ def test_longform_dedupe_rejects_reused_source_episode(tmp_path, monkeypatch):
         lp.longform_dedupe_preflight("sports-sprint-vol-2", current, ledger)
 
 
-def test_longform_dedupe_allows_idempotent_resume_of_same_slug(tmp_path, monkeypatch):
-    spec = {"slug": "wild-files-vol-1", "series": "wild-files", "episodes": ["series/wild-files/ep10"]}
-    _write_longform_spec(tmp_path, "wild-files-vol-1", "wild-files", spec["episodes"])
+@pytest.mark.parametrize("state", ["scheduled", "sending", "sent", "published"])
+def test_longform_dedupe_fails_closed_for_same_slug_in_ledger(tmp_path, monkeypatch, state):
+    slug = "wild-files-vol-1"
+    spec = {"slug": slug, "series": "wild-files", "episodes": ["series/wild-files/ep10"]}
     monkeypatch.setattr(lp, "ROOT", tmp_path)
-    ledger = {"posts": [{"kind": "longform", "episode": "wild-files-vol-1", "platform": "youtube", "state": "scheduled",
-                         "due_at": "2026-12-14T00:00:00Z"}]}
-    lp.longform_dedupe_preflight("wild-files-vol-1", spec, ledger)
+    # Legacy rows without kind metadata must also trip the slug-level guard.
+    ledger = {"posts": [{"episode": slug, "platform": "youtube", "state": state, "due_at": "2026-12-14T00:00:00Z"}]}
+    with pytest.raises(SystemExit, match="duplicate guard: wild-files-vol-1 already has scheduled/published ledger row"):
+        lp.longform_dedupe_preflight(slug, spec, ledger)
+
+
+def _compilation_release(tag):
+    return {"tag_name": tag, "draft": False, "prerelease": False,
+            "assets": [{"name": "manifest.json"}, {"name": "chapters.txt"}, {"name": "compiled.mp4"}]}
+
+
+def _release_manifest(slug, episodes):
+    return {"slug": slug, "sources": [{"episode": episode} for episode in episodes]}
+
+
+def test_release_dedupe_accepts_exact_target_and_rejects_overlap(monkeypatch):
+    slug = "sports-sprint-vol-1"
+    target_tag = f"longform-{slug}"
+    spec = {"slug": slug, "series": "sports-sprint", "episodes": ["series/sports-sprint/ep13", "series/sports-sprint/ep14"]}
+    target = _compilation_release(target_tag)
+    old = _compilation_release("longform-wild-files-vol-1")
+    releases = [target, old]
+    manifests = {
+        target_tag: _release_manifest(slug, spec["episodes"]),
+        old["tag_name"]: _release_manifest("wild-files-vol-1", ["series/wild-files/ep10"]),
+    }
+    monkeypatch.setattr(lp, "list_github_releases", lambda: releases)
+    monkeypatch.setattr(lp, "release_manifest", lambda rel: manifests[rel["tag_name"]])
+    lp.longform_release_dedupe_preflight(slug, spec, target_tag)
+
+    repeated = _compilation_release("longform-sports-sprint-vol-2")
+    releases.append(repeated)
+    manifests[repeated["tag_name"]] = _release_manifest("sports-sprint-vol-2", ["series/sports-sprint/ep14"])
+    with pytest.raises(SystemExit, match="reuses source episode.*release longform-sports-sprint-vol-2.*ep14"):
+        lp.longform_release_dedupe_preflight(slug, spec, target_tag)
+
+
+def test_release_dedupe_rejects_duplicate_compilation_slug(monkeypatch):
+    slug = "sports-sprint-vol-1"; target_tag = f"longform-{slug}"
+    spec = {"slug": slug, "series": "sports-sprint", "episodes": ["series/sports-sprint/ep13"]}
+    target = _compilation_release(target_tag); duplicate = _compilation_release("longform-sports-sprint-vol-1-rebuild")
+    releases = [target, duplicate]
+    manifests = {
+        target_tag: _release_manifest(slug, spec["episodes"]),
+        duplicate["tag_name"]: _release_manifest(slug, spec["episodes"]),
+    }
+    monkeypatch.setattr(lp, "list_github_releases", lambda: releases)
+    monkeypatch.setattr(lp, "release_manifest", lambda rel: manifests[rel["tag_name"]])
+    with pytest.raises(SystemExit, match="duplicate compilation slug sports-sprint-vol-1.*longform-sports-sprint-vol-1-rebuild"):
+        lp.longform_release_dedupe_preflight(slug, spec, target_tag)
+
+
+def test_release_dedupe_fails_closed_if_target_release_missing(monkeypatch):
+    monkeypatch.setattr(lp, "list_github_releases", lambda: [_compilation_release("longform-wild-files-vol-1")])
+    monkeypatch.setattr(lp, "release_manifest", lambda rel: _release_manifest("wild-files-vol-1", ["series/wild-files/ep10"]))
+    spec = {"slug": "sports-sprint-vol-1", "series": "sports-sprint", "episodes": ["series/sports-sprint/ep13"]}
+    with pytest.raises(SystemExit, match="expected compilation release longform-sports-sprint-vol-1 was not found"):
+        lp.longform_release_dedupe_preflight("sports-sprint-vol-1", spec, "longform-sports-sprint-vol-1")

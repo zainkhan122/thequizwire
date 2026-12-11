@@ -58,11 +58,12 @@ def log(*a): print(*a, flush=True)
 # Weekly long-form category rotation documented in docs/VARIETY.md. Geo Stories is a separate story format;
 # the weekly quiz compilations rotate Geo Blitz → Wild Files → Sports Sprint → Body & Brain.
 LONGFORM_ROTATION = ("geo-blitz", "wild-files", "sports-sprint", "body-brain")
-LONGFORM_ACTIVE_STATES = {"scheduled", "sending", "sent"}
+LONGFORM_ACTIVE_STATES = {"scheduled", "sending", "sent", "published"}
+LONGFORM_RELEASE_PREFIXES = ("longform-src-", "longform-media-")
 
 
 def _source_ids(values):
-    return sorted({Path(str(v)).name for v in values or [] if str(v).strip()})
+    return sorted({Path(str(v).replace(chr(92), "/")).name for v in values or [] if str(v).strip()})
 
 
 def _spec_for_slug(slug):
@@ -87,7 +88,7 @@ def _ledger_time(row):
 
 
 def longform_dedupe_preflight(slug, spec, ledger):
-    """Fail before hosting or scheduling if the category is out of rotation or source episodes were reused."""
+    """Fail before hosting if this slug is already scheduled/published, or its sources were used before."""
     if spec.get("slug") != slug: sys.exit(f"longform_publish: spec slug {spec.get('slug')!r} does not match {slug!r}")
     series = spec.get("series")
     if series not in LONGFORM_ROTATION:
@@ -96,16 +97,21 @@ def longform_dedupe_preflight(slug, spec, ledger):
     if not episode_ids: sys.exit(f"longform_publish: {slug} has no source episodes")
     if len(episode_ids) != len(spec.get("episodes", [])):
         sys.exit(f"longform_publish: {slug} repeats a source episode internally")
-    wrong_series = [e for e in spec.get("episodes", []) if not str(e).replace("\\", "/").startswith(f"series/{series}/")]
+    wrong_series = [e for e in spec.get("episodes", []) if not str(e).replace(chr(92), "/").startswith(f"series/{series}/")]
     if wrong_series: sys.exit(f"longform_publish: {slug} contains episode(s) outside {series}: {wrong_series}")
 
-    active = [p for p in ledger.get("posts", []) if p.get("kind") == "longform" and p.get("state") in LONGFORM_ACTIVE_STATES and p.get("episode")]
+    duplicate_rows = [p for p in ledger.get("posts", [])
+                      if p.get("episode") == slug and str(p.get("state", "")).lower() in LONGFORM_ACTIVE_STATES]
+    if duplicate_rows:
+        details = ", ".join(sorted({f"{p.get('platform', '?')}:{p.get('state')}" for p in duplicate_rows}))
+        sys.exit(f"longform_publish: duplicate guard: {slug} already has scheduled/published ledger row(s) ({details}); reconcile manually")
+
+    active = [p for p in ledger.get("posts", []) if p.get("kind") == "longform"
+              and str(p.get("state", "")).lower() in LONGFORM_ACTIVE_STATES and p.get("episode")]
     by_slug = {}
     for row in active: by_slug.setdefault(row["episode"], []).append(row)
-    resuming = slug in by_slug
     prior = []
     for old_slug, rows in by_slug.items():
-        if old_slug == slug: continue  # idempotent recovery for a partially scheduled slug is supported below
         old_spec = _spec_for_slug(old_slug)
         old_series = (old_spec or {}).get("series") or next((r.get("series") for r in rows if r.get("series")), None)
         old_episodes = _source_ids((old_spec or {}).get("episodes") or next((r.get("source_episodes") for r in rows if r.get("source_episodes")), []))
@@ -115,14 +121,14 @@ def longform_dedupe_preflight(slug, spec, ledger):
         if overlap: sys.exit(f"longform_publish: {slug} reuses source episode(s) already in {old_slug}: {', '.join(overlap)}")
         prior.append((old_slug, rows, old_series))
 
-    if prior and not resuming:
+    if prior:
         rot = [item for item in prior if item[2] in LONGFORM_ROTATION]
         if rot:
             last_slug, last_rows, last_series = max(rot, key=lambda item: max(_ledger_time(r) for r in item[1]))
             expected = LONGFORM_ROTATION[(LONGFORM_ROTATION.index(last_series) + 1) % len(LONGFORM_ROTATION)]
             if series != expected:
                 sys.exit(f"longform_publish: next weekly category after {last_series} ({last_slug}) is {expected}, not {series}")
-    log(f"dedupe/rotation preflight: {series} is next; {len(episode_ids)} unique source episodes; no active compilation overlap")
+    log(f"dedupe/rotation preflight: {series} is next; {len(episode_ids)} unique source episodes; no duplicate ledger slug or active compilation overlap")
 
 
 def gh_token(): return os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or sys.exit("longform_publish: GH_TOKEN missing")
@@ -130,9 +136,91 @@ def gh_token(): return os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKE
 
 def release_assets(tag):
     repo = os.environ.get("GITHUB_REPOSITORY", "zainkhan122/thequizwire")
-    r = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/tags/{tag}",
+    r = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/tags/{urllib.parse.quote(tag, safe='-_.')}",
                                headers={"Authorization": f"Bearer {gh_token()}", "Accept": "application/vnd.github+json", "User-Agent": Y.UA})
     with urllib.request.urlopen(r, timeout=60) as resp: return {a["name"]: a for a in json.loads(resp.read())["assets"]}
+
+
+def list_github_releases():
+    """Read the complete release inventory or fail closed; pagination is required for old compilations too."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "zainkhan122/thequizwire")
+    releases = []
+    for page in range(1, 101):
+        url = f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {gh_token()}", "Accept": "application/vnd.github+json", "User-Agent": Y.UA})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp: batch = json.loads(resp.read())
+        except Exception as e:
+            sys.exit(f"longform_publish: cannot verify GitHub release history (page {page}): {type(e).__name__}: {e}")
+        if not isinstance(batch, list): sys.exit("longform_publish: GitHub release history returned an unexpected response")
+        releases.extend(batch)
+        if len(batch) < 100: return releases
+    sys.exit("longform_publish: GitHub release history exceeded 10,000 entries; refusing to schedule without a complete scan")
+
+
+def _is_compilation_release(release):
+    tag = str(release.get("tag_name", ""))
+    if not tag.startswith("longform-") or tag.startswith(LONGFORM_RELEASE_PREFIXES): return False
+    names = {str(a.get("name", "")) for a in release.get("assets", [])}
+    # Production volume releases and any other long-form build carrying a video/chapter asset count as compilations.
+    return "-vol-" in tag or "chapters.txt" in names or any(name.lower().endswith(".mp4") for name in names)
+
+
+def release_manifest(release):
+    """Read a small manifest through the authenticated Assets API without forwarding auth to GitHub's CDN."""
+    assets = [a for a in release.get("assets", []) if a.get("name") == "manifest.json"]
+    tag = release.get("tag_name", "<unknown>")
+    if len(assets) != 1: sys.exit(f"longform_publish: cannot verify compilation release {tag}; expected exactly one manifest.json asset")
+    asset = assets[0]; size = int(asset.get("size", -1)); url = str(asset.get("url", ""))
+    if size < 1 or size > 2_000_000: sys.exit(f"longform_publish: cannot verify compilation release {tag}; manifest size is invalid")
+    if urllib.parse.urlsplit(url).hostname != "api.github.com": sys.exit(f"longform_publish: cannot verify compilation release {tag}; unexpected manifest API URL")
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {gh_token()}", "Accept": "application/octet-stream", "User-Agent": Y.UA})
+    try:
+        with _OPENER.open(req, timeout=90) as resp: raw = resp.read(2_000_001)
+    except Exception as e:
+        sys.exit(f"longform_publish: cannot read manifest for compilation release {tag}: {type(e).__name__}: {e}")
+    if len(raw) != size: sys.exit(f"longform_publish: compilation release {tag} manifest is truncated or changed ({len(raw)} ≠ {size})")
+    try: data = json.loads(raw)
+    except Exception as e: sys.exit(f"longform_publish: invalid manifest for compilation release {tag}: {e}")
+    if not isinstance(data, dict): sys.exit(f"longform_publish: invalid manifest for compilation release {tag}: expected an object")
+    return data
+
+
+def longform_release_dedupe_preflight(slug, spec, expected_tag, releases=None):
+    """Require an exact target build and reject any other release with a duplicate slug or source episode."""
+    expected_ids = _source_ids(spec.get("episodes"))
+    if not expected_ids: sys.exit(f"longform_publish: {slug} has no source episodes for release deduplication")
+    inventory = list_github_releases() if releases is None else releases
+    found_expected = False
+    for release in inventory:
+        if not _is_compilation_release(release): continue
+        tag = str(release.get("tag_name", ""))
+        manifest = release_manifest(release)
+        old_slug = manifest.get("slug")
+        sources = manifest.get("sources")
+        if not isinstance(old_slug, str) or not old_slug or not isinstance(sources, list) or not sources:
+            sys.exit(f"longform_publish: cannot verify compilation release {tag}; manifest lacks slug/source metadata")
+        source_paths = [row.get("episode") for row in sources if isinstance(row, dict) and isinstance(row.get("episode"), str) and row.get("episode")]
+        if len(source_paths) != len(sources):
+            sys.exit(f"longform_publish: cannot verify compilation release {tag}; manifest has incomplete source metadata")
+        old_ids = _source_ids(source_paths)
+        if len(old_ids) != len(source_paths):
+            sys.exit(f"longform_publish: cannot verify compilation release {tag}; manifest repeats a source episode")
+        if tag == expected_tag:
+            if release.get("draft") or release.get("prerelease"):
+                sys.exit(f"longform_publish: expected compilation release {tag} is a draft or prerelease")
+            if old_slug != slug or set(old_ids) != set(expected_ids):
+                sys.exit(f"longform_publish: expected release {tag} does not match {slug}'s exact slug/source manifest")
+            found_expected = True
+            continue
+        if old_slug == slug:
+            sys.exit(f"longform_publish: duplicate compilation slug {slug} already exists in release {tag}")
+        overlap = sorted(set(expected_ids) & set(old_ids))
+        if overlap:
+            sys.exit(f"longform_publish: {slug} reuses source episode(s) already present in release {tag}: {', '.join(overlap)}")
+    if not found_expected:
+        sys.exit(f"longform_publish: expected compilation release {expected_tag} was not found in the complete GitHub release inventory")
+    log(f"release dedupe preflight: {expected_tag} manifest exactly matches {len(expected_ids)} sources; no other compilation release overlaps")
 
 
 def download(asset, dst):
@@ -433,6 +521,7 @@ def main():
     spec = json.loads(spec_path.read_text())
     L = B.load_ledger()
     longform_dedupe_preflight(slug, spec, L)
+    longform_release_dedupe_preflight(slug, spec, a.release)
     copy = json.loads((d / "copy.json").read_text()); cover = d / "cover.jpg"
     if cover.exists() and cover.stat().st_size > 2_000_000: sys.exit("longform_publish: local cover.jpg > 2 MB")
     plats = [p.strip() for p in a.channels.split(",") if p.strip()]
