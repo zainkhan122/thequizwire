@@ -489,7 +489,7 @@
    }
   },
   {
-   "at": "s07@hatteras",
+   "at": "s07",
    "do": "geo.pin_in",
    "stage": "stage_map",
    "args": {

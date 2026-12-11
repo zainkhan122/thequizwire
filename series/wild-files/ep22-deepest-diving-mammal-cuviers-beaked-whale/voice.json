@@ -72,7 +72,7 @@
     "metres": "metres"
    },
    "climax": true,
-   "speed": 1.4
+   "speed": 1.3
   },
   {
    "id": "v05",
@@ -113,10 +113,9 @@
    "tone": "tense",
    "energy": 3,
    "pause_after": 0.3,
-   "direction": "glide across the continent to the Carolina coast; the Cape Hatteras pin on 'Hatteras'; a stopwatch sticker and the 3 h 42 min card on 'hours'; a trophy sticker on 'longest' as the coast pulses; both pins leave at the end",
-   "text": "Off Cape Hatteras, it stayed under for 3 hours and 42 minutes — the longest mammal dive ever.",
+   "direction": "glide to the Carolina coast; the Cape Hatteras pin lands as the line begins; a stopwatch sticker and duration card cue the hours; a trophy lands on longest",
+   "text": "It stayed under for 3 hours and 42 minutes — the longest whale dive ever.",
    "cues": {
-    "hatteras": "hatteras",
     "hours": "hours",
     "longest": "longest"
    },
