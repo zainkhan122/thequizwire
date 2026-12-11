@@ -18,6 +18,9 @@ MEASURED against it.
         touches speech). Original take is kept at vo/orig/<id>.<ext>; shaped take = vo/<id>.wav (lossless);
         words.json is shifted; the edit is recorded in voice.json ("shaped"). Then: plan → score → build, media push.
 
+A line may set `speed` in voice.json to override the fallback base speed before its tone multiplier. This is useful
+for keeping short quiz choices crisp while letting longer narration lines move at a faster, still-checked pace.
+
 Measured per take (waveform first; whisper only locates words):
   fidelity  words actually spoken vs plan text (numbers compared as values)   FAIL > 8 % WER or a wrong number
             (base.en first; any error is re-checked with small.en — VOICE_ASR2, 'off' to disable — and the better reading kept)
@@ -51,6 +54,13 @@ TONES = {
 }
 END_HOLD = (2.0, 5.0)
 MARK_DEFAULT = 0.30           # default target for a marked pause (… : —)
+
+
+def speed_for(V: dict, line: dict, variant: float = 1.0) -> float:
+    """Kokoro speed: optional per-line base override × tone speed × sample variant."""
+    fallback = V.get("kokoro_fallback") or {"speed": 1.0}
+    base = float(line.get("speed", fallback.get("speed", 1.0)))
+    return round(base * TONES[line["tone"]]["speed"] * variant, 3)
 MARK_DROPPED = 0.12           # below this the TTS ignored the mark
 SIL_MIN = 0.15                # silence ≥ 150 ms counts as a pause
 WER_FAIL, WER_WARN = 0.08, 0.03      # FAIL needs > 8 % AND ≥ 2 unmatched words; fuzzy-matched proper nouns and glued numbers do not count
@@ -460,6 +470,12 @@ def check_plan(V):
             F.append(f"{l['id']}: tone '{l.get('tone')}' not in {sorted(TONES)}"); continue
         if not 1 <= int(l.get("energy", 0)) <= 5:
             F.append(f"{l['id']}: energy must be 1–5")
+        if l.get("speed") is not None:
+            try:
+                if not 0.8 <= float(l["speed"]) <= 2.0:
+                    F.append(f"{l['id']}: speed {l['speed']} outside 0.8–2.0")
+            except (TypeError, ValueError):
+                F.append(f"{l['id']}: speed must be a number")
         if not l.get("direction"):
             W.append(f"{l['id']}: no direction")
         last = i == len(V["lines"]) - 1
@@ -571,7 +587,7 @@ def cmd_sample(a):
         d = Path.home() / ".cache/build" / ep.name / "voice_sample"; d.mkdir(parents=True, exist_ok=True)
         kv = V.get("kokoro_fallback", {"voice": "am_michael", "speed": 1.0})
         for f in (0.94, 1.0, 1.06):
-            sp = round(kv["speed"] * TONES[line["tone"]]["speed"] * f, 3)
+            sp = speed_for(V, line, f)
             out = d / f"{line['id']}_kokoro_{sp}.wav"
             kokoro_speak(line["text"], kv["voice"], sp, str(out)); takes.append(out)
     if not takes:
@@ -617,7 +633,7 @@ def cmd_kokoro(a):
     for l in V["lines"]:
         if only and l["id"] not in only:
             continue
-        sp = round(kv["speed"] * TONES[l["tone"]]["speed"], 3)
+        sp = speed_for(V, l)
         d = kokoro_speak(l["text"], kv["voice"], sp, str(out / f"{l['id']}.wav"))
         print(f"{l['id']}  {d:5.2f}s  speed {sp}  {l['text'][:60]}")
 

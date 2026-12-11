@@ -89,6 +89,10 @@ def main():
         # voice gate token normaliser: script words vs whisper digits must compare equal (decimals, scales, UK/US spelling)
         sys.path.insert(0, str(RK)); import voice as _voice
         tok = lambda s: [t for t, _ in _voice.tokens(s)]
+        speed_plan = {"kokoro_fallback": {"speed": 1.55}}
+        say(_voice.speed_for(speed_plan, {"tone": "urgent"}) == 1.705 and
+            _voice.speed_for(speed_plan, {"tone": "neutral", "speed": 1.3}) == 1.3,
+            "voice speed: per-line base override preserves crisp lines while inheriting the episode fallback")
         pairs = [("around three point two million square kilometres", "around 3 .2 million square kilometers."),
                  ("three million people", "3 million people"), ("eight point eight kilometres", "8.8 kilometers"),
                  ("nineteen eighty-three", "in 1983."[3:]), ("two hundred and sixty-nine", "269"),
