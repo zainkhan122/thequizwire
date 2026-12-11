@@ -142,9 +142,11 @@
    ],
    "vo": [
     "which mammal dives the deepest",
-    "sperm whale, elephant seal, or beaked whale",
-    "cuvier's beaked whale. off california, a tagged whale reached 2,992 metres, the deepest dive ever recorded for a mammal",
-    "three hours, one breath"
+    "sperm whale",
+    "elephant seal",
+    "beaked whale",
+    "three hours, one breath",
+    "cuvier's beaked whale: a tag off california recorded 2,992 metres, the deepest mammal dive"
    ],
    "screen": [
     "2,992 m",
@@ -163,7 +165,7 @@
     "noaa_cuvier"
    ],
    "vo": [
-    "a sperm whale manages about 2,250 metres; an elephant seal just under 2,400. both fall short"
+    "sperm whales: 2,250 metres. elephant seals: 2,388 metres. both fall short"
    ],
    "screen": [
     "2,250 m",
@@ -182,7 +184,7 @@
     "brit_beaked"
    ],
    "vo": [
-    "its lungs collapse on purpose, its heart slows, and its muscles store the oxygen under 300 times surface pressure"
+    "at depth, its lungs collapse; its heart slows; muscles store oxygen at nearly 300 atmospheres of pressure"
    ],
    "screen": [
     "300 atmospheres"
@@ -198,7 +200,7 @@
     "wiki_cuvier"
    ],
    "vo": [
-    "off cape hatteras, one stayed under for 3 hours and 42 minutes, the longest dive ever recorded for a mammal"
+    "off cape hatteras, it stayed under 3 hours, 42 minutes—the longest mammal dive ever"
    ],
    "screen": [
     "3 h 42 min",

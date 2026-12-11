@@ -28,31 +28,6 @@
    "text": "one breath · off Cape Hatteras"
   },
   {
-   "id": "depth",
-   "type": "bars",
-   "rows": [
-    [
-     "Sperm whale",
-     2250,
-     "2,250 m"
-    ],
-    [
-     "Elephant seal",
-     2388,
-     "2,388 m"
-    ],
-    [
-     "Beaked whale",
-     2992,
-     "2,992 m"
-    ]
-   ],
-   "unit": "deepest recorded dive",
-   "y": 300,
-   "x": 60,
-   "w": 900
-  },
-  {
    "id": "f4",
    "type": "fact",
    "kicker": "3 h 42 min",
@@ -130,6 +105,18 @@
    "y": 1480,
    "size": 210,
    "rot": 6
+  },
+  {
+   "id": "ph_whale",
+   "type": "photo",
+   "commons": "File:Ziphius cavirostris NOAA.jpg",
+   "caption": "Cuvier's beaked whale at the surface",
+   "x": 160,
+   "y": 520,
+   "w": 760,
+   "h": 224,
+   "rot": 0,
+   "credit": "📷 NOAA/NMFS · Public domain"
   }
  ],
  "beats": [
@@ -277,12 +264,14 @@
    }
   },
   {
-   "at": "s05@sperm-0.2",
-   "do": "chart.bars_in",
-   "id": "depth",
+   "at": "s05+0.1",
+   "do": "photo_in",
+   "id": "ph_whale",
    "args": {
-    "dur": 1.0,
-    "stagger": 0.3
+    "frm": "left",
+    "dur": 0.45,
+    "push": 1.06,
+    "hold": 5.0
    }
   },
   {
@@ -332,8 +321,8 @@
   },
   {
    "at": "s05.end",
-   "do": "chart.out",
-   "id": "depth"
+   "do": "photo_out",
+   "id": "ph_whale"
   },
   {
    "at": "s06",
