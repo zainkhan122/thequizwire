@@ -8,7 +8,7 @@
   "speed": 1.55
  },
  "intent": "A deep-pressure quiz: a wide NOAA photo grounds the beaked-whale depth comparison; a whale rises from the San Nicolas Basin, a flash marks nearly 300 atmospheres, and a Cape Hatteras pin anchors the 3-hour-42-minute duration record.",
- "pacing_profile": "verbatim question, clear three-option list, 2.5-second think beat; line-specific speeds keep the hook and choices crisp while story beats move briskly; punchline + short follow",
+ "pacing_profile": "verbatim question, clear three-option list, 2.5-second think beat; line-specific speeds keep the hook and choices crisp while pacing the story facts for clarity; punchline + short follow",
  "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
  "start_hold": 0.0,
  "end_hold": 3.0,
@@ -104,7 +104,7 @@
     "heart": "heart",
     "pressure": "pressure"
    },
-   "speed": 1.65
+   "speed": 1.3
   },
   {
    "id": "v07",
@@ -120,7 +120,7 @@
     "hours": "hours",
     "longest": "longest"
    },
-   "speed": 1.65
+   "speed": 1.3
   },
   {
    "id": "v08",
