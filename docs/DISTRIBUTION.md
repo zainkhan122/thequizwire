@@ -29,12 +29,13 @@ Episodes whose MP4 is not in the release are skipped — a failed render never r
   the system never invents a time, so cadence is changed in Buffer, not in code. `buffer.py queue` shows depth; the
   dispatcher defers an episode when a channel already holds ≥ `queue_limit_per_channel` (14) posts or Buffer reports
   `isAtLimit` for the day.
-* **Public media repo.** Buffer has no upload endpoint; the asset URL must be public, direct, HTTPS and *stable until the
-  post goes out* (Buffer fetches at publish time — a redirecting or expiring URL fails silently later). This repo is
-  private (Release assets need a token; Pages is not available for private repos on Free), so media lives in
-  `zainkhan122/thequizwire-media` (public, generated files only). Paths are content-addressed: a re-render gets a new URL,
-  a queued URL is never overwritten; `robots.txt` disallows `/media/`; prune removes files 2 days after every post using
-  them was sent.
+* **Public media repo.** Buffer has no upload endpoint; the asset URL must be public, HTTPS and stable until the post goes out
+  (Buffer fetches at publish time). Shorts use direct Pages URLs in `zainkhan122/thequizwire-media`; paths are content-addressed,
+  a queued URL is never overwritten, and `robots.txt` disallows `/media/`. Long-form social copies use immutable GitHub Release
+  assets in that same public repo (outside the Pages-site byte budget). Because the stable `browser_download_url` redirects to
+  GitHub's asset CDN, the publisher probes the URL without credentials and asks Buffer to accept it in a temporary Instagram
+  draft, then deletes the draft before scheduling. `media-index.json` tracks both Pages files and Release assets; prune removes
+  linked media 2 days after every post using it was sent (or unlinked assets after 45 days).
 * **Idempotent and honest.** `dispatch/ledger.json` (episode × channel → Buffer post id, state, due time) is the duplicate
   guard; before any write the dispatcher also scans the channel's posts for the same media URL and adopts a match. A
   timeout/5xx *after* `createPost` is recorded as `ambiguous` and stops the run — the next run reconciles first. Both

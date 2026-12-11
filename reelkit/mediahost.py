@@ -1,26 +1,19 @@
 #!/usr/bin/env python3
-"""Public, stable media URLs for Buffer — a tiny GitHub Pages site in a separate PUBLIC repo (media only, no code).
+"""Public, stable media URLs for Buffer in a separate PUBLIC, media-only repo.
 
   python3 reelkit/mediahost.py setup                       # create the public media repo (if missing) + enable Pages
-  python3 reelkit/mediahost.py push  <ep> [<ep> …] [--no-wait|--wait 900]   # git-push out/final.mp4 of every episode in ONE commit
-                                                           #   → <ep>/out/media_url.txt + prints MEDIA_URL <ep> https://…/media/<sha12>/<stem>.mp4
-  python3 reelkit/mediahost.py verify <url>                # public · direct · https · video/mp4 · ftyp
-  python3 reelkit/mediahost.py prune [--apply]             # delete files whose posts were all sent ≥ retention days ago
-  python3 reelkit/mediahost.py ls                          # list hosted files
-  python3 reelkit/mediahost.py cover <ep> [<ep> …]         # host <ep>/cover/hero.* + cover.jpg at covers/<ep>/… (Contents API, kept
-                                                           #   out of prune) and write hero_url / cover_url into <ep>/cover/spec.json
+  python3 reelkit/mediahost.py push  <ep> [<ep> …] [--no-wait|--wait 900]   # Pages-host short MP4s in one commit
+  python3 reelkit/mediahost.py verify <url>                # verify a public Pages URL · direct · HTTPS · video/mp4 · ftyp
+  python3 reelkit/mediahost.py prune [--apply]             # expire Pages files and long-form release assets after retention
+  python3 reelkit/mediahost.py ls                          # list Pages files and long-form release assets
+  python3 reelkit/mediahost.py cover <ep> [<ep> …]         # host <ep>/cover/hero.* + cover.jpg at covers/<ep>/…
 
-Why a second repo: this repo is private, so its Release assets need a token (Buffer cannot fetch them) and GitHub
-Pages is unavailable on the Free plan for private repos. A public media-only repo gives direct, permanent HTTPS URLs
-that Buffer can fetch at publish time (its documented requirement). Paths are content-addressed (sha256 prefix), so a
-re-render never overwrites a URL that is already queued.
-Token: MEDIA_TOKEN (fine-grained PAT, Contents: read/write on the media repo — the only secret the dispatch job needs
-besides BUFFER_API_KEY) → GH_TOKEN → ~/.cache/secrets/gh_token.
-Upload path: plain `git push` from a blob-less sparse clone (the Contents API answers 422 "file is too large" for our
-~45–50 MB masters, and the Git hard limit is 100 MB per file). All episodes of one dispatch go in ONE commit, so Pages
-deploys once. Small files (setup, media-index.json on prune) still go through the Contents API.
+Shorts use direct Pages URLs. Long-form social copies use immutable public GitHub Release assets, outside the Pages-site
+budget. `media-index.json` tracks both kinds; `prune --apply` removes assets after every linked post is sent plus the
+configured retention. The private code repo's Releases are not public to Buffer. In Actions, `MEDIA_TOKEN` (Contents R/W on
+the public media repo) is distinct from the code-repo `GITHUB_TOKEN`.
 """
-import argparse, base64, hashlib, json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -108,13 +101,20 @@ def load_index():
     return idx, (cur or {}).get("sha")
 
 
-def save_index(idx, sha, message):
+def save_index(idx, sha, message, removals=None):
+    removals = removals or {}
     data = (json.dumps(idx, indent=1, ensure_ascii=False) + "\n").encode()
     for _ in range(3):
         try:
             return put("media-index.json", data, message, sha)
         except SystemExit:
-            idx2, sha = load_index(); idx2["files"].update(idx["files"]); idx = idx2
+            idx2, sha = load_index()
+            for key, value in idx.items():
+                if isinstance(value, dict) and isinstance(idx2.get(key), dict): idx2[key].update(value)
+                else: idx2[key] = value
+            for section, keys in removals.items():
+                for key in keys: idx2.setdefault(section, {}).pop(key, None)
+            idx = idx2; data = (json.dumps(idx, indent=1, ensure_ascii=False) + "\n").encode()
     sys.exit("mediahost: could not update media-index.json")
 
 
@@ -235,10 +235,13 @@ def cmd_verify(a):
 
 
 def cmd_ls(a):
-    idx, _ = load_index()
-    for rel, v in sorted(idx["files"].items(), key=lambda kv: kv[1].get("pushed_at", "")):
+    idx, _ = load_index(); files = idx.get("files", {}); releases = idx.get("release_assets", {})
+    for rel, v in sorted(files.items(), key=lambda kv: kv[1].get("pushed_at", "")):
         print(f"   {v.get('pushed_at', '')[:10]}  {v['size'] / 1e6:5.1f} MB  {rel}  ({v['episode']})")
-    print(f"mediahost: {len(idx['files'])} file(s) · {sum(v['size'] for v in idx['files'].values()) / 1e6:.0f} MB")
+    for rel, v in sorted(releases.items(), key=lambda kv: kv[1].get("pushed_at", "")):
+        print(f"   {v.get('pushed_at', '')[:10]}  {v['size'] / 1e6:5.1f} MB  RELEASE {rel}  ({v.get('episode', '?')})")
+    pages_bytes = sum(v.get("size", 0) for v in files.values()); release_bytes = sum(v.get("size", 0) for v in releases.values())
+    print(f"mediahost: Pages {len(files)} file(s) · {pages_bytes / 1e6:.0f} MB; releases {len(releases)} asset(s) · {release_bytes / 1e6:.0f} MB")
 
 
 COVERS_TAG = "covers"
@@ -280,28 +283,72 @@ def cmd_cover(a):
         sp.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n"); print(f"   {ep.name}: hosted {', '.join(done)} → spec.json")
 
 
+def _prune_reason(v, posts, keep_days, now):
+    cutoff = now - timedelta(days=keep_days)
+    if not posts:
+        try:
+            pushed = datetime.fromisoformat(v["pushed_at"].replace("Z", "+00:00"))
+            if pushed.tzinfo is None: pushed = pushed.replace(tzinfo=timezone.utc)
+        except (KeyError, ValueError, TypeError): return None
+        return "never dispatched, > 45 days old" if now - pushed > timedelta(days=45) else None
+    try:
+        sent = [p.get("state") == "sent" and p.get("sent_at") and
+                datetime.fromisoformat(p["sent_at"].replace("Z", "+00:00")) < cutoff for p in posts]
+    except (ValueError, TypeError): return None
+    return f"all {len(posts)} post(s) sent ≥ {keep_days} days ago" if sent and all(sent) else None
+
+
+def _delete_release_asset(entry):
+    """Delete only a release asset whose numeric IDs and tag still match our public media repository."""
+    try:
+        rid, aid = int(entry["release_id"]), int(entry["asset_id"]); tag = entry["release_tag"]
+        name = entry["asset_name"]
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,120}", tag) or not re.fullmatch(r"[A-Za-z0-9._-]{1,180}", name): return False
+    except (KeyError, ValueError, TypeError): return False
+    base = f"{API}/repos/{slug()}"
+    rel = req("GET", f"{base}/releases/{rid}", ok404=True)
+    if not rel: return True
+    if rel.get("tag_name") != tag: return False
+    asset = next((x for x in rel.get("assets", []) if int(x.get("id", -1)) == aid and x.get("name") == name), None)
+    if asset: req("DELETE", f"{base}/releases/assets/{aid}")
+    rel = req("GET", f"{base}/releases/{rid}", ok404=True)
+    if rel and not rel.get("assets"):
+        req("DELETE", f"{base}/releases/{rid}")
+        req("DELETE", f"{base}/git/refs/tags/{urllib.parse.quote(tag, safe='-_.')}", ok404=True)
+    return True
+
+
 def cmd_prune(a):
     idx, isha = load_index(); L = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": []}
-    keep_days = int(CFG.get("retention_days_after_sent", 14)); cutoff = datetime.now(timezone.utc) - timedelta(days=keep_days)
+    keep_days = int(CFG.get("retention_days_after_sent", 14)); now = datetime.now(timezone.utc)
     by_url = {}
-    for p in L["posts"]: by_url.setdefault(p.get("media_url"), []).append(p)
-    victims = []
-    for rel, v in idx["files"].items():
-        posts = by_url.get(v["url"], [])
-        if not posts:
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(v["pushed_at"])
-            if age > timedelta(days=45): victims.append((rel, "never dispatched, > 45 days old"))
-            continue
-        if all(p.get("state") == "sent" and p.get("sent_at") and datetime.fromisoformat(p["sent_at"].replace("Z", "+00:00")) < cutoff for p in posts):
-            victims.append((rel, f"all {len(posts)} post(s) sent ≥ {keep_days} days ago"))
-    for rel, why in victims:
+    for p in L.get("posts", []): by_url.setdefault(p.get("media_url"), []).append(p)
+    victims = {"files": [], "release_assets": []}
+    for rel, v in idx.get("files", {}).items():
+        why = _prune_reason(v, by_url.get(v.get("url"), []), keep_days, now)
+        if why: victims["files"].append((rel, why))
+    for key, v in idx.get("release_assets", {}).items():
+        why = _prune_reason(v, by_url.get(v.get("url"), []), keep_days, now)
+        if why: victims["release_assets"].append((key, why))
+    removed = {"files": [], "release_assets": []}
+    for rel, why in victims["files"]:
         print(f"   {'DELETE' if a.apply else 'would delete'} {rel} — {why}")
         if a.apply:
             cur = contents(rel)
             if cur: delete(rel, cur["sha"], f"prune: {rel}")
-            idx["files"].pop(rel, None)
-    if a.apply and victims: save_index(idx, isha, "media-index: prune")
-    print(f"mediahost: prune {'applied' if a.apply else 'dry-run'} · {len(victims)} file(s)")
+            idx.setdefault("files", {}).pop(rel, None); removed["files"].append(rel)
+    for key, why in victims["release_assets"]:
+        entry = idx.get("release_assets", {}).get(key, {})
+        print(f"   {'DELETE' if a.apply else 'would delete'} public release {entry.get('release_tag', '?')} / {entry.get('asset_name', key)} — {why}")
+        if a.apply:
+            if not _delete_release_asset(entry):
+                print(f"::warning::could not safely identify release asset for {key}; keeping its index entry")
+                continue
+            idx.setdefault("release_assets", {}).pop(key, None); removed["release_assets"].append(key)
+    count = len(removed["files"]) + len(removed["release_assets"])
+    if a.apply and count:
+        save_index(idx, isha, "media-index: prune", removals=removed)
+    print(f"mediahost: prune {'applied' if a.apply else 'dry-run'} · {count if a.apply else sum(map(len, victims.values()))} file(s)")
 
 
 def main():

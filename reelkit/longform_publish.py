@@ -5,8 +5,11 @@
                                         [--channels youtube,facebook,instagram] [--dry-run]
 
 Inputs (committed): longform/<slug>/copy.json  — title/description/tags per platform (SEO copy, owner-approved)
-                    longform/<slug>/cover.jpg  — approved 1280×720 thumbnail (≤ 2 MB)
-Release assets (private repo, GH_TOKEN): <slug>.mp4 master (1080p, 10 Mbps, can exceed 100 MB).
+Optional:          longform/<slug>/cover.jpg  — approved 1280×720 thumbnail (≤ 2 MB); else use <slug>.jpg from the private release.
+Release assets (private repo, GH_TOKEN): <slug>.mp4 master (1080p, can exceed 100 MB) and <slug>.jpg.
+Public delivery (MEDIA_TOKEN): a content-addressed release in the public media repo; Buffer URLs are probed unauthenticated and
+accepted in a temporary Buffer draft which is deleted before the scheduled posts are created. `mediahost.py prune --apply`
+removes these assets after every linked post is sent + the configured retention period.
 
 Why not reelkit/buffer.py: Shorts are 40 s / 45 MB and go through episode.json + postkit; a compilation has no episode dir,
 is 6+ minutes, exceeds the 100 MB Git limit of the Pages media site, and needs chapters + real tags on YouTube.
@@ -16,14 +19,14 @@ Paths
             Full SEO: title, description with chapters, tags, category, language. Waits for processing, then thumbnails.set
             (50) with the approved cover and playlistItems.insert (50) into the series playlist. Ledger row provider
             youtube-direct with yt_thumbnail_at/yt_series_item/yt_tags_at set so publish-sync leaves it alone.
-  Buffer    Facebook VIDEO POST (metadata.facebook.type = post — Reels are capped at 90 s) and Instagram REEL (API allows
-            up to 15 min, 16:9 is accepted) via createPost mode customScheduled + dueAt. Buffer fetches the media at
-            publish time, so the file must be public and stable: a SOCIAL COPY re-encoded to ≤ 90 MB (2-pass x264) is
-            pushed to the public Pages media repo under longform/<sha12>/. Facebook/Instagram transcode to 2–4 Mbps
-            anyway; YouTube gets the full master.
+  Buffer    Facebook VIDEO POST (metadata.facebook.type = post — Reels are capped at 90 s) and Instagram REEL (up to 15 min,
+            16:9 accepted), customScheduled + dueAt. A SOCIAL COPY ≤ 90 MB is stored as an asset in the public media repo's
+            content-addressed GitHub Release, outside the Pages-site budget. The stable browser_download_url is checked from
+            the public internet, then Buffer must accept it in a temporary saveToDraft post (deleted immediately) before any
+            YouTube/Buffer schedule write. The release asset is indexed for retention cleanup.
 Ledger: dispatch/ledger.json rows with episode = <slug>, same shape as buffer.py rows (publish-sync refreshes them).
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -34,6 +37,19 @@ import mediahost as MH      # noqa: E402  git_workspace, git, verify, sha256
 import yt_enrich as Y       # noqa: E402  YT, quota_save, UPLOAD, UA
 
 SOCIAL_MAX_BYTES = 90_000_000
+
+
+class _StripAuthOnRedirect(urllib.request.HTTPRedirectHandler):
+    """Never forward the private code-repo token from api.github.com to the release-assets CDN."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new and urllib.parse.urlsplit(req.full_url).netloc != urllib.parse.urlsplit(newurl).netloc:
+            for k in [k for k in new.headers if k.lower() == "authorization"]: del new.headers[k]
+            new.unredirected_hdrs.pop("Authorization", None)
+        return new
+
+
+_OPENER = urllib.request.build_opener(_StripAuthOnRedirect())
 
 
 def log(*a): print(*a, flush=True)
@@ -51,7 +67,7 @@ def release_assets(tag):
 
 def download(asset, dst):
     r = urllib.request.Request(asset["url"], headers={"Authorization": f"Bearer {gh_token()}", "Accept": "application/octet-stream", "User-Agent": Y.UA})
-    with urllib.request.urlopen(r, timeout=600) as resp, open(dst, "wb") as f: shutil.copyfileobj(resp, f, 1 << 20)
+    with _OPENER.open(r, timeout=600) as resp, open(dst, "wb") as f: shutil.copyfileobj(resp, f, 1 << 20)
     if dst.stat().st_size != asset["size"]: sys.exit(f"longform_publish: {asset['name']} truncated ({dst.stat().st_size} ≠ {asset['size']})")
 
 
@@ -66,8 +82,9 @@ def ffprobe_duration(p):
 
 
 def social_encode(master, out):
-    """2-pass x264 at the bitrate that lands the file under SOCIAL_MAX_BYTES (audio 128 kbps AAC, 1080p30 kept); re-encodes
-    at a lower rate if the first pass overshoots (2-pass ABR lands within ~10 %)."""
+    """Reuse an already-small validated master; otherwise 2-pass x264 under the social cap (audio 128 kbps AAC)."""
+    if master.stat().st_size <= SOCIAL_MAX_BYTES:
+        shutil.copyfile(master, out); log(f"social copy: reused validated master unchanged ({out.stat().st_size / 1e6:.1f} MB)"); return out.stat().st_size
     dur = ffprobe_duration(master); audio_k = 128; scale = 0.90
     for attempt in range(3):
         video_k = int((SOCIAL_MAX_BYTES * 8 / dur) / 1000 * scale) - audio_k
@@ -85,39 +102,136 @@ def social_encode(master, out):
     sys.exit(f"longform_publish: social copy {size / 1e6:.1f} MB still over the cap after 3 attempts")
 
 
-def host(slug, files, dry):
-    """Push files to the public media repo in one commit under longform/<sha12 of the mp4>/ and wait for Pages. Returns {name: url}."""
-    mp4 = next(f for f in files if f.suffix == ".mp4"); digest = MH.sha256(mp4)[:12]
-    base = f"{MH.CFG['base_url'].rstrip('/')}/longform/{digest}"
-    urls = {f.name: f"{base}/{f.name}" for f in files}
-    if dry: log("DRY host:", json.dumps(urls, indent=1)); return urls
-    repo, env = MH.git_workspace()
-    rel_dir = f"longform/{digest}"
-    MH.git(repo, "sparse-checkout", "add", rel_dir, env=env)
-    ipath = repo / "media-index.json"; idx = json.loads(ipath.read_text()) if ipath.exists() else {"version": 1, "files": {}}
-    staged = 0
+def media_api(method, url, data=None, raw=False, content_type=None, ok404=False):
+    token = os.environ.get("MEDIA_TOKEN")
+    if not token: sys.exit("longform_publish: MEDIA_TOKEN missing (public media release write permission required)")
+    body = data if raw else (json.dumps(data).encode() if data is not None else None)
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": Y.UA}
+    if content_type: headers["Content-Type"] = content_type
+    elif data is not None and not raw: headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            payload = resp.read(); return json.loads(payload) if payload else {}
+    except urllib.error.HTTPError as e:
+        if ok404 and e.code == 404: return None
+        detail = e.read(500).decode(errors="replace").replace(token, "[redacted]")
+        sys.exit(f"longform_publish: public media API {method} → HTTP {e.code}: {detail[:300]}")
+
+
+def release_digest(files):
+    h = hashlib.sha256()
+    for f in sorted(files, key=lambda p: p.name):
+        h.update(f.name.encode("utf-8") + b"\0"); h.update(bytes.fromhex(MH.sha256(f)))
+    return h.hexdigest()[:16]
+
+
+def ensure_media_release(slug, files):
+    """Create/reuse an immutable, public, content-addressed release in the media repo; return release and assets."""
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", slug).strip("-.")[:80]
+    if not safe: sys.exit("longform_publish: invalid slug for public media release")
+    digest = release_digest(files); tag = f"longform-media-{safe}-{digest}"
+    repo = MH.CFG["repo"]; base = f"https://api.github.com/repos/{repo}"
+    rel = media_api("GET", f"{base}/releases/tags/{urllib.parse.quote(tag, safe='-_.')}", ok404=True)
+    if not rel:
+        rel = media_api("POST", f"{base}/releases", {
+            "tag_name": tag, "target_commitish": "main", "name": f"Longform media: {slug}",
+            "body": "Public, content-addressed media for scheduled TheQuizWire posts. Automatically pruned after all linked posts are sent and retention expires.",
+            "draft": False, "prerelease": False
+        })
+    if rel.get("draft") or rel.get("tag_name") != tag:
+        sys.exit("longform_publish: media release is not the expected public release")
+    have = {a["name"]: a for a in rel.get("assets", [])}; assets = {}
     for f in files:
-        rel = f"{rel_dir}/{f.name}"
-        if rel in idx["files"] and MH.git(repo, "cat-file", "-e", f"HEAD:{rel}", check=False).returncode == 0: log(f"already hosted: {rel}"); continue
-        dst = repo / rel; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(f, dst); MH.git(repo, "add", rel, env=env); staged += 1
-        idx["files"][rel] = {"episode": slug, "stem": slug, "size": f.stat().st_size, "sha256": MH.sha256(f), "url": urls[f.name], "kind": "longform",
-                             "pushed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    ipath.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n"); MH.git(repo, "add", "media-index.json", env=env)
-    if MH.git(repo, "diff", "--cached", "--quiet", check=False).returncode != 0:
-        MH.git(repo, "commit", "-q", "-m", f"longform: {slug}", env=env)
-        for i in range(4):
-            if MH.git(repo, "push", "-q", "origin", "HEAD:main", env=env, check=False).returncode == 0: break
-            time.sleep(5); MH.git(repo, "pull", "--rebase", "-q", "origin", "main", env=env)
-        else: sys.exit("longform_publish: media push failed")
-        log(f"pushed {staged} file(s) → {MH.slug()}")
-    shutil.rmtree(repo.parent, ignore_errors=True)
-    deadline = time.time() + 900
-    while True:
-        ok, info = MH.verify(urls[mp4.name])
-        if ok and (info is None or info == mp4.stat().st_size): log(f"live: {urls[mp4.name]}"); break
-        if time.time() > deadline: sys.exit(f"longform_publish: {urls[mp4.name]} not live after 15 min ({info})")
-        log(f"   waiting for Pages deploy… ({info})"); time.sleep(20)
+        sha = MH.sha256(f); asset = have.get(f.name)
+        if asset:
+            if int(asset.get("size", -1)) != f.stat().st_size or (asset.get("digest") and asset["digest"] != "sha256:" + sha):
+                sys.exit(f"longform_publish: immutable media release asset differs from local file: {f.name}")
+        else:
+            upload = rel["upload_url"].split("{", 1)[0]
+            if urllib.parse.urlsplit(upload).hostname != "uploads.github.com":
+                sys.exit("longform_publish: unexpected GitHub release upload host")
+            mime = "video/mp4" if f.suffix.lower() == ".mp4" else "image/jpeg" if f.suffix.lower() in (".jpg", ".jpeg") else "application/octet-stream"
+            asset = media_api("POST", upload + "?" + urllib.parse.urlencode({"name": f.name}), f.read_bytes(), raw=True, content_type=mime)
+        if not asset.get("browser_download_url") or int(asset.get("size", -1)) != f.stat().st_size:
+            sys.exit(f"longform_publish: GitHub did not confirm release asset {f.name}")
+        assets[f.name] = asset
+    return tag, rel, assets
+
+
+def verify_release_media(url, expected_size):
+    """Unauthenticated probe through GitHub's redirect, validating the exact bytes Buffer will later fetch from the stable URL."""
+    expected_prefix = f"https://github.com/{MH.CFG['repo']}/releases/download/"
+    if not url.startswith(expected_prefix): sys.exit("longform_publish: media URL is not this public repository's stable release URL")
+    req = urllib.request.Request(url, headers={"Range": "bytes=0-1023", "User-Agent": Y.UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            status = resp.status; ctype = resp.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            head = resp.read(1024); final = urllib.parse.urlsplit(resp.geturl())
+            total = resp.headers.get("Content-Range", "").rsplit("/", 1)[-1] if status == 206 else resp.headers.get("Content-Length", "")
+    except Exception as e: sys.exit(f"longform_publish: public release URL not fetchable without auth: {type(e).__name__}: {e}")
+    if final.scheme != "https" or not (final.hostname == "github.com" or (final.hostname or "").endswith(".githubusercontent.com")):
+        sys.exit("longform_publish: release URL redirected outside GitHub's HTTPS asset CDN")
+    if status not in (200, 206) or ctype not in ("video/mp4", "application/octet-stream"):
+        sys.exit(f"longform_publish: release download probe failed: HTTP {status}, Content-Type {ctype}")
+    if len(head) < 12 or head[4:8] != b"ftyp": sys.exit("longform_publish: public release URL does not serve an MP4 ftyp box")
+    if not str(total).isdigit() or int(total) != expected_size: sys.exit(f"longform_publish: public release URL size {total!r} != {expected_size}")
+    log(f"public media probe OK: unauthenticated HTTPS via {final.hostname} · {ctype} · {int(total)/1e6:.1f} MB")
+
+
+def host_release(slug, files, dry):
+    """Publish social assets in an immutable release on the public media repo and index them for retention cleanup."""
+    tag = f"longform-media-{re.sub(r'[^A-Za-z0-9._-]+', '-', slug).strip('-.')[:80]}-{release_digest(files)}"
+    repo = MH.CFG["repo"]
+    urls = {f.name: f"https://github.com/{repo}/releases/download/{tag}/{urllib.parse.quote(f.name)}" for f in files}
+    if dry:
+        log("DRY public release assets:", json.dumps(urls, indent=1)); return urls
+    tag, rel, assets = ensure_media_release(slug, files)
+    idx, sha = MH.load_index(); idx.setdefault("release_assets", {})
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for f in files:
+        asset = assets[f.name]; url = asset["browser_download_url"]
+        key = f"{tag}/{f.name}"
+        idx["release_assets"][key] = {"episode": slug, "stem": slug, "kind": "longform-release", "release_tag": tag,
+            "release_id": rel["id"], "asset_id": asset["id"], "asset_name": f.name, "size": f.stat().st_size,
+            "sha256": MH.sha256(f), "url": url, "pushed_at": now}
+        urls[f.name] = url
+    MH.save_index(idx, sha, f"longform media release: {slug}")
+    for f in files: verify_release_media(urls[f.name], f.stat().st_size)
     return urls
+
+
+def buffer_draft_probe(slug, platform, url):
+    """Ask Buffer to validate the public video URL as an unscheduled draft, then delete the draft before any live scheduling."""
+    c = B.cfg(); ch = B.chan_cfg(c, platform); acc = B.account_of(c, platform)
+    if not ch.get("buffer_id") or not acc or not B.token(acc, required=False):
+        sys.exit(f"longform_publish: cannot run Buffer media probe for {platform}; channel or API key missing")
+    if B.blocked(acc): sys.exit(f"longform_publish: cannot run Buffer media probe for {platform}; {B.blocked(acc)}")
+    cl = B.Client(c, acc); marker = f"TEMP MEDIA PROBE {slug} {hashlib.sha256(url.encode()).hexdigest()[:8]}"
+    video = {"url": url}; metadata = {"facebook": {"type": "post"}}
+    if platform == "instagram":
+        video["metadata"] = {"thumbnailOffset": 0}
+        metadata = {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}
+    payload = {"channelId": ch["buffer_id"], "mode": "customScheduled", "dueAt": "2099-01-01T00:00:00Z", "schedulingType": "automatic",
+               "saveToDraft": True, "needsApproval": False, "aiAssisted": False, "source": "thequizwire-reelkit-media-probe", "text": marker,
+               "assets": [{"video": video}], "metadata": metadata}
+    try:
+        post = cl.create(payload)
+    except B.Ambiguous:
+        org = B.org_of(c, platform); matches, complete = cl.posts(org, [ch["buffer_id"]], ["draft", "scheduled", "sending"], max_pages=3, since_days=1)
+        if complete:
+            for p in matches:
+                if p.get("text") == marker:
+                    try: cl.delete(p["id"]); log(f"removed ambiguous Buffer probe draft {p['id']}")
+                    except Exception as e: sys.exit(f"longform_publish: probe may exist in Buffer (post {p['id']}); delete it before retry: {e}")
+        sys.exit("longform_publish: Buffer media probe response was ambiguous; no schedule was attempted")
+    post_id = post.get("id")
+    if not post_id: sys.exit("longform_publish: Buffer media probe returned no post id")
+    status = post.get("status")
+    try: cl.delete(post_id)
+    except Exception as e: sys.exit(f"longform_publish: temporary Buffer media probe {post_id} ({status}) could not be deleted: {e}")
+    if status != "draft": sys.exit(f"longform_publish: Buffer media probe was not a draft (status={status}); it was deleted and scheduling was stopped")
+    log("Buffer accepted the release video URL in a draft; the probe was deleted (no queue slot consumed)")
 
 
 def yt_upload(slug, master, cover, Yc, when, dry):
@@ -175,6 +289,32 @@ def yt_upload(slug, master, cover, Yc, when, dry):
     return row
 
 
+def queue_preflight(slug, platforms, ledger):
+    """Fail closed unless selected channels will still have at least one of their ten queue slots unused."""
+    c = B.cfg(); cap = int(c["buffer"].get("queue_limit_per_channel", 10))
+    want = list(dict.fromkeys(platforms))
+    missing = [p for p in want if not B.chan_cfg(c, p).get("enabled") or not B.chan_cfg(c, p).get("buffer_id") or not B.account_of(c, p)]
+    if missing: sys.exit(f"longform_publish: cannot verify selected channel(s): {', '.join(missing)}")
+    groups = B.groups(c, want)
+    if not groups: sys.exit("longform_publish: no selected Buffer channels available for queue-capacity check")
+    seen = set(); posts = ledger.get("posts", [])
+    for (acc, org), items in groups.items():
+        if not B.token(acc, required=False): sys.exit(f"longform_publish: missing {acc}; refusing to schedule without queue-capacity verification")
+        if B.blocked(acc): sys.exit(f"longform_publish: {acc} is rate-limited; refusing to schedule without queue-capacity verification")
+        cl = B.Client(c, acc)
+        queued, complete = cl.posts(org, [cid for _, cid in items], ["scheduled", "sending"])
+        if not complete: sys.exit(f"longform_publish: incomplete queue scan for {acc}; refusing to schedule")
+        for platform, cid in items:
+            seen.add(platform)
+            n = sum(1 for post in queued if post.get("channelId") == cid)
+            already = any(p.get("episode") == slug and p.get("platform") == platform and p.get("state") in ("scheduled", "sending", "sent") for p in posts)
+            after = n + int(not already)
+            log(f"queue check {platform}: {n} queued + {int(not already)} new = {after}/{cap}; reserve 1 slot")
+            if after >= cap: sys.exit(f"longform_publish: {platform} would have {after}/{cap} queued after scheduling; need at least one free slot")
+    if seen != set(want): sys.exit(f"longform_publish: queue scan missed selected channel(s): {', '.join(sorted(set(want)-seen))}")
+    log("queue check: every selected channel retains at least one free slot")
+
+
 def buffer_schedule(slug, copy, urls, platforms, when, dry):
     c = B.cfg(); rows = []
     text_fb = copy["facebook"]["text"]; ig = copy["instagram"]
@@ -211,35 +351,47 @@ def main():
     ap.add_argument("slug"); ap.add_argument("--release", required=True); ap.add_argument("--publish-at", required=True, help="local wall time, e.g. 2026-12-01T19:00")
     ap.add_argument("--tz", default="America/New_York"); ap.add_argument("--channels", default="youtube,facebook,instagram"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--work", default=os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
+    ap.add_argument("--probe-only", action="store_true", help="host and verify the release asset, Buffer draft, and queues; create no scheduled posts")
     a = ap.parse_args()
+    if a.probe_only and a.dry_run: sys.exit("longform_publish: --probe-only and --dry-run are mutually exclusive")
     from zoneinfo import ZoneInfo
     when = datetime.fromisoformat(a.publish_at).replace(tzinfo=ZoneInfo(a.tz)).astimezone(timezone.utc)
     if when < datetime.now(timezone.utc) + timedelta(minutes=30): sys.exit("longform_publish: --publish-at must be ≥ 30 min ahead")
     slug = a.slug; d = ROOT / "longform" / slug
     copy = json.loads((d / "copy.json").read_text()); cover = d / "cover.jpg"
-    if not cover.exists() or cover.stat().st_size > 2_000_000: sys.exit("longform_publish: longform/<slug>/cover.jpg missing or > 2 MB")
+    if cover.exists() and cover.stat().st_size > 2_000_000: sys.exit("longform_publish: local cover.jpg > 2 MB")
     plats = [p.strip() for p in a.channels.split(",") if p.strip()]
     log(f"{slug}: release {a.release} · publish {when.isoformat()} ({a.publish_at} {a.tz}) · channels {','.join(plats)}{' · DRY RUN' if a.dry_run else ''}")
     work = Path(a.work) / f"lf-{slug}"; work.mkdir(parents=True, exist_ok=True)
     assets = release_assets(a.release); master = work / f"{slug}.mp4"
     if f"{slug}.mp4" not in assets: sys.exit(f"longform_publish: release {a.release} has no {slug}.mp4")
     if not master.exists() or master.stat().st_size != assets[f"{slug}.mp4"]["size"]: download(assets[f"{slug}.mp4"], master)
-    log(f"master: {master.stat().st_size / 1e6:.1f} MB · {ffprobe_duration(master):.1f} s")
-    L = B.load_ledger(); new_rows = []
+    if not cover.exists():
+        asset = assets.get(f"{slug}.jpg")
+        if not asset: sys.exit(f"longform_publish: release {a.release} has neither local cover.jpg nor {slug}.jpg")
+        cover = work / f"{slug}.cover.jpg"
+        if not cover.exists() or cover.stat().st_size != asset["size"]: download(asset, cover)
+    if cover.stat().st_size > 2_000_000: sys.exit("longform_publish: cover image > 2 MB")
+    log(f"master: {master.stat().st_size / 1e6:.1f} MB · {ffprobe_duration(master):.1f} s · cover {cover.stat().st_size / 1000:.0f} KB")
+    L = B.load_ledger(); new_rows = []; social = [p for p in plats if p in ("facebook", "instagram")]; social_urls = {}
+    if social:
+        sm = work / f"{slug}.social.mp4"
+        if not sm.exists(): social_encode(master, sm)
+        if sm.stat().st_size > SOCIAL_MAX_BYTES: sys.exit("longform_publish: social asset exceeds 90 MB")
+        social_urls = host_release(slug, [sm], a.dry_run)
+        if not a.dry_run: buffer_draft_probe(slug, "instagram" if "instagram" in social else "facebook", social_urls[sm.name])
+    if not a.dry_run: queue_preflight(slug, plats, L)
+    if a.probe_only:
+        log("probe complete: public release URL, Buffer draft, and selected-channel capacity checked; no posts scheduled")
+        return
     if "youtube" in plats:
         have = [p for p in L.get("posts", []) if p.get("episode") == slug and p["platform"] == "youtube" and p.get("state") in ("scheduled", "sending", "sent")]
         if have: log(f"   youtube    already scheduled ({have[-1].get('post_id')}) — skip")
         else:
             row = yt_upload(slug, master, cover, copy["youtube"], when, a.dry_run)
             if row: new_rows.append(row)
-    social = [p for p in plats if p in ("facebook", "instagram")]
     if social:
-        sm = work / f"{slug}.social.mp4"
-        if not sm.exists(): social_encode(master, sm)
-        hosted_cover = work / f"{slug}.social_cover.jpg"; shutil.copyfile(cover, hosted_cover)
-        urls_by_name = host(slug, [sm, hosted_cover], a.dry_run)
-        urls = {"mp4": urls_by_name[sm.name], "cover": urls_by_name[hosted_cover.name]}
-        if not a.dry_run: B.verify_media(urls["mp4"])
+        urls = {"mp4": social_urls[sm.name]}
         new_rows += buffer_schedule(slug, copy, urls, social, when, a.dry_run)
     if new_rows and not a.dry_run:
         L = B.load_ledger(); L.setdefault("posts", []).extend(new_rows); B.save_ledger(L); log(f"ledger: +{len(new_rows)} row(s)")

@@ -1,11 +1,11 @@
 # Schedule a long-form compilation (longform.yml release) on YouTube (direct upload, full SEO + thumbnail) and Buffer
-# (Facebook video post + Instagram reel). See reelkit/longform_publish.py. live=false = dry run (downloads + encodes, no writes).
+# (Facebook video post + Instagram reel). live=false is a dry run; probe_only hosts + tests public media without scheduling.
 name: longform-publish
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: 'Compilation slug (longform/<slug>/copy.json + cover.jpg)'
+        description: 'Compilation slug (longform/<slug>/copy.json; cover.jpg can come from the release asset <slug>.jpg)'
         required: true
         default: 'geo-blitz-vol-1'
       release:
@@ -22,7 +22,11 @@ on:
         description: 'Channels (comma separated)'
         default: 'youtube,facebook,instagram'
       live:
-        description: 'Write to YouTube/Buffer (false = dry run)'
+        description: 'Write scheduled posts to YouTube/Buffer (false = dry run)'
+        type: boolean
+        default: false
+      probe_only:
+        description: 'Publish public media release + Buffer draft probe, then stop before scheduling any posts'
         type: boolean
         default: false
 permissions:
@@ -63,21 +67,39 @@ jobs:
           ffmpeg -version | head -1
       - name: Preflight
         run: |
+          [ "${{ inputs.live }}" != "true" ] || [ "${{ inputs.probe_only }}" != "true" ] || { echo "::error::choose live or probe_only, not both"; exit 1; }
           [ -n "$MEDIA_TOKEN" ] || { echo "::error::MEDIA_TOKEN missing"; exit 1; }
-          if [ "${{ inputs.live }}" = "true" ]; then
+          if [ "${{ inputs.live }}" = "true" ] || [ "${{ inputs.probe_only }}" = "true" ]; then
+            [ -n "$BUFFER_API_KEY" ] || { echo "::error::BUFFER_API_KEY missing (YouTube queue preflight)"; exit 1; }
             [ -n "$BUFFER_API_KEY_2" ] || { echo "::error::BUFFER_API_KEY_2 missing (Facebook/Instagram login)"; exit 1; }
+          fi
+          if [ "${{ inputs.live }}" = "true" ]; then
             [ -n "$YT_REFRESH_TOKEN" ] || { echo "::error::YT_* secrets missing (direct YouTube upload)"; exit 1; }
           fi
       - name: Publish
         run: |
-          DRY="--dry-run"; [ "${{ inputs.live }}" = "true" ] && DRY=""
-          python3 reelkit/longform_publish.py "${{ inputs.slug }}" --release "${{ inputs.release }}" --publish-at "${{ inputs.publish_at }}" --tz "${{ inputs.tz }}" --channels "${{ inputs.channels }}" $DRY
-      - name: Commit ledger
+          DRY="--dry-run"; PROBE=""
+          if [ "${{ inputs.live }}" = "true" ] || [ "${{ inputs.probe_only }}" = "true" ]; then DRY=""; fi
+          if [ "${{ inputs.probe_only }}" = "true" ]; then PROBE="--probe-only"; fi
+          python3 reelkit/longform_publish.py "${{ inputs.slug }}" --release "${{ inputs.release }}" --publish-at "${{ inputs.publish_at }}" --tz "${{ inputs.tz }}" --channels "${{ inputs.channels }}" $DRY $PROBE
+      - name: Commit ledger to main SSOT
         if: always()
         run: |
           git config user.name "quizwire-dispatch"; git config user.email "dispatch@users.noreply.github.com"
-          for f in dispatch/ledger.json dispatch/buffer_limits.json dispatch/yt_quota.json config/publishing.json; do [ -f "$f" ] && git add "$f"; done; true
+          FILES="dispatch/ledger.json dispatch/buffer_limits.json dispatch/yt_quota.json config/publishing.json"
+          git add $FILES 2>/dev/null || true
           git diff --cached --quiet && { echo "ledger unchanged"; exit 0; }
-          git commit -m "longform-publish: ${{ inputs.slug }} (${{ inputs.live && 'live' || 'dry-run' }}) [skip ci]"
-          ok=0; for i in 1 2 3 4 5; do git pull --rebase -q -X theirs && git push -q && { ok=1; break; } || { git rebase --abort 2>/dev/null; sleep $((i*7)); }; done
-          [ "$ok" = 1 ] || { echo "::error::could not push ledger"; exit 1; }
+          STATE=$(mktemp -d)
+          for f in $FILES; do [ -f "$f" ] || continue; mkdir -p "$STATE/$(dirname "$f")"; cp "$f" "$STATE/$f"; done
+          ok=0
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset --hard -q origin/main
+            git checkout -q -B _longform_ledger_update origin/main
+            for f in $FILES; do [ -f "$STATE/$f" ] || continue; mkdir -p "$(dirname "$f")"; cp "$STATE/$f" "$f"; git add "$f"; done
+            git diff --cached --quiet && { echo "ledger unchanged on main"; ok=1; break; }
+            git commit -q -m "longform-publish: ${{ inputs.slug }} (${{ inputs.live && 'live' || inputs.probe_only && 'probe' || 'dry-run' }}) [skip ci]"
+            if git push -q origin HEAD:main; then ok=1; break; fi
+            sleep $((i*7))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not push ledger to main"; exit 1; }
