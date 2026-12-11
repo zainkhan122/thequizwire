@@ -93,7 +93,7 @@
   },
   "geo/main.json": {
    "by": "reelkit/geodata.py",
-   "bytes": 84022,
+   "bytes": 84046,
    "credit": "Natural Earth",
    "kind": "data",
    "licence": "PD",
@@ -102,7 +102,7 @@
   },
   "geo/main_basemap.jpg": {
    "by": "reelkit/basemap.py",
-   "bytes": 1295407,
+   "bytes": 863329,
    "credit": "NASA Blue Marble",
    "kind": "image",
    "licence": "PD-USGov",
