@@ -1,4 +1,4 @@
-# Which mammal dives the DEEPEST?
+# Which animal is the deepest diver?
 
 ## Signal
 suggest: "deepest diving mammal" (YouTube autocomplete under "deepest dive", checked 2026-11-20); wikipedia:
@@ -9,7 +9,7 @@ and the answer is an animal most viewers cannot name.
 ## Why this, why now
 Everyone says sperm whale (the squid hunter) or elephant seal. The record belongs to Cuvier's beaked whale: 2,992 m off
 California (Schorr et al. 2014) and, on a separate dive off Cape Hatteras, 222 minutes under water (Quick et al. 2020). The
-mechanism is the twist: the lungs collapse on purpose. Two US coasts give the map two stops instead of one highlight.
+mechanism is the twist: its lungs collapse under pressure, its heart slows, and its muscles store oxygen. Two US coasts give the map two stops instead of one highlight.
 
 ## Viewer takeaway
 "The deepest-diving mammal is Cuvier's beaked whale: almost 3,000 m down, and once 3 hours 42 minutes on one breath; a
@@ -34,7 +34,7 @@ quoted as "deeper than any whale" · C Beaked whale (answer) — the species nob
 
 ## Copy
 Title carries the search term and "scientists tagged it", never the animal. Descriptions promise almost three kilometres,
-longer than a feature film, and lungs that collapse on purpose. Comment question: which did you pick. Tags: #animalquiz
+longer than a feature film, and lungs that collapse under pressure. Comment question: which did you pick. Tags: #animalquiz
 #wildlife #ocean #quiz #shorts; IG swaps #shorts for #didyouknow. Spoilers kept out: Cuvier, beaked, 2,992, 222, 3 hours 42
 minutes, Hatteras, San Nicolas.
 

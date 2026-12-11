@@ -1,4 +1,4 @@
-# Brief — Wild Files #22 · Which mammal dives the DEEPEST?
+# Brief — Wild Files #22 · Which animal is the deepest diver?
 
 ## Hook fact
 Cuvier's beaked whale holds the mammal depth record: 2,992 m, logged by a satellite tag off Southern California (Schorr et al., PLoS ONE 2014). Sperm whales are recorded to about 2,250 m and southern elephant seals to about 2,388 m. The whale's lungs collapse, its heart slows, and its muscles store oxygen; pressure at 3,000 m is roughly 300 atmospheres. It also holds a mammal-duration record: 222 minutes off Cape Hatteras.
