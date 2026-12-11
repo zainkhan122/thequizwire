@@ -3,7 +3,6 @@
   "series": "sports-sprint",
   "title": "11 Sports Questions Most People Get Wrong — Can You Beat the Timer?",
   "episodes": [
-    "series/sports-sprint/ep12-most-world-cups-brazil",
     "series/sports-sprint/ep13-first-marathon-greece",
     "series/sports-sprint/ep14-cricket-world-cup-wins",
     "series/sports-sprint/ep15-first-davis-cup-boston",
@@ -13,11 +12,11 @@
     "series/sports-sprint/ep20-most-rugby-world-cups-south-africa",
     "series/sports-sprint/ep21-first-f1-championship-race-silverstone",
     "series/sports-sprint/ep22-table-tennis-invented-england",
-    "series/sports-sprint/ep23-most-olympic-hockey-golds-india"
+    "series/sports-sprint/ep23-most-olympic-hockey-golds-india",
+    "series/sports-sprint/ep24-first-world-cup-uruguay"
   ],
   "source": {
     "tags": {
-      "ep12-most-world-cups-brazil": "longform-src-sports-sprint-vol-1",
       "ep13-first-marathon-greece": "longform-src-sports-sprint-vol-1",
       "ep14-cricket-world-cup-wins": "longform-src-sports-sprint-vol-1",
       "ep15-first-davis-cup-boston": "longform-src-sports-sprint-vol-1",
@@ -27,7 +26,8 @@
       "ep20-most-rugby-world-cups-south-africa": "longform-src-sports-sprint-vol-1",
       "ep21-first-f1-championship-race-silverstone": "longform-src-sports-sprint-vol-1",
       "ep22-table-tennis-invented-england": "longform-src-sports-sprint-vol-1",
-      "ep23-most-olympic-hockey-golds-india": "longform-src-sports-sprint-vol-1"
+      "ep23-most-olympic-hockey-golds-india": "longform-src-sports-sprint-vol-1",
+      "ep24-first-world-cup-uruguay": "daily-2026-12-01"
     }
   }
 }
