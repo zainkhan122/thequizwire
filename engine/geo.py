@@ -442,7 +442,7 @@ CSS = f"""
 .v3 .geo .g-grat{{stroke:rgba(255,255,255,.07)}}
 .v3 .geo .g-highlight{{fill:rgba(234,246,255,.92);stroke:#fff;stroke-width:2}}
 .v3 .geo .geo-pin .pinhead{{left:-16px;top:-16px;width:32px;height:32px;border:5px solid #fff;background:#FF2D2D}}
-.v3 .geo .geo-pin .pinlabel{{font-size:42px;top:-30px;left:26px;background:rgba(10,16,28,.9);border-left:7px solid #FF2D2D;border-radius:0 10px 10px 0;padding:6px 18px 4px}}
+.v3 .geo .geo-pin .pinlabel{{font-size:42px;top:-30px;left:26px;background:#000;color:#fff;border-left:7px solid #FF2D2D;border-radius:0 10px 10px 0;padding:6px 18px 4px}}
 .v3 .geo .geo-pin.left .pinlabel{{right:26px;border-right:7px solid #FF2D2D;border-radius:10px 0 0 10px}}
 .v3 .geo .geo-label{{font-size:34px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}}
 .v3 .geo .geo-label.sea{{font-size:36px;color:rgba(255,255,255,.85);text-shadow:0 2px 8px rgba(0,0,0,.9)}}
