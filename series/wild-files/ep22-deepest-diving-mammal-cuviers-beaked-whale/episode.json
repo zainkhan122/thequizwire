@@ -3,11 +3,11 @@
  "format": "quiz-v3",
  "series": "wild-files",
  "number": 22,
- "title": "Which animal is the deepest diver?",
+ "title": "Which one is the deepest diver?",
  "difficulty": "HARD",
  "seed": 3922,
  "quiz": {
-  "question": "Which animal is the deepest diver?",
+  "question": "Which one is the deepest diver?",
   "keyword": "DEEPEST",
   "options": [
    "Sperm whale",
@@ -15,7 +15,7 @@
    "Beaked whale"
   ],
   "correct": 2,
-  "beat": 3.0,
+  "beat": 2.5,
   "answer_line": "Beaked whale",
   "answer_sub": "2,992 metres on one breath",
   "option_meta": [
@@ -44,12 +44,12 @@
   "Natural Earth"
  ],
  "post": {
-  "title": "Which animal is the deepest diver? 🤿",
+  "title": "Which one is the deepest diver? 🤿",
   "premise": "The deepest-diving mammal is one most people have never heard of",
   "bait": "Sperm whale, elephant seal or beaked whale — which did you pick? 👇",
   "keywords": [
-   "which animal is the deepest diver",
    "deepest diving mammal",
+   "deepest diver",
    "deepest dive ever recorded",
    "how deep can a whale dive",
    "whale dive depth",
@@ -85,7 +85,7 @@
    ],
    "youtube": {
     "title": "The deepest diving mammal? Scientists tagged it 🤿",
-    "description": "The famous squid hunter, the giant seal, or the third one? Scientists glued satellite tags to all of them and one went down almost three kilometres and, on another dive, stayed under for longer than a feature film. Its lungs collapse under pressure.\nWhich did you pick?",
+    "description": "Deepest diving mammal: which of three contenders broke the record?\nThe famous squid hunter, the giant seal, or the third one? Scientists tagged all three; one went almost three kilometres down on one breath. On another dive, it stayed under longer than a feature film. Its lungs collapse under pressure.\nWhich did you pick?",
     "tags": [
      "#animalquiz",
      "#wildlife",
@@ -95,7 +95,7 @@
     ]
    },
    "instagram": {
-    "caption": "Which animal is the deepest diver? 🤿\nThe famous squid hunter, the giant seal, or the third one? Scientists tagged all of them; one went down almost three kilometres and, on another dive, stayed under longer than a feature film. Its lungs collapse under pressure.\nWhich did you pick?",
+    "caption": "Which one is the deepest diver? 🤿\nThe famous squid hunter, the giant seal, or the third one? Scientists tagged all of them; one went down almost three kilometres and, on another dive, stayed under longer than a feature film. Its lungs collapse under pressure.\nWhich did you pick?",
     "tags": [
      "#animalquiz",
      "#wildlife",
@@ -105,21 +105,21 @@
     ]
    },
    "facebook": {
-    "text": "Which animal is the deepest diver — the sperm whale, the elephant seal or the beaked whale?\nScientists tagged all three and one went down almost three kilometres on a single breath; on another dive it stayed under for longer than a feature film. Its lungs collapse under pressure. Pick before the depth reveal.",
+    "text": "Which one is the deepest diver — the sperm whale, the elephant seal or the beaked whale?\nScientists tagged all three and one went down almost three kilometres on a single breath; on another dive it stayed under for longer than a feature film. Its lungs collapse under pressure. Pick before the depth reveal.",
     "tags": [
      "#animalquiz",
      "#deepsea"
     ]
    },
    "twitter": {
-    "text": "Which animal is the deepest diver?\nSperm whale, elephant seal or beaked whale? Almost three kilometres down, on one breath.",
+    "text": "Which one is the deepest diver?\nSperm whale, elephant seal or beaked whale? Almost three kilometres down, on one breath.",
     "tags": [
      "#AnimalQuiz",
      "#Ocean"
     ]
    },
    "threads": {
-    "text": "Which animal is the deepest diver — the sperm whale, the elephant seal or the beaked whale? Scientists tagged all three; one went almost three kilometres down on a single breath and, on another dive, stayed under longer than a feature film.",
+    "text": "Which one is the deepest diver — the sperm whale, the elephant seal or the beaked whale? Scientists tagged all three; one went almost three kilometres down on a single breath and, on another dive, stayed under longer than a feature film.",
     "tags": [
      "#deepsea"
     ]
@@ -127,7 +127,7 @@
   }
  },
  "variety": {
-  "question": "which-animal",
+  "question": "which-record",
   "hook": "question-first",
   "opener": "wide-drift",
   "reveal": "colour-lift",

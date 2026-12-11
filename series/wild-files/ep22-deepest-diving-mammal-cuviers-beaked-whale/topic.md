@@ -1,4 +1,4 @@
-# Which animal is the deepest diver?
+# Which one is the deepest diver?
 
 ## Signal
 suggest: "deepest diving mammal" (YouTube autocomplete under "deepest dive", checked 2026-11-20); wikipedia:
@@ -17,7 +17,7 @@ sperm whale reaches about 2,250 m, an elephant seal about 2,400 m; it survives b
 store the oxygen."
 
 ## Question shape
-which-animal — a superlative with a famous wrong answer (sperm whale); emoji options; reads verbatim as the hook; hook =
+which-record — a superlative with a famous wrong answer (sperm whale); emoji options; reads verbatim as the hook; hook =
 straight; wide-drift opener over the eastern Pacific so no coast gives the answer away.
 
 ## Options and why they fool

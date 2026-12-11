@@ -1,4 +1,4 @@
-# Brief — Wild Files #22 · Which animal is the deepest diver?
+# Brief — Wild Files #22 · Which one is the deepest diver?
 
 ## Hook fact
 Cuvier's beaked whale holds the mammal depth record: 2,992 m, logged by a satellite tag off Southern California (Schorr et al., PLoS ONE 2014). Sperm whales are recorded to about 2,250 m and southern elephant seals to about 2,388 m. The whale's lungs collapse, its heart slows, and its muscles store oxygen; pressure at 3,000 m is roughly 300 atmospheres. It also holds a mammal-duration record: 222 minutes off Cape Hatteras.
@@ -27,4 +27,4 @@ Wide drift over the eastern Pacific under the question; three animal icons. Reve
 wide-drift opener · colour-lift reveal · fact cards ×3 · photo_in ×1 · geo.highlight_in/out on the basin area · geo.rise (whale out of the basin) · fx.flash ×1 · geo.pin ×2 / pin_out ×2 · tag labels ×2 · geo.highlight_pulse ×3 · whale/seal/lungs/heart/stopwatch/trophy stickers + pulses · scalebar.
 
 ## Media & Pace
-Use Wikimedia Commons `File:Ziphius cavirostris NOAA.jpg`, a NOAA National Marine Fisheries Service public-domain photograph of the species; show it because a real animal image grounds the scale comparison. Credit NOAA on-screen. Keep the reveal, all three options, the 3-second guess beat, depth comparison, physiology, duration record and short CTA, but target 74 spoken words so the finished Short stays within 40 seconds. Bed: deep for the descent.
+Use Wikimedia Commons `File:Ziphius cavirostris NOAA.jpg`, a NOAA National Marine Fisheries Service public-domain photograph of the species; show it because a real animal image grounds the scale comparison. Credit NOAA on-screen. Keep the reveal, all three options, the 2.5-second guess beat, depth comparison, physiology, duration record and short CTA; stay within the v4 74–92-word budget and the approved short-form duration target. Bed: deep for the descent.
