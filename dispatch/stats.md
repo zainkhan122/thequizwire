@@ -1,9 +1,9 @@
-# Channel stats — 2026-12-11T00:38Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-11T02:44Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - body-brain: 20 posts · +310 in 7 d · 7651 total
 - sports-sprint: 27 posts · +4 in 7 d · 10798 total
-- geo-blitz: 40 posts · +0 in 7 d · 19142 total
+- geo-blitz: 41 posts · +0 in 7 d · 19142 total
 - wild-files: 27 posts · +0 in 7 d · 12431 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
@@ -18,30 +18,31 @@ series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) �
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights · 0/69 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## instagram — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## facebook — 0 posts · metric — · buffer insights · 0/68 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## facebook — 0 posts · metric — · buffer insights · 0/69 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 66 posts · metric views · buffer insights · 66/66 sent posts with metrics
+## threads — 67 posts · metric views · buffer insights · 67/67 sent posts with metrics
 last 24 h:
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
 - ep13-southern-alps-new-zealand (geo-blitz): +0 · 15 total
-series (7 d): body-brain +310 (11) · sports-sprint +4 (14) · geo-blitz +0 (19) · wild-files +0 (14) · geo-stories +0 (8)
+series (7 d): body-brain +310 (11) · sports-sprint +4 (14) · geo-blitz +0 (20) · wild-files +0 (14) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=8 med 2.0
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights · 0/68 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## twitter — 0 posts · metric — · buffer insights · 0/69 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 120 units on 2026-12-09
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 60 units on 2026-12-10
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | None | 0 | 0 | 0 | 0 |
+| ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
+| ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
 | ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | 0 | 4 | 4 | 0 | 0 |
 | ep16-who-discovered-penicillin-britain-fleming | threads | Mon 19:00 | views | 5 | 0 | 5 | 0 | 0 | 0 |
 | ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 305 | 0 | 305 | 305 | 1 | 0 |
