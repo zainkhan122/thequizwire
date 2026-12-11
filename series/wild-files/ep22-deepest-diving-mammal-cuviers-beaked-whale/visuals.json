@@ -24,8 +24,15 @@
   {
    "id": "f1",
    "type": "fact",
-   "kicker": "3 h 42 min",
-   "text": "one breath · off Cape Hatteras"
+   "kicker": "2,992 m",
+   "text": "deepest mammal dive"
+  },
+  {
+   "id": "f2",
+   "type": "fact",
+   "kicker": "2,250 m/2,388 m",
+   "text": "Sperm whale · Elephant seal",
+   "y": 1250
   },
   {
    "id": "f4",
@@ -273,6 +280,12 @@
     "push": 1.06,
     "hold": 5.0
    }
+  },
+  {
+   "at": "s05@sperm+0.4",
+   "do": "fact_in",
+   "id": "f2",
+   "until": "s05.end"
   },
   {
    "at": "s05@sperm",
