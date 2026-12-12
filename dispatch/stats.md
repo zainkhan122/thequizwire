@@ -1,19 +1,19 @@
-# Channel stats — 2026-12-11T02:44Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-12T00:49Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- body-brain: 20 posts · +310 in 7 d · 7651 total
+- body-brain: 20 posts · +310 in 7 d · 7655 total
 - sports-sprint: 27 posts · +4 in 7 d · 10798 total
-- geo-blitz: 41 posts · +0 in 7 d · 19142 total
-- wild-files: 27 posts · +0 in 7 d · 12431 total
+- geo-blitz: 41 posts · +1 in 7 d · 19144 total
+- wild-files: 27 posts · +0 in 7 d · 12432 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
+- ep12-first-insulin-injection-toronto (body-brain): +3 · 169 total
+- ep16-most-camels-somalia (wild-files): +1 · 1203 total
+- ep27-flattest-country-maldives (geo-blitz): +1 · 557 total
+- ep11-stethoscope-invented-paris-laennec (body-brain): +1 · 235 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
-- ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
-- ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
 series (7 d): geo-blitz +0 (21) · sports-sprint +0 (13) · wild-files +0 (13) · body-brain +0 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
@@ -24,24 +24,24 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## threads — 67 posts · metric views · buffer insights · 67/67 sent posts with metrics
 last 24 h:
+- ep32-eight-thousanders-nepal (geo-blitz): +1 · 1 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-- ep13-southern-alps-new-zealand (geo-blitz): +0 · 15 total
-series (7 d): body-brain +310 (11) · sports-sprint +4 (14) · geo-blitz +0 (20) · wild-files +0 (14) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=8 med 2.0
-→ slots: ['19:00', '10:00']
+series (7 d): body-brain +310 (11) · sports-sprint +4 (14) · geo-blitz +1 (20) · wild-files +0 (14) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=9 med 1
+→ slots: ['10:00', '19:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/69 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 60 units on 2026-12-10
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 3408 units on 2026-12-11
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
+| ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 1 | 1 | 1 | 1 | 0 | 0 |
 | ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
 | ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | 0 | 4 | 4 | 0 | 0 |
 | ep16-who-discovered-penicillin-britain-fleming | threads | Mon 19:00 | views | 5 | 0 | 5 | 0 | 0 | 0 |
@@ -72,13 +72,13 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=8 med 2.0
 | ep18-loudest-animal-sperm-whale | youtube | Sat 12:00 | views | 1044 | 0 | None | None | 65 | 0 |
 | ep27-flattest-country-maldives | threads | Sat 10:00 | views | 9 | 0 | None | None | 0 | 0 |
 | ep12-first-insulin-injection-toronto | threads | Fri 19:00 | views | 8 | 0 | None | None | 0 | 0 |
-| ep27-flattest-country-maldives | youtube | Fri 19:00 | views | 556 | 0 | None | None | 43 | 0 |
-| ep12-first-insulin-injection-toronto | youtube | Fri 12:00 | views | 166 | 0 | None | None | 17 | 0 |
-| ep11-stethoscope-invented-paris-laennec | youtube | Thu 12:00 | views | 234 | 0 | None | None | 27 | 0 |
+| ep27-flattest-country-maldives | youtube | Fri 19:00 | views | 557 | 1 | None | None | 43 | 0 |
+| ep12-first-insulin-injection-toronto | youtube | Fri 12:00 | views | 169 | 3 | None | None | 17 | 0 |
+| ep11-stethoscope-invented-paris-laennec | youtube | Thu 12:00 | views | 235 | 1 | None | None | 27 | 0 |
 | ep11-stethoscope-invented-paris-laennec | threads | Thu 10:00 | views | 3 | 0 | None | None | 0 | 0 |
 | ep26-longest-coastline-canada | threads | Wed 19:00 | views | 8 | 0 | None | None | 0 | 0 |
 | ep26-longest-coastline-canada | youtube | Wed 19:00 | views | 690 | 0 | None | None | 32 | 0 |
-| ep16-most-camels-somalia | youtube | Wed 12:00 | views | 1202 | 0 | None | None | 89 | 0 |
+| ep16-most-camels-somalia | youtube | Wed 12:00 | views | 1203 | 1 | None | None | 89 | 0 |
 | ep16-most-camels-somalia | threads | Wed 10:00 | views | 0 | 0 | None | None | 0 | 0 |
 | ep10-first-anaesthesia-boston-ether | threads | Tue 19:00 | views | 4 | 0 | None | None | 0 | 0 |
 | ep10-first-anaesthesia-boston-ether | youtube | Tue 19:00 | views | 1045 | 0 | None | None | 43 | 0 |
