@@ -1,7 +1,7 @@
-# Channel stats — 2026-12-13T01:13Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-13T01:16Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- body-brain: 20 posts · +310 in 7 d · 7655 total
+- body-brain: 21 posts · +310 in 7 d · 7655 total
 - sports-sprint: 28 posts · +13 in 7 d · 10807 total
 - geo-blitz: 41 posts · +1 in 7 d · 19144 total
 - wild-files: 27 posts · +0 in 7 d · 12432 total
@@ -22,25 +22,26 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 68 posts · metric views · buffer insights · 68/68 sent posts with metrics
+## threads — 69 posts · metric views · buffer insights · 69/69 sent posts with metrics
 last 24 h:
 - ep23-most-olympic-hockey-golds-india (sports-sprint): +9 · 9 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): body-brain +310 (11) · sports-sprint +13 (15) · geo-blitz +1 (20) · wild-files +0 (14) · geo-stories +0 (8)
+series (7 d): body-brain +310 (12) · sports-sprint +13 (15) · geo-blitz +1 (20) · wild-files +0 (14) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=10 med 2.5
 → slots: ['19:00', '10:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 3468 units on 2026-12-11
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 60 units on 2026-12-12
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
+| ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
 | ep23-most-olympic-hockey-golds-india | threads | Fri 19:00 | views | 9 | 9 | 9 | 9 | 0 | 0 |
 | ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
