@@ -6478,7 +6478,7 @@
    "platform": "threads",
    "post_id": "6b15a23b0b3f568c37c71d4b",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/41a9dcaf8337/Which-animal-has-the-STRONGEST-bite.mp4",
    "due_at": "2026-12-14T00:00:00.000Z",
    "created_at": "2026-12-06T17:58:19.567Z",
@@ -6486,9 +6486,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:24+00:00"
+   "sent_at": "2026-12-14T00:03:39.084Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/Dg6HwRkpeFl",
+   "refreshed_at": "2026-12-14T07:04:16+00:00"
   },
   {
    "episode": "ep24-first-world-cup-uruguay",
@@ -6505,7 +6505,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:27+00:00"
+   "refreshed_at": "2026-12-14T07:04:18+00:00"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -6522,7 +6522,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:29+00:00"
+   "refreshed_at": "2026-12-14T07:04:20+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6539,7 +6539,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:30+00:00"
+   "refreshed_at": "2026-12-14T07:04:22+00:00"
   },
   {
    "episode": "ep33-wettest-place-mawsynram-india",
@@ -6556,7 +6556,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:32+00:00"
+   "refreshed_at": "2026-12-14T07:04:24+00:00"
   },
   {
    "episode": "ep23-smallest-bird-bee-hummingbird-cuba",
@@ -6573,7 +6573,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:34+00:00"
+   "refreshed_at": "2026-12-14T07:04:26+00:00"
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:37+00:00"
+   "refreshed_at": "2026-12-14T07:04:28+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6619,7 +6619,7 @@
    "platform": "facebook",
    "post_id": "6b1c6353493a6639d4957a23",
    "channel_id": "695a159a457dae6a34d901bc",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://github.com/zainkhan122/thequizwire-media/releases/download/longform-media-wild-files-vol-1-54a8a209aa9b1d47/wild-files-vol-1.social.mp4",
    "due_at": "2026-12-14T00:00:00.000Z",
    "created_at": "2026-12-11T20:55:47.650Z",
@@ -6627,16 +6627,16 @@
    "account": "BUFFER_API_KEY_2",
    "kind": "longform",
    "title": null,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:37+00:00"
+   "sent_at": "2026-12-14T00:02:07.480Z",
+   "external_link": "https://www.facebook.com/reel/1217730430609526/",
+   "refreshed_at": "2026-12-14T07:04:29+00:00"
   },
   {
    "episode": "wild-files-vol-1",
    "platform": "instagram",
    "post_id": "6b1c63552db604a508a08bdb",
    "channel_id": "695bfd29457dae6a34df0f74",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://github.com/zainkhan122/thequizwire-media/releases/download/longform-media-wild-files-vol-1-54a8a209aa9b1d47/wild-files-vol-1.social.mp4",
    "due_at": "2026-12-14T01:00:00.000Z",
    "created_at": "2026-12-11T20:55:49.925Z",
@@ -6644,9 +6644,9 @@
    "account": "BUFFER_API_KEY_2",
    "kind": "longform",
    "title": null,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:39+00:00"
+   "sent_at": "2026-12-14T01:05:25.899Z",
+   "external_link": "https://www.instagram.com/reel/Dg6Onc2hkUR/",
+   "refreshed_at": "2026-12-14T07:04:31+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:41+00:00"
+   "refreshed_at": "2026-12-14T07:04:33+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-13T14:30:43+00:00"
+   "refreshed_at": "2026-12-14T07:04:35+00:00"
   }
  ]
 }
