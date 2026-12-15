@@ -6495,7 +6495,7 @@
    "platform": "threads",
    "post_id": "6b15a23d1c3199c0f2b9e968",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/5e06ce625ce1/Where-was-the-FIRST-FIFA-World-Cup-played.mp4",
    "due_at": "2026-12-15T00:00:00.000Z",
    "created_at": "2026-12-06T17:58:21.702Z",
@@ -6503,9 +6503,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:18+00:00"
+   "sent_at": "2026-12-15T00:04:18.118Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/Dg8sn0zhADh",
+   "refreshed_at": "2026-12-15T06:47:24+00:00"
   },
   {
    "episode": "ep31-largest-landlocked-kazakhstan",
@@ -6522,7 +6522,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:20+00:00"
+   "refreshed_at": "2026-12-15T06:47:26+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6539,7 +6539,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:22+00:00"
+   "refreshed_at": "2026-12-15T06:47:28+00:00"
   },
   {
    "episode": "ep33-wettest-place-mawsynram-india",
@@ -6556,7 +6556,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:24+00:00"
+   "refreshed_at": "2026-12-15T06:47:30+00:00"
   },
   {
    "episode": "ep23-smallest-bird-bee-hummingbird-cuba",
@@ -6573,7 +6573,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:26+00:00"
+   "refreshed_at": "2026-12-15T06:47:32+00:00"
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:28+00:00"
+   "refreshed_at": "2026-12-15T06:47:34+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:33+00:00"
+   "refreshed_at": "2026-12-15T06:47:34+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-14T07:04:35+00:00"
+   "refreshed_at": "2026-12-15T06:47:36+00:00"
   }
  ]
 }
