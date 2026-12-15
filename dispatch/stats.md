@@ -1,19 +1,19 @@
-# Channel stats — 2026-12-14T07:04Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-15T01:56Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- body-brain: 21 posts · +316 in 7 d · 7656 total
 - sports-sprint: 28 posts · +15 in 7 d · 10807 total
+- wild-files: 28 posts · +12 in 7 d · 12440 total
+- body-brain: 21 posts · +11 in 7 d · 7656 total
 - geo-blitz: 41 posts · +7 in 7 d · 19145 total
-- wild-files: 28 posts · +4 in 7 d · 12432 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
-- ep30-highest-capital-la-paz (geo-blitz): +1 · 1015 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
+- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
 series (7 d): geo-blitz +6 (21) · wild-files +4 (13) · body-brain +4 (9) · sports-sprint +2 (13) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
@@ -24,14 +24,14 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## threads — 70 posts · metric views · buffer insights · 70/70 sent posts with metrics
 last 24 h:
-- ep13-most-coffee-per-person-finland (body-brain): +1 · 1 total
+- ep21-strongest-bite-saltwater-crocodile (wild-files): +8 · 8 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): body-brain +312 (12) · sports-sprint +13 (15) · geo-blitz +1 (20) · wild-files +0 (15) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=11 med 1
-→ slots: ['10:00', '19:00']
+series (7 d): sports-sprint +13 (15) · wild-files +8 (15) · body-brain +7 (12) · geo-blitz +1 (20) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=12 med 2.5
+→ slots: ['19:00', '10:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
@@ -41,14 +41,14 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=11 med 1
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
-| ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 1 | 1 | 1 | 1 | 0 | 0 |
+| ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 8 | 8 | 8 | 8 | 0 | 0 |
+| ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep23-most-olympic-hockey-golds-india | threads | Fri 19:00 | views | 9 | 0 | 9 | 9 | 0 | 0 |
 | ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
 | ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | 0 | 4 | 4 | 0 | 0 |
 | ep16-who-discovered-penicillin-britain-fleming | threads | Mon 19:00 | views | 5 | 0 | 5 | 0 | 0 | 0 |
-| ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 305 | 0 | 305 | 305 | 1 | 0 |
+| ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 305 | 0 | 0 | 305 | 1 | 0 |
 | st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | 0 | 0 | None | 0 | 0 |
 | st06-challenger-deep-swallows-everest | threads | Mon 19:00 | views | 3 | 0 | 0 | None | 0 | 0 |
 | st05-closest-us-state-to-africa | threads | Sun 19:00 | views | 1 | 0 | 0 | None | 0 | 0 |
@@ -61,7 +61,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=11 med 1
 | st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | 0 | 0 | None | 1 | 0 |
 | st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | 0 | 0 | None | 0 | 0 |
 | ep30-highest-capital-la-paz | threads | Tue 19:00 | views | 2 | 0 | 0 | None | 0 | 0 |
-| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1015 | 1 | 2 | 935 | 25 | 0 |
+| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1015 | 0 | 2 | 935 | 25 | 0 |
 | ep19-biggest-eyes-colossal-squid | threads | Tue 10:00 | views | 4 | 0 | 0 | 3 | 0 | 0 |
 | ep29-most-islands-sweden | threads | Mon 19:00 | views | 5 | 0 | 0 | None | 0 | 0 |
 | ep19-biggest-eyes-colossal-squid | youtube | Mon 19:00 | views | 1285 | 0 | 2 | None | 65 | 0 |
