@@ -18,14 +18,14 @@
    "id": "v01",
    "scene": "s01",
    "role": "hook",
-   "tone": "urgent",
+   "tone": "tense",
    "energy": 4,
-   "pause_after": 0.25,
+   "pause_after": 0.3,
    "direction": "the question, cold — curiosity comes from the map moving under it",
    "text": "Where is the longest land border on Earth?",
    "cues": {
-    "where": "where",
-    "earth": "earth"
+    "where": "Where",
+    "earth": "Earth"
    }
   },
   {

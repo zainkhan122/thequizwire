@@ -93,10 +93,10 @@
    }
   },
   "v05": {
-   "text": "A 2019 estimate counted 3,458 dragons, including juveniles but excluding hatchlings in trees. Not a current census.",
+   "text": "A 2019 estimate counted 3,458 dragons. Juveniles counted; tree hatchlings left out. This estimate is old.",
    "cues": {
     "estimated": "estimate",
-    "census": "census"
+    "census": "old"
    }
   },
   "v06": {
@@ -543,7 +543,7 @@
      "wiki_komodo"
     ],
     "vo": [
-     "a 2019 estimate counted 3,458 dragons, including juveniles but excluding hatchlings in trees. not a current census."
+     "a 2019 estimate counted 3,458 dragons. juveniles counted; tree hatchlings left out. this estimate is old."
     ],
     "screen": [
      "2019 IUCN estimate",
@@ -568,10 +568,10 @@
  "story": [
   {
    "vo": {
-    "text": "A 2019 estimate counted 3,458 dragons, including juveniles but excluding hatchlings in trees. Not a current census.",
+    "text": "A 2019 estimate counted 3,458 dragons. Juveniles counted; tree hatchlings left out. This estimate is old.",
     "cues": {
      "estimated": "estimate",
-     "census": "census"
+     "census": "old"
     }
    },
    "direction": "a dated estimate, then the no-current-census caveat",

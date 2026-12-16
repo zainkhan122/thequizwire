@@ -5,7 +5,7 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.36
+  "speed": 1.32
  },
  "intent": "A stadium announcer reading the record book: numbers first, then the one defeat that still hurts.",
  "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
