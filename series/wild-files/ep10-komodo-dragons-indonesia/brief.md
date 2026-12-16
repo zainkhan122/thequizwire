@@ -1,26 +1,28 @@
 # Where do KOMODO DRAGONS live in the wild?
 
 ## Hook fact
-Only Indonesia — a handful of islands in the Lesser Sundas — and there are only about 3,400 of them left in the wild.
+The wild range is confined to Indonesia's Lesser Sunda Islands. The IUCN's 2019 assessment describes eight subpopulations, including Padar; do not call it exactly five islands. Its 3,458-individual estimate included juveniles but excluded arboreal hatchlings. That is a dated assessment, not a current census.
 
 ## Show it
-After the reveal the camera stays on the islands and a counter climbs 0 → 3,458 under "left in the wild": the whole species
-on one screen. Then an island hop: the camera slides along the chain and pins drop Komodo → Rinca → Flores one by one,
-with the national park label — the entire range in three taps. Last, the sting: a "VENOM" card with a flash, and the Indonesia
-flag-ball pops in with a wow face — the fact most people still get wrong (it is venom, not bacteria, proven 2009).
+The reveal highlights Indonesia; the fact card reads "8 SUBPOPULATIONS · IUCN 2019 assessment." Then the counter climbs to 3,458 under "2019 IUCN estimate." At "not a current census," the counter clears and a short caveat card replaces it, while the narration gives the age-class caveat.
+Then a two-bar breakdown shows five Komodo National Park subpopulations and three on Flores; the map pins Komodo/Rinca and Padar, with Padar explicitly included in the assessed range. Finish with the 2009 venom-gland finding and its physiological effects—not a simplistic bacteria-versus-venom binary.
 
 ## Beat order
-1. Counter (how few) → 2. Pin hop (how small the range is) → 3. Venom card + flash + character (the surprise). Rare → tiny
-→ dangerous.
+1. Dated population estimate → 2. Lesser Sunda range, including Padar → 3. Venom evidence. Small population → precise range → scientific correction.
+
+## Research note
+Do not narrate a Padar recolonization year: the IUCN assessment describes a small subpopulation following recolonization in 2004 plus a later deliberate translocation; the Komodo Survival Program says natural recolonization occurred in 2013. Preserve both accounts in research notes; do not merge them.
 
 ## Different from
-Wild #11 (Botswana elephants) is a bar race against other countries then a people-vs-elephants comparison and a wetland flyover.
-Here there is no chart comparison at all: counter → pin hop → card with a flash.
+Wild #11 (Botswana elephants) is a bar race against other countries, then a people-vs-elephants comparison and a wetland flyover. Here the visual signature is counter → island range → venom card and flash.
 
 ## Swipe test
-8 s: the islands light up and the Komodo pin drops.
-15 s: the counter is climbing to 3,458 — "that's all of them?"
-23 s: pins hopping down the island chain, camera gliding with them.
+8 s: Indonesia lights up and the range card lands.
+15 s: the 3,458 counter is clearly labeled as the 2019 IUCN estimate.
+23 s: Komodo, Rinca and Padar appear on the map; the eight-population framing is not reduced to five islands.
 
 ## Devices
 counter, pin, label, card, flash, character, cam
+
+## Media
+The map and original animated counters/charts carry the story; no outside photos or footage are needed for this data-led wildlife cut.

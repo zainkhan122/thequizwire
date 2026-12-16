@@ -3,11 +3,11 @@
  "format": "quiz-v3",
  "series": "body-brain",
  "number": 4,
- "title": "Which country has the TALLEST people on average?",
+ "title": "Which country has the TALLEST men on average?",
  "difficulty": "EASY",
  "seed": 2404,
  "quiz": {
-  "question": "Which country has the TALLEST people on average?",
+  "question": "Which country has the TALLEST men on average?",
   "keyword": "TALLEST",
   "options": [
    "Netherlands",
@@ -17,7 +17,7 @@
   "correct": 0,
   "beat": 3.0,
   "answer_line": "Netherlands",
-  "answer_sub": "182.5 cm average",
+  "answer_sub": "182.5 cm · 1996 cohort",
   "option_meta": [
    {
     "flag": "nl"
@@ -30,7 +30,7 @@
    }
   ],
   "banner": "Netherlands",
-  "banner_sub": "✓  A was right · 182.5 cm average",
+  "banner_sub": "✓  A was right · 182.5 cm · 1996 cohort",
   "outro": {
    "headline": "DID YOU GET IT?",
    "url": "thequizwire.com"
@@ -44,8 +44,8 @@
   "Natural Earth"
  ],
  "post": {
-  "title": "Which country has the TALLEST people on average? 📏",
-  "premise": "Dutch men average 182.5 cm, and Americans fell to 37th",
+  "title": "Which country has the TALLEST men on average? 📏",
+  "premise": "NCD-RisC ranked Dutch men born in 1996 tallest, at 182.5 cm",
   "bait": "Netherlands, Germany or the USA — which did you pick? 👇",
   "keywords": [
    "tallest people in the world",
@@ -59,17 +59,20 @@
    "body quiz",
    "map animation"
   ],
-  "description": "Dutch men average 182.5 cm, and Americans fell to 37th. Netherlands, Germany or the USA — which did you pick? 👇\n\nSources: NCD-RisC (eLife 2016), Statistics Netherlands (CBS), BBC News, Wikipedia.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nBody & Brain #4",
+  "description": "NCD-RisC ranked Dutch men born in 1996 tallest, at 182.5 cm. Netherlands, Germany or the USA — which did you pick? 👇\n\nSources: NCD-RisC (eLife 2016), Statistics Netherlands (CBS), BBC News.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nBody & Brain #4",
   "hashtags": [
    "#BodyFacts",
    "#BrainQuiz",
-   "#thequizwire"
+   "#thequizwire",
+   "#GKshorts",
+   "#shorts"
   ],
   "tags": [
    "TallestPeople",
    "Netherlands"
   ],
   "cover_emoji": "📏",
+  "cover_emoji_why": "A ruler signals measurement, not the Netherlands answer.",
   "copy": {
    "comment_cta": "Did you get it, or did you say USA like everyone else?",
    "like_cta_youtube": "Like the video and subscribe for a new quiz every day.",

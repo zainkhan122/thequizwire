@@ -30,7 +30,7 @@
       "360"
      ],
      "cls": "",
-     "note": "Indonesia (fill only — the dragons live on five islands, shown by pins)"
+     "note": "Indonesia (fill only — Komodo dragon subpopulations in the Lesser Sundas)"
     }
    ],
    "pins": [
@@ -46,10 +46,20 @@
     {
      "id": "rinca",
      "lonlat": [
-      119.7,
-      -8.68
+      119.691942,
+      -8.696667
      ],
-     "label": "Rinca"
+     "label": "Rinca",
+     "qid": "Q1164773"
+    },
+    {
+     "id": "padar",
+     "lonlat": [
+      119.571942,
+      -8.656389
+     ],
+     "label": "Padar",
+     "qid": "Q1134717"
     }
    ],
    "labels": [

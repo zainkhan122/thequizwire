@@ -1,26 +1,26 @@
 # Where is the LONGEST land border on Earth?
 
 ## Hook fact
-Canada–USA: 8,891 km, one unbroken line from ocean to ocean to ocean — and the runner-up is more than 1,200 km behind.
+The International Boundary Commission (IBC) gives the Canada–US boundary as 8,891 km in two ocean-spanning reaches: 6,416 km Atlantic–Pacific, plus 2,475 km Pacific–Arctic through Alaska. It is the longest land boundary between two adjoining countries. The IBC also maintains a 6 m clear vista along the land boundary; that forest-cut fact is not a claim that the whole border is a wall-free corridor.
 
 ## Show it
-The line draws itself across the continent on the reveal (already the strongest thing in this Short — keep it).
-Then a three-bar race against the two wrong answers so the gap is visible, not spoken. Then the camera leaves the lower 48
-and flies to Alaska while a kilometre counter runs 0 → 2,475 — the part people forget. Last, a dive into the Vermont–Quebec
-forest: one pin at Derby Line, one card for the 6 m strip that is literally cut through the trees to keep the line visible.
+On the reveal, draw the two Natural Earth boundary segments: the main Atlantic–Pacific reach, then Alaska's Pacific–Arctic reach. Label the 8,891 km total.
+Then race the total against the Kazakhstan–Russia and Argentina–Chile borders. Fly north to Alaska as the 2,475 km counter runs. Finish at the Haskell Free Library in Derby Line, where the international boundary crosses the building; the separate IBC card explains the 6 m clear vista through forest.
 
 ## Beat order
-1. Bars vs Kazakhstan–Russia and Argentina–Chile (settles the "by how much?") → 2. Alaska flight + counter (the surprise
-second border) → 3. Forest strip card + pin (a human-scale image to end on). Big → far → close.
+1. Two-segment route reveal → 2. Runner-up bars → 3. Alaska flight and counter → 4. Haskell Library pin + forest-vista card. Big picture → comparison → overlooked reach → human-scale boundary detail.
 
 ## Different from
-Geo #17 (Baikal) opens on a depth counter and ends on a river route chase; here the route is the reveal itself, and the
-explanation is bars → counter → pin. No comparison blocks, no sticker.
+Geo #17 (Baikal) opens on a depth counter and ends on a river route chase. This cut draws the Canada–US boundary on the reveal, then uses bars → Alaska counter → a landmark pin and IBC fact card.
 
 ## Swipe test
-8 s: the answer flag lifts and the border line starts drawing coast to coast — motion carries the reveal.
-15 s: three bars racing; the winner's bar is still growing when the others stop.
-23 s: the camera is sliding north to Alaska with the counter sprinting — a second number nobody expected.
+10 s: Canada–US lands as the answer; both route reaches begin drawing.
+20 s: the three-border comparison makes the 1,247 km runner-up gap visible.
+25 s: the camera reaches Alaska while the 2,475 km counter runs.
+30 s: the Haskell Library pin and 6 m vista card land; the narration distinguishes the landmark from the forest-clearance fact.
 
 ## Devices
-route (reveal), bars, counter, pin, card, cam
+boundary-line draw (reveal), bars, counter, pin, card, cam
+
+## Media
+The Natural Earth map, IBC boundary facts, original chart, and animated labels carry the story; no unrelated stock photos or footage are used.

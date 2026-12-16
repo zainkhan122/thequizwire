@@ -63,7 +63,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "Indonesia: a few islands in the Lesser Sundas, Komodo, Rinca, Flores, and nowhere else on Earth.",
+   "text": "Indonesia: the Lesser Sunda range includes Komodo, Rinca, Flores, and nearby islands. Nowhere else on Earth.",
    "cues": {
     "answer": "indonesia",
     "komodo": "komodo",
@@ -78,11 +78,11 @@
    "tone": "resolute",
    "energy": 3,
    "pause_after": 0.4,
-   "direction": "count them, slow at the end",
-   "text": "And there are only about 3,400 of them left in the wild. That is the whole species.",
+   "direction": "a dated estimate, then the no-current-census caveat",
+   "text": "The 2019 assessment estimated 3,458 dragons, including juveniles but excluding tree-dwelling hatchlings. Not a current census.",
    "cues": {
-    "only": "only",
-    "whole": "whole"
+    "estimated": "estimated",
+    "census": "census"
    }
   },
   {
@@ -92,13 +92,12 @@
    "tone": "resolute",
    "energy": 4,
    "pause_after": 0.4,
-   "direction": "island hop, one pin per name",
-   "text": "Komodo, Rinca, Flores. The national park, set up in 1980, guards most of them.",
+   "direction": "compare the two regions as a small bar chart; Padar is explicitly in the park range",
+   "text": "It lists 5 subpopulations in Komodo National Park, including Padar, and 3 on Flores.",
    "cues": {
-    "komodo": "komodo",
-    "rinca": "rinca",
-    "flores": "flores",
-    "park": "park"
+    "park": "park",
+    "padar": "Padar",
+    "flores": "Flores"
    }
   },
   {
@@ -109,10 +108,10 @@
    "energy": 4,
    "pause_after": 0.5,
    "direction": "the sting",
-   "text": "Its bite carries venom, proven in 2009, and the species is now listed as endangered.",
+   "text": "A 2009 study found venom glands; the venom can lower blood pressure and slow clotting.",
    "cues": {
     "venom": "venom",
-    "endangered": "endangered"
+    "clotting": "clotting"
    }
   },
   {

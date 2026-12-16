@@ -63,10 +63,10 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "Brazil. Five titles, from 1958 to 2002. Nobody else has more than four.",
+   "text": "Brazil. 5 FIFA World Cup titles. Nobody else has more than 4.",
    "cues": {
     "answer": "brazil",
-    "five": "five",
+    "five": "5",
     "nobody": "nobody"
    },
    "climax": true
@@ -79,10 +79,10 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "commentator counting bars",
-   "text": "Germany has four. Italy has four. Brazil keeps going, all the way to five.",
+   "text": "Germany has 4. Italy has 4. Brazil keeps going, all the way to 5.",
    "cues": {
     "germany": "germany",
-    "five": "five"
+    "five": "5"
    }
   },
   {
@@ -93,10 +93,10 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "the streak, counted fast",
-   "text": "And they are the only team to play at all 22 World Cups. Not one missed since 1930, not once.",
+   "text": "Brazil is the only team to appear in all 23 World Cups, never missing an edition since 1930.",
    "cues": {
     "only": "only",
-    "missed": "missed"
+    "missing": "missing"
    }
   },
   {
@@ -107,7 +107,7 @@
    "energy": 3,
    "pause_after": 0.8,
    "direction": "drop the voice; let it sting",
-   "text": "And the one that hurt. 1950, the final lost at home in the Maracanã, two hundred thousand watching.",
+   "text": "And the hurt: 1950, the final lost at home in the Maracanã, with about 200,000 watching.",
    "cues": {
     "hurt": "hurt",
     "home": "home"

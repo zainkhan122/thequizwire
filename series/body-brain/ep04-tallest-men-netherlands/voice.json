@@ -13,7 +13,7 @@
  "start_hold": 0.0,
  "end_hold": 2.4,
  "sample_line": "v04",
- "title": "Which country has the TALLEST people on average?",
+ "title": "Which country has the TALLEST men on average?",
  "lines": [
   {
    "id": "v01",
@@ -23,7 +23,7 @@
    "energy": 4,
    "pause_after": 0.3,
    "direction": "the question, cold — curiosity comes from the map moving under it",
-   "text": "Which country has the tallest people on average?",
+   "text": "Which country has the tallest men on average?",
    "cues": {
     "which": "which",
     "average": "average"
@@ -63,7 +63,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "The Netherlands. The average Dutch man is nearly 183 centimetres tall, the tallest on Earth.",
+   "text": "The Netherlands. For the 1996 birth cohort, Dutch men averaged nearly 183 centimetres—the tallest male cohort in this study.",
    "cues": {
     "answer": "netherlands",
     "tallest": "tallest"
@@ -78,9 +78,9 @@
    "energy": 3,
    "pause_after": 0.4,
    "direction": "then versus now, as shapes",
-   "text": "His great grandfather stood around 169 centimetres. That is 13 centimetres gained in a single century.",
+   "text": "A century earlier, Dutch men averaged about 169 centimetres.",
    "cues": {
-    "grandfather": "grandfather",
+    "earlier": "earlier",
     "century": "century"
    }
   },
@@ -92,10 +92,10 @@
    "energy": 4,
    "pause_after": 0.5,
    "direction": "the rank falls while the camera leaves",
-   "text": "American men were the third tallest in the world a century ago. Today they rank 37th.",
+   "text": "Men in the United States ranked number 3 for the oldest cohort and number 37 for the newest.",
    "cues": {
-    "american": "american",
-    "today": "today"
+    "ranked": "ranked",
+    "cohort": "cohort"
    }
   },
   {
@@ -106,10 +106,10 @@
    "energy": 3,
    "pause_after": 0.4,
    "direction": "flat, final",
-   "text": "And the growing has stopped. Dutch people born after 1980 are no taller than their parents were.",
+   "text": "For the 2001 birth cohort, men born in the Netherlands averaged nearly 183 centimetres at age 19.",
    "cues": {
-    "stopped": "stopped",
-    "parents": "parents"
+    "cohort": "cohort",
+    "age": "age"
    }
   },
   {

@@ -734,12 +734,12 @@
    ],
    "pins": [
     {
-     "id": "ibc_vista",
+     "id": "haskell_library",
      "lonlat": [
-      -72.098,
-      45.006
+      -72.097694,
+      45.005781
      ],
-     "label": "Derby Line",
+     "label": "Haskell Free Library",
      "qid": "Q1588452"
     }
    ],
@@ -778,6 +778,15 @@
       50.5
      ],
      "text": "8,891 km",
+     "cls": "tag"
+    },
+    {
+     "id": "arctic_ocean",
+     "lonlat": [
+      -141.0008,
+      69.6508
+     ],
+     "text": "Arctic Ocean",
      "cls": "tag"
     }
    ],

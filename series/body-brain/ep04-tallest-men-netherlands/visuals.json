@@ -25,7 +25,13 @@
    "id": "f1",
    "type": "fact",
    "kicker": "182.5 CM",
-   "text": "average Dutch man, 1996 cohort"
+   "text": "Dutch men · born 1996"
+  },
+  {
+   "id": "f2",
+   "type": "fact",
+   "kicker": "13 CM",
+   "text": "gained across a century"
   },
   {
    "id": "then",
@@ -48,20 +54,35 @@
    "max_h": 520
   },
   {
+   "id": "f3",
+   "type": "fact",
+   "kicker": "RANK BY COHORT",
+   "text": "1896 → 3rd · 1996 → 37th"
+  },
+  {
    "id": "rank",
    "type": "counter",
    "start": 3,
    "end": 37,
    "y": 560,
-   "label": "US men: world rank",
+   "label": "US men: rank by birth cohort",
    "fmt": "raw",
    "size": 210
   },
   {
    "id": "f4",
    "type": "fact",
-   "kicker": "STOPPED",
-   "text": "no taller since 1980"
+   "kicker": "CBS · 2001",
+   "text": "182.9 cm at age 19"
+  },
+  {
+   "id": "ruler",
+   "type": "sticker",
+   "emoji": "1f4cf",
+   "x": 830,
+   "y": 560,
+   "size": 170,
+   "rot": 8
   },
   {
    "id": "think",
@@ -258,6 +279,12 @@
    }
   },
   {
+   "at": "s05+0.6",
+   "do": "fact_in",
+   "id": "f2",
+   "until": "s05.end"
+  },
+  {
    "at": "s05+1.2",
    "do": "chart.compare_in",
    "id": "then",
@@ -300,6 +327,12 @@
    }
   },
   {
+   "at": "s06+0.4",
+   "do": "fact_in",
+   "id": "f3",
+   "until": "s06.end"
+  },
+  {
    "at": "s06+0.3",
    "do": "chart.counter_run",
    "id": "rank",
@@ -312,6 +345,16 @@
    "at": "s06.end",
    "do": "hide",
    "id": "rank"
+  },
+  {
+   "at": "s06@ranked",
+   "do": "character_in",
+   "id": "chb"
+  },
+  {
+   "at": "s06.end",
+   "do": "character_out",
+   "id": "chb"
   },
   {
    "at": "s07",
@@ -333,7 +376,7 @@
    "stage": "stage_map",
    "until": "s08+0.2",
    "args": {
-    "k": 1.65,
+    "k": 1.67,
     "lonlat": [
      4.9,
      52.1
@@ -348,7 +391,17 @@
    "until": "s07.end"
   },
   {
-   "at": "s07@stopped",
+   "at": "s07+0.45",
+   "do": "sticker_in",
+   "id": "ruler"
+  },
+  {
+   "at": "s07.end",
+   "do": "sticker_out",
+   "id": "ruler"
+  },
+  {
+   "at": "s07@cohort",
    "do": "geo.pin_in",
    "args": {
     "pid": "den_haag"
@@ -356,7 +409,7 @@
    "stage": "stage_map"
   },
   {
-   "at": "s07@stopped",
+   "at": "s07@cohort",
    "do": "character_in",
    "id": "think"
   },
@@ -364,6 +417,32 @@
    "at": "s07.end",
    "do": "character_out",
    "id": "think"
+  },
+  {
+   "at": "s07@cohort",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "528",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
+   "at": "s07@age",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "528",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
+   "at": "s07.end",
+   "do": "geo.pin_out",
+   "args": {
+    "pid": "den_haag"
+   },
+   "stage": "stage_map"
   },
   {
    "at": "s08",
@@ -388,7 +467,7 @@
    }
   },
   {
-   "at": "s04+0.8",
+   "at": "s04+1.7",
    "do": "geo.scalebar_in",
    "stage": "stage_map"
   },

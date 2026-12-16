@@ -7,8 +7,8 @@
   "voice": "am_michael",
   "speed": 1.3
  },
- "intent": "A surveyor's brag: one line, two oceans, no wall. Numbers land like mile markers.",
- "pacing_profile": "fact-first hook at pace, three option pairs, 3-s beat, the line draws itself on the reveal, bar race → Alaska counter → forest strip pin, punchline + four-word follow",
+ "intent": "A surveyor's brag: one measured boundary, two ocean-spanning stretches. Numbers land like mile markers.",
+ "pacing_profile": "fact-first hook at pace, three option pairs, 3-s beat, two stretches draw themselves on the reveal, bar race → Alaska counter → Haskell Library + forest vista, punchline + four-word follow",
  "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
  "start_hold": 0.0,
  "end_hold": 2.4,
@@ -62,7 +62,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "Canada and the USA: eight thousand eight hundred and ninety-one kilometres, no wall, one line from the Atlantic to the Pacific, then Alaska to the Arctic.",
+   "text": "Canada and the USA: eight thousand eight hundred and ninety-one kilometres. The main stretch runs Atlantic to Pacific; Alaska runs Pacific to Arctic.",
    "cues": {
     "answer": "canada",
     "atlantic": "atlantic",
@@ -78,9 +78,9 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "let the gap show",
-   "text": "Second place, Kazakhstan and Russia, is over 1,200 kilometres shorter.",
+   "text": "Kazakhstan and Russia: over 1,200 kilometres shorter.",
    "cues": {
-    "second": "second",
+    "kazakhstan": "kazakhstan",
     "shorter": "shorter"
    }
   },
@@ -106,10 +106,11 @@
    "energy": 3,
    "pause_after": 0.4,
    "direction": "close, quiet, human scale",
-   "text": "Through forest, a six metre strip is kept clear so the line stays visible.",
+   "text": "The Haskell Library straddles the border at Derby Line. Elsewhere, the IBC keeps a six metre vista through forest.",
    "cues": {
-    "forest": "forest",
-    "six": "six"
+    "library": "library",
+    "six": "six",
+    "forest": "forest"
    }
   },
   {
@@ -120,7 +121,7 @@
    "energy": 3,
    "pause_after": 0.0,
    "direction": "punchline, then four words — the outro visual asks",
-   "text": "Ocean to ocean, one unbroken line. Follow us.",
+   "text": "Two stretches, three oceans. Follow us.",
    "cues": {
     "follow": "follow"
    }

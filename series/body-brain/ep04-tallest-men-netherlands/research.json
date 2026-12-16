@@ -2,12 +2,12 @@
  "version": 1,
  "episode": "ep04-tallest-men-netherlands",
  "topic": "Which country has the tallest men? (Netherlands — NCD-RisC 2016: 182.5 cm for the 1996 birth cohort)",
- "researched": "2026-10-20",
+ "researched": "2026-10-14",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "myths": [
   {
-   "myth": "Americans are the tallest people.",
-   "reality": "US men were 3rd tallest for the 1896 cohort (born 1896, measured 1914) and 37th for the 1996 cohort; Dutch men are tallest (NCD-RisC 2016).",
+   "myth": "American men are the tallest today.",
+   "reality": "NCD-RisC compares birth cohorts, not a live current ranking: Dutch men born in 1996 were tallest in the study; United States men ranked 37th in that cohort.",
    "sources": [
     "ncdrisc",
     "bbc_2016"
@@ -77,8 +77,8 @@
    "publisher": "NCD-RisC",
    "title": "Height — country rankings (data download)",
    "url": "https://ncdrisc.org/data-downloads-height.html",
-   "date": "2026-10-18",
-   "notes": "mean height by country and birth year; Netherlands men 182.5 cm (born 1996)"
+   "date": "2026-10-14",
+   "notes": "Country mean height by birth year; Netherlands-born men in the 1996 cohort: 182.5 cm, the tallest male cohort in the study."
   },
   "cbs_2021": {
    "type": "primary",
@@ -86,7 +86,7 @@
    "title": "Dutch still the tallest, but growth has stopped",
    "url": "https://www.cbs.nl/en-gb/news/2021/37/dutch-still-the-tallest-but-growth-has-stopped",
    "date": "2021-09-17",
-   "notes": "men born in 2001 average 182.9 cm, women 169.3 cm; height increase stopped for cohorts born after 1980; those born 2001 slightly shorter than those born 1980"
+   "notes": "CBS reports an average of 182.9 cm for men born in the Netherlands in 2001, at age 19; the 1980-born cohort averaged 183.9 cm. The 2021 height-trends analysis describes growth as having stopped after cohorts born in the early 1980s."
   },
   "bbc_2016": {
    "type": "press",
@@ -94,7 +94,7 @@
    "title": "Dutch men revealed as world's tallest",
    "url": "https://www.bbc.com/news/science-environment-36888541",
    "date": "2016-07-26",
-   "notes": "NCD-RisC study: Dutch men 183 cm tallest; Latvian women tallest; US men slid from 3rd to 37th between 1914 and 2014; Dutch gained ~13 cm"
+   "notes": "NCD-RisC study: Dutch men born in 1996 averaged 182.5 cm; United States men ranked 3rd for the 1896 birth cohort (adult in 1914) and 37th for the 1996 cohort (adult in 2014)."
   },
   "guardian_2021": {
    "type": "press",
@@ -109,15 +109,31 @@
    "publisher": "Wikipedia",
    "title": "Average human height by country",
    "url": "https://en.wikipedia.org/wiki/Average_human_height_by_country",
-   "date": "2026-10-18",
+   "date": "2026-10-14",
    "notes": "Netherlands men 182.5 cm (NCD-RisC 2016, born 1996); CBS 2021 182.9 cm (born 2001); USA men 176.9 cm"
+  },
+  "cbs_stattrends": {
+   "type": "primary",
+   "publisher": "Statistics Netherlands (CBS)",
+   "title": "A study into the development of height of the Dutch",
+   "url": "https://www.cbs.nl/nl-nl/longread/statistische-trends/2021/een-studie-naar-de-lengteontwikkeling-van-nederlanders?onepage=true",
+   "date": "2021-09-17",
+   "notes": "CBS trend analysis uses roughly 719,000 self-reported heights for people born in the Netherlands and finds height gains stopped after cohorts born in the early 1980s; distinct from NCD-RisC pooled measured-study estimates."
+  },
+  "cbs_addresses": {
+   "type": "primary",
+   "publisher": "Statistics Netherlands (CBS)",
+   "title": "Addresses",
+   "url": "https://www.cbs.nl/en-gb/about-us/contact/addresses",
+   "date": "2026-10-14",
+   "notes": "Official CBS addresses page lists Henri Faasdreef 312, 2492 JP The Hague as a CBS office; used to identify/place the separate CBS pin, not as evidence for height estimates."
   }
  },
  "claims": [
   {
    "id": "C01",
    "weight": "core",
-   "text": "The Netherlands has the tallest people on average (NCD-RisC 2016: men 182.5 cm for the 1996 cohort, the tallest; Dutch women 2nd after Latvia); CBS 2021: men 182.9 cm.",
+   "text": "In NCD-RisC’s 1996 birth cohort, men born in the Netherlands averaged 182.5 cm—the tallest male cohort in the study. Separately, CBS reports 182.9 cm for Netherlands-born men born in 2001, at age 19.",
    "sources": [
     "ncdrisc",
     "cbs_2021",
@@ -125,14 +141,13 @@
     "wiki_height"
    ],
    "vo": [
-    "which country has the tallest people on average",
+    "which country has the tallest men on average",
     "netherlands, germany, or the usa",
-    "the netherlands",
-    "the average dutch man is nearly 183 centimetres tall, the tallest on earth"
+    "the netherlands. for the 1996 birth cohort, dutch men averaged nearly 183 centimetres—the tallest male cohort in this study."
    ],
    "screen": [
     "182.5 CM",
-    "average Dutch man, 1996 cohort",
+    "Dutch men · born 1996",
     "Netherlands",
     "Germany",
     "USA"
@@ -141,60 +156,66 @@
   {
    "id": "C02",
    "weight": "core",
-   "text": "Dutch men of the 1896 birth cohort averaged about 169 cm; the gain over the century to the 1996 cohort is about 13 cm.",
+   "text": "Dutch men born in the 1896 cohort averaged about 169 cm; the 1996 cohort averaged 182.5 cm, a gain of about 13 cm.",
    "sources": [
     "ncdrisc",
     "bbc_2016"
    ],
    "vo": [
-    "his great grandfather stood around 169 centimetres. that is 13 centimetres gained in a single century"
+    "a century earlier, dutch men averaged about 169 centimetres."
    ],
    "screen": [
     "born 1896",
     "born 1996",
     "169 cm",
-    "182.5 cm"
+    "182.5 cm",
+    "13 CM",
+    "gained across a century"
    ]
   },
   {
    "id": "C03",
    "weight": "detail",
-   "text": "American men ranked 3rd tallest for the 1896 cohort (adults in 1914) and 37th for the 1996 cohort (adults in 2014).",
+   "text": "United States men ranked 3rd for the 1896 birth cohort and 37th for the 1996 birth cohort; those are cohort ranks, not a current ranking.",
    "sources": [
     "ncdrisc",
     "bbc_2016"
    ],
    "vo": [
-    "american men were the third tallest in the world a century ago. today they rank 37th"
+    "men in the united states ranked number 3 for the oldest cohort and number 37 for the newest."
    ],
    "screen": [
-    "US men: world rank"
+    "US men: rank by birth cohort",
+    "RANK BY COHORT",
+    "1896 → 3rd · 1996 → 37th"
    ]
   },
   {
    "id": "C04",
    "weight": "detail",
-   "text": "Statistics Netherlands (2021): height growth has stopped; Dutch born after 1980 are not taller than the 1980 cohort (those born 2001 slightly shorter).",
+   "text": "CBS reports 182.9 cm for men born in the Netherlands in 2001, at age 19; its separate trend analysis says height growth stopped after cohorts born in the early 1980s. CBS lists an office at Henri Faasdreef 312 in The Hague.",
    "sources": [
     "cbs_2021",
-    "guardian_2021"
+    "cbs_stattrends",
+    "guardian_2021",
+    "cbs_addresses"
    ],
    "vo": [
-    "and the growing has stopped. dutch people born after 1980 are no taller than their parents were"
+    "for the 2001 birth cohort, men born in the netherlands averaged nearly 183 centimetres at age 19."
    ],
    "screen": [
-    "STOPPED",
-    "no taller since 1980",
+    "182.9 cm at age 19",
+    "CBS · 2001",
     "The Hague · CBS"
    ]
   },
   {
    "id": "C05",
    "weight": "framing",
-   "text": "All numbers are national averages from measured surveys (NCD-RisC pooled studies; CBS health survey).",
+   "text": "The NCD-RisC 182.5 cm estimate comes from pooled measured studies; CBS’s 182.9 cm figure is based on self-reported survey heights. The cohorts and methods are distinct.",
    "sources": [
     "ncdrisc",
-    "cbs_2021"
+    "cbs_stattrends"
    ],
    "vo": [
     "tall story, true numbers"
@@ -202,6 +223,18 @@
    "screen": [
     "North Sea"
    ]
+  },
+  {
+   "id": "C06",
+   "weight": "detail",
+   "text": "CBS reports no further height gain for Dutch cohorts born after the early 1980s; the 2001 cohort was slightly shorter than the 1980 cohort.",
+   "sources": [
+    "cbs_2021",
+    "cbs_stattrends",
+    "guardian_2021"
+   ],
+   "vo": [],
+   "screen": []
   }
  ]
 }

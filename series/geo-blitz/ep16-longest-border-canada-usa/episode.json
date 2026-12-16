@@ -45,7 +45,7 @@
  ],
  "post": {
   "title": "Where is the LONGEST land border on Earth? 🌍",
-  "premise": "The longest border on Earth: 8,891 km and no wall",
+  "premise": "Two ocean-spanning reaches make an 8,891 km border",
   "bait": "Canada–USA, Kazakhstan–Russia or Argentina–Chile — which did you pick? 👇",
   "keywords": [
    "longest border in the world",
@@ -59,11 +59,13 @@
    "geography facts",
    "world borders"
   ],
-  "description": "The longest border on Earth: 8,891 km and no wall. Canada–USA, Kazakhstan–Russia or Argentina–Chile? Guess first — then watch the line drawn from ocean to ocean.\n\nSources: International Boundary Commission, CIA World Factbook, Wikipedia (Canada–United States border).\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #16",
+  "description": "The Canada–U.S. boundary totals 8,891 km: a main Atlantic–Pacific stretch, plus Alaska’s Pacific–Arctic reach. The International Boundary Commission keeps a 6-metre clear vista along the land boundary. Compare the runner-up borders, fly north to Alaska, then zoom in on the Haskell Free Library at Derby Line. Guess first — then watch the two stretches traced.\n\nSources: International Boundary Commission, CIA World Factbook, Statistics Canada, Wikipedia (Canada–United States border).\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #16",
   "hashtags": [
    "#GeographyQuiz",
    "#MapQuiz",
-   "#thequizwire"
+   "#thequizwire",
+   "#GKshorts",
+   "#shorts"
   ],
   "tags": [
    "LongestBorder",
@@ -79,7 +81,8 @@
     "american",
     "alaska"
    ]
-  }
+  },
+  "cover_emoji_why": "A passport/border icon signals geography, not Canada or the USA."
  },
  "variety": {
   "question": "where-is",

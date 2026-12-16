@@ -54,12 +54,18 @@
    "max_value": 5
   },
   {
+   "id": "f3",
+   "type": "fact",
+   "kicker": "2026",
+   "text": "23rd appearance"
+  },
+  {
    "id": "years",
    "type": "counter",
    "start": 1930,
-   "end": 2022,
+   "end": 2026,
    "y": 520,
-   "label": "22 World Cups, 22 appearances",
+   "label": "23 World Cups, 23 appearances",
    "fmt": "raw",
    "size": 210
   },
@@ -262,6 +268,25 @@
    "id": "titles"
   },
   {
+   "at": "s05@five",
+   "do": "character_in",
+   "id": "cha"
+  },
+  {
+   "at": "s05@five",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "076",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
+   "at": "s05.end",
+   "do": "character_out",
+   "id": "cha"
+  },
+  {
    "at": "s06",
    "do": "geo.cam_to",
    "stage": "stage_map",
@@ -281,7 +306,7 @@
    "stage": "stage_map",
    "until": "s06.end",
    "args": {
-    "k": 1.32,
+    "k": 1.36,
     "lonlat": [
      -46.3,
      -20.6
@@ -290,18 +315,43 @@
    }
   },
   {
+   "at": "s06+3.2",
+   "do": "fact_in",
+   "id": "f3",
+   "until": "s06.end"
+  },
+  {
    "at": "s06+0.2",
    "do": "chart.counter_run",
    "id": "years",
    "until": "s06+3.0",
    "args": {
-    "steps": 22
+    "steps": 23
    }
   },
   {
    "at": "s06.end",
    "do": "hide",
    "id": "years"
+  },
+  {
+   "at": "s06@only",
+   "do": "character_in",
+   "id": "cha"
+  },
+  {
+   "at": "s06@missing",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "076",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
+   "at": "s06.end",
+   "do": "character_out",
+   "id": "cha"
   },
   {
    "at": "s07",
@@ -361,6 +411,15 @@
    "id": "sad"
   },
   {
+   "at": "s07@home",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "076",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
@@ -383,7 +442,7 @@
    }
   },
   {
-   "at": "s04+0.8",
+   "at": "s04+1.7",
    "do": "geo.scalebar_in",
    "stage": "stage_map"
   },

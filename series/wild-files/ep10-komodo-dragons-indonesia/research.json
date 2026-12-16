@@ -1,13 +1,13 @@
 {
  "version": 1,
  "episode": "ep10-komodo-dragons-indonesia",
- "topic": "Where do Komodo dragons live in the wild? (Indonesia — Komodo, Rinca, Flores, Gili Motang, Padar)",
- "researched": "2026-10-20",
+ "topic": "Where do Komodo dragons live in the wild? (Indonesia — IUCN 2019 assessment: eight subpopulations, including Padar)",
+ "researched": "2026-10-14",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "myths": [
   {
    "myth": "Komodo dragons kill with bacteria-laden saliva.",
-   "reality": "A 2009 PNAS study (Fry et al.) showed venom glands in the lower jaw; the 'septic bite' idea is outdated.",
+   "reality": "Fry et al. (2009) identified mandibular venom glands and venom effects; the study challenges the bacteria-only account, without implying a simple either/or.",
    "sources": [
     "pnas_fry",
     "natgeo_komodo"
@@ -41,7 +41,7 @@
   "^A was right|^B was right|^C was right"
  ],
  "landscape": {
-  "our_gap": "Feed answers say 'Indonesia' over a stock lizard photo; nobody shows the five islands as pins, the park, and the venom correction on one moving map.",
+  "our_gap": "Feed answers say 'Indonesia' over a stock lizard photo; this cut maps the Lesser Sunda range, shows Padar in the IUCN assessment, dates the 3,458 estimate, and explains the venom evidence.",
   "existing": [
    {
     "url": "https://www.youtube.com/results?search_query=komodo+dragon+shorts",
@@ -69,24 +69,24 @@
    "publisher": "IUCN Red List",
    "title": "Varanus komodoensis — Komodo Dragon",
    "url": "https://www.iucnredlist.org/species/22884/123633058",
-   "date": "2026-10-18",
-   "notes": "assessed 2019, published 2021: Endangered; range restricted to Komodo, Rinca, Flores, Gili Motang (and formerly Padar) in Indonesia; population estimate c. 3,458 incl. 1,383 mature individuals"
+   "date": "2026-10-14",
+   "notes": "Assessed 2019, published 2021: Endangered; describes eight subpopulations—three on Flores (including Longos and Ontoloe) and five in Komodo National Park (Komodo, Rinca, Padar, Nusa Kode, Gili Motang). Its assessment estimates 3,458 individuals including juveniles but excluding arboreal hatchlings, and 1,383 mature individuals. Its Padar account says a small subpopulation followed recolonization in 2004, with at least one later deliberate translocation."
   },
   "unesco": {
    "type": "primary",
    "publisher": "UNESCO World Heritage Centre",
    "title": "Komodo National Park",
    "url": "https://whc.unesco.org/en/list/609/",
-   "date": "2026-10-18",
-   "notes": "park established 1980; World Heritage 1991; islands Komodo, Rinca, Padar; home of the Komodo monitor, world's largest living lizard, ~2.5–3 m, up to 70 kg, population ~5,700 (listing text) — park counts since: ~3,000"
+   "date": "2026-10-14",
+   "notes": "Komodo National Park established 1980; World Heritage 1991; identifies Komodo, Rinca and Padar as major islands plus smaller ones. Its roughly 5,700 listing figure is not treated as a current census."
   },
   "si_zoo": {
    "type": "reference",
    "publisher": "Smithsonian's National Zoo",
    "title": "Komodo dragon",
    "url": "https://nationalzoo.si.edu/animals/komodo-dragon",
-   "date": "2026-10-18",
-   "notes": "largest lizard; up to 3 m (10 ft) and 70 kg (150 lb); found only on Komodo, Rinca, Flores, Gili Motang in Indonesia; venom glands"
+   "date": "2026-10-14",
+   "notes": "Largest lizard; up to 3 m and 70 kg; range page names Komodo, Rinca, Flores and Gili Motang in Indonesia and mentions venom glands; it omits Padar and Nusa Kode, so IUCN 2019 is used for the detailed current range."
   },
   "pnas_fry": {
    "type": "scholarly",
@@ -94,14 +94,14 @@
    "title": "A central role for venom in predation by Varanus komodoensis (Fry et al. 2009)",
    "url": "https://www.pnas.org/doi/10.1073/pnas.0810883106",
    "date": "2009-06-02",
-   "notes": "MRI and histology show mandibular venom glands; venom causes hypotension and anticoagulation — replaces the bacteria hypothesis"
+   "notes": "MRI and histology show mandibular venom glands; reported venom-associated hypotension and anticoagulation. Use this as a study finding, not a simplistic bacteria-versus-venom binary."
   },
   "natgeo_komodo": {
    "type": "press",
    "publisher": "National Geographic",
    "title": "Komodo dragon",
    "url": "https://www.nationalgeographic.com/animals/reptiles/facts/komodo-dragon",
-   "date": "2026-10-18",
+   "date": "2026-10-14",
    "notes": "3 m, 70+ kg; venom confirmed 2009; islands of Indonesia's Lesser Sunda chain; endangered"
   },
   "wiki_komodo": {
@@ -109,42 +109,75 @@
    "publisher": "Wikipedia",
    "title": "Komodo dragon",
    "url": "https://en.wikipedia.org/wiki/Komodo_dragon",
-   "date": "2026-10-18",
-   "notes": "native to Komodo, Rinca, Flores, Gili Motang (Padar historically); max ~3 m, ~70 kg; Komodo National Park founded 1980; venom (Fry 2009); IUCN Endangered 2021; ~3,000 individuals in the park"
+   "date": "2026-10-14",
+   "notes": "Reference page reports the 2019 population estimate (~3,458 total, including juveniles but excluding arboreal hatchlings), but its range summary is incomplete for Padar and other IUCN subpopulations; IUCN is authoritative for the assessment details."
   },
   "wiki_park": {
    "type": "reference",
    "publisher": "Wikipedia",
    "title": "Komodo National Park",
    "url": "https://en.wikipedia.org/wiki/Komodo_National_Park",
-   "date": "2026-10-18",
-   "notes": "founded 1980; UNESCO 1991; Komodo, Rinca, Padar + smaller islands; dragon population ~3,000 (2017–2022 park counts)"
+   "date": "2026-10-14",
+   "notes": "Founded 1980; UNESCO 1991; Komodo, Rinca, Padar plus smaller islands. Older park-count figures are not reused as a current species-wide population estimate."
+  },
+  "ksp_padar": {
+   "type": "primary",
+   "publisher": "Komodo Survival Program",
+   "title": "Conservation Status",
+   "url": "https://komododragon.org/conservation-status/",
+   "date": "2026-10-14",
+   "notes": "Says Komodo dragons naturally recolonized Padar in 2013. This differs from the IUCN assessment account of a small Padar subpopulation after recolonization in 2004 plus at least one later deliberate translocation; preserve the discrepancy rather than merging the chronologies."
+  },
+  "wikidata_padar": {
+   "type": "reference",
+   "publisher": "Wikidata",
+   "title": "Padar Besar Island",
+   "url": "https://www.wikidata.org/wiki/Q1134717",
+   "date": "2026-10-14",
+   "notes": "Identifies Padar Besar Island (Padar), Q1134717; coordinates approximately 8.654°S, 119.574°E, used only to place the map pin."
+  },
+  "padar_wikidata": {
+   "type": "reference",
+   "publisher": "Wikidata",
+   "title": "Padar Besar Island (Q1134717), coordinate location",
+   "url": "https://www.wikidata.org/wiki/Q1134717",
+   "date": "2026-10-14",
+   "notes": "The preferred coordinate-location statement is 8°39′23.00″S, 119°34′18.99″E (−8.6563888889, 119.5719416667), ranked best-referenced; it cites Indonesia’s island directory and government gazetteers. Package pin rounded to 6 decimal places."
+  },
+  "rinca_wikidata": {
+   "type": "reference",
+   "publisher": "Wikidata",
+   "title": "Rinca Island (Q1164773), coordinate location",
+   "url": "https://www.wikidata.org/wiki/Q1164773",
+   "date": "2026-10-14",
+   "notes": "The preferred coordinate-location statement is 8°41′48.00″S, 119°41′30.99″E (−8.6966666667, 119.6919416667), supported by Indonesian government gazetteers and the Indonesian Small Islands Directory. Pin rounded to 6 decimal places."
   }
  },
  "claims": [
   {
    "id": "C01",
    "weight": "core",
-   "text": "Komodo dragons live in the wild only on a few islands of Indonesia's Lesser Sundas — Komodo, Rinca, Flores, Gili Motang (and formerly Padar).",
+   "text": "Komodo dragons occur in the wild only in Indonesia's Lesser Sunda Islands; the IUCN's 2019 assessment describes eight subpopulations, including Padar.",
    "sources": [
     "iucn",
     "si_zoo",
-    "wiki_komodo"
+    "unesco"
    ],
    "vo": [
     "where do komodo dragons live in the wild",
     "indonesia, australia, or philippines",
-    "indonesia: a few islands in the lesser sundas, komodo, rinca, flores, and nowhere else on earth"
+    "indonesia: the lesser sunda range includes komodo, rinca, flores, and nearby islands. nowhere else on earth."
    ],
    "screen": [
-    "5 ISLANDS",
-    "and nowhere else on Earth",
+    "8 SUBPOPULATIONS",
+    "IUCN 2019 assessment",
     "Indonesia",
     "Australia",
     "Philippines",
     "Komodo",
     "Flores",
-    "Rinca"
+    "Rinca",
+    "Padar"
    ]
   },
   {
@@ -162,36 +195,38 @@
   {
    "id": "C03",
    "weight": "detail",
-   "text": "Komodo National Park was established in 1980 (UNESCO World Heritage 1991) and holds roughly 3,000 dragons.",
+   "text": "The IUCN 2019 assessment lists five subpopulations in Komodo National Park (Komodo, Rinca, Padar, Nusa Kode and Gili Motang) and three on Flores (including Longos and Ontoloe).",
    "sources": [
+    "iucn",
     "unesco",
-    "wiki_park",
-    "iucn"
+    "ksp_padar"
    ],
    "vo": [
-    "komodo, rinca, flores. the national park, set up in 1980, guards most of them"
+    "it lists 5 subpopulations in komodo national park, including padar, and 3 on flores."
    ],
    "screen": [
     "Komodo National Park",
     "Flores",
-    "Komodo"
+    "Padar",
+    "5",
+    "3"
    ]
   },
   {
    "id": "C04",
    "weight": "detail",
-   "text": "A 2009 PNAS study showed the bite delivers venom from mandibular glands; the species was listed Endangered by the IUCN (assessment 2019, published 2021).",
+   "text": "A 2009 PNAS study identified mandibular venom glands and venom-associated hypotensive and anticoagulant effects; IUCN lists the species as Endangered (assessment 2019, published 2021).",
    "sources": [
     "pnas_fry",
     "iucn",
     "natgeo_komodo"
    ],
    "vo": [
-    "its bite carries venom, proven in 2009, and the species is now listed as endangered"
+    "a 2009 study found venom glands; the venom can lower blood pressure and slow clotting."
    ],
    "screen": [
     "VENOM",
-    "proven 2009 · endangered"
+    "PNAS 2009 · Endangered"
    ]
   },
   {
@@ -200,7 +235,7 @@
    "text": "The range is so small it fits one regency of Indonesia — 'a dragon with a postcode'.",
    "sources": [
     "iucn",
-    "wiki_komodo"
+    "si_zoo"
    ],
    "vo": [
     "a dragon with a postcode"
@@ -210,17 +245,31 @@
   {
    "id": "C06",
    "weight": "core",
-   "text": "IUCN Red List (2019 assessment, published 2021): total population about 3,458 individuals; Endangered.",
+   "text": "IUCN Red List (2019 assessment, published 2021): estimated 3,458 individuals, including juveniles but excluding arboreal hatchlings; 1,383 mature individuals. This is an assessment estimate, not a current census.",
    "sources": [
     "iucn",
     "wiki_komodo"
    ],
    "vo": [
-    "and there are only about 3,400 of them left in the wild. that is the whole species"
+    "the 2019 assessment estimated 3,458 dragons, including juveniles but excluding tree-dwelling hatchlings. not a current census."
    ],
    "screen": [
-    "left in the wild"
+    "2019 IUCN estimate",
+    "3,458",
+    "IUCN · 2019",
+    "Not a current census"
    ]
+  },
+  {
+   "id": "C07",
+   "weight": "detail",
+   "text": "Padar chronology differs by source: IUCN describes a small subpopulation after recolonization in 2004 plus at least one later deliberate translocation; Komodo Survival Program says natural recolonization in 2013. The dates are not merged.",
+   "sources": [
+    "iucn",
+    "ksp_padar"
+   ],
+   "vo": [],
+   "screen": []
   }
  ]
 }

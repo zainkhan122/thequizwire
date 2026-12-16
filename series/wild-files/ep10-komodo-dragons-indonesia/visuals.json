@@ -24,8 +24,14 @@
   {
    "id": "f1",
    "type": "fact",
-   "kicker": "5 ISLANDS",
-   "text": "and nowhere else on Earth"
+   "kicker": "8 SUBPOPULATIONS",
+   "text": "IUCN 2019 assessment"
+  },
+  {
+   "id": "f2",
+   "type": "fact",
+   "kicker": "IUCN · 2019",
+   "text": "Not a current census"
   },
   {
    "id": "left",
@@ -33,15 +39,36 @@
    "start": 0,
    "end": 3458,
    "y": 560,
-   "label": "left in the wild",
+   "label": "2019 IUCN estimate",
    "fmt": "int",
    "size": 200
+  },
+  {
+   "id": "subpops",
+   "type": "bars",
+   "rows": [
+    [
+     "Komodo NP",
+     5,
+     "5"
+    ],
+    [
+     "Flores",
+     3,
+     "3"
+    ]
+   ],
+   "y": 500,
+   "x": 90,
+   "w": 900,
+   "unit": "",
+   "max_value": 5
   },
   {
    "id": "f4",
    "type": "fact",
    "kicker": "VENOM",
-   "text": "proven 2009 · endangered"
+   "text": "PNAS 2009 · Endangered"
   },
   {
    "id": "wow",
@@ -245,7 +272,7 @@
    "stage": "stage_map",
    "until": "s05.end",
    "args": {
-    "k": 1.35,
+    "k": 1.36,
     "lonlat": [
      119.95,
      -8.6
@@ -272,9 +299,15 @@
    }
   },
   {
-   "at": "s05.end",
+   "at": "s05@census",
    "do": "hide",
    "id": "left"
+  },
+  {
+   "at": "s05@census",
+   "do": "fact_in",
+   "id": "f2",
+   "until": "s05.end"
   },
   {
    "at": "s06",
@@ -296,7 +329,7 @@
    "stage": "stage_map",
    "until": "s06.end",
    "args": {
-    "k": 1.52,
+    "k": 1.57,
     "lonlat": [
      119.9,
      -8.76
@@ -305,7 +338,7 @@
    }
   },
   {
-   "at": "s06@rinca",
+   "at": "s06@park",
    "do": "geo.pin_in",
    "args": {
     "pid": "rinca"
@@ -313,12 +346,35 @@
    "stage": "stage_map"
   },
   {
-   "at": "s06@park",
+   "at": "s06@flores",
    "do": "geo.label_in",
    "args": {
     "lid": "flores"
    },
    "stage": "stage_map"
+  },
+  {
+   "at": "s06@padar",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "360",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
+   "at": "s06@park",
+   "do": "chart.bars_in",
+   "id": "subpops",
+   "args": {
+    "dur": 1.0,
+    "stagger": 0.35
+   }
+  },
+  {
+   "at": "s06.end",
+   "do": "hide",
+   "id": "subpops"
   },
   {
    "at": "s07",
@@ -340,7 +396,7 @@
    "stage": "stage_map",
    "until": "s08+0.2",
    "args": {
-    "k": 1.45,
+    "k": 1.46,
     "lonlat": [
      120.4,
      -8.7
@@ -392,7 +448,7 @@
    }
   },
   {
-   "at": "s04+0.8",
+   "at": "s04+1.7",
    "do": "geo.scalebar_in",
    "stage": "stage_map"
   },
@@ -402,6 +458,30 @@
    "stage": "stage_map",
    "args": {
     "pid": "komodo"
+   }
+  },
+  {
+   "at": "s06@padar",
+   "do": "geo.pin_in",
+   "stage": "stage_map",
+   "args": {
+    "pid": "padar"
+   }
+  },
+  {
+   "at": "s07",
+   "do": "geo.pin_out",
+   "stage": "stage_map",
+   "args": {
+    "pid": "rinca"
+   }
+  },
+  {
+   "at": "s07",
+   "do": "geo.pin_out",
+   "stage": "stage_map",
+   "args": {
+    "pid": "padar"
    }
   },
   {

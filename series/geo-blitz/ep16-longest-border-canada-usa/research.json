@@ -2,7 +2,7 @@
  "version": 1,
  "episode": "ep16-longest-border-canada-usa",
  "topic": "Where is the longest land border on Earth? (Canada – United States, 8,891 km)",
- "researched": "2026-10-18",
+ "researched": "2026-10-14",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "sources": {
   "ibc_about": {
@@ -10,7 +10,7 @@
    "publisher": "International Boundary Commission (Canada–US)",
    "title": "About Us",
    "url": "https://www.internationalboundarycommission.org/en/about.php",
-   "date": "2026-10-18",
+   "date": "2026-10-14",
    "notes": "8,891 km (5,525 mi) from the St. Croix River on the Atlantic to the Strait of Juan de Fuca on the Pacific, and from Tongass Passage to the Arctic Ocean; 'the world's longest land border between two adjoining countries'; ~20 agreements; IBC since 1908"
   },
   "ibc_facts": {
@@ -18,7 +18,7 @@
    "publisher": "International Boundary Commission (Canada–US)",
    "title": "Boundary Facts",
    "url": "https://www.internationalboundarycommission.org/en/the-boundary-and-you/interesting-facts.php",
-   "date": "2026-10-18",
+   "date": "2026-10-14",
    "notes": "maintains the 8,891 km boundary; over 8,000 monuments and reference points; keeps a 6 metre (20 ft) clear vista; 2,172 km through forest requiring clearing; 5,528 boundary monuments; shortest distance between two monuments 46 cm; Atlantic–Pacific 6,416 km; Pacific–Arctic (Alaska) 2,475 km"
   },
   "cia_land": {
@@ -68,6 +68,14 @@
    "url": "https://www.cbc.ca/news/canada/the-canada-u-s-border-by-the-numbers-1.999207",
    "date": "2011-12-07",
    "notes": "8,891 km across land and water; 2,477 km with Alaska alone; 119 crossings; 8,000+ monuments; a 6-metre vista"
+  },
+  "wikidata_haskell": {
+   "type": "reference",
+   "publisher": "Wikidata",
+   "title": "Haskell Free Library and Opera House (Q1588452)",
+   "url": "https://www.wikidata.org/wiki/Q1588452",
+   "date": "2026-10-14",
+   "notes": "Identifies the library/theater as being on the Canada–US border at Derby Line, Vermont / Stanstead, Quebec; coordinate location 45°00′20.81″N, 72°05′51.70″W (45.0057806, −72.0976944). Used to identify and place the existing pin; Wikipedia’s border article also notes the boundary runs through the Haskell Free Library."
   }
  },
  "claims": [
@@ -85,7 +93,8 @@
    "vo": [
     "where is the longest land border on earth",
     "canada and the usa, kazakhstan and russia, or argentina and chile",
-    "canada and the usa: eight thousand eight hundred and ninety-one kilometres, no wall, one line from the atlantic to the pacific, then alaska to the arctic"
+    "canada and the usa: eight thousand eight hundred and ninety-one kilometres. the main stretch runs atlantic to pacific; alaska runs pacific to arctic.",
+    "two stretches, three oceans"
    ],
    "screen": [
     "Where is the LONGEST land border on Earth?",
@@ -113,7 +122,8 @@
    ],
    "screen": [
     "Alaska to the Arctic",
-    "Alaska"
+    "Alaska",
+    "Arctic Ocean"
    ]
   },
   {
@@ -126,7 +136,7 @@
     "wiki_border"
    ],
    "vo": [
-    "through forest, a six metre strip is kept clear so the line stays visible"
+    "elsewhere, the ibc keeps a six metre vista through forest"
    ],
    "screen": [
     "6 M WIDE",
@@ -149,23 +159,24 @@
   {
    "id": "C05",
    "weight": "framing",
-   "text": "Not a single wall: the boundary is marked by monuments and cleared vistas, maintained cooperatively by the IBC since 1908; it is often called the longest undefended border.",
+   "text": "The Haskell Free Library and Opera House straddles the Canada–US boundary at Derby Line.",
    "sources": [
-    "ibc_about",
-    "cbc_numbers"
+    "wiki_border",
+    "wikidata_haskell"
    ],
    "vo": [
-    "no wall",
-    "ocean to ocean, one unbroken line"
+    "the haskell library straddles the border at derby line"
    ],
-   "screen": []
+   "screen": [
+    "Haskell Free Library"
+   ]
   },
   {
    "id": "C06",
    "weight": "core",
    "text": "Runner-up land borders: Kazakhstan–Russia 7,644 km and Argentina–Chile 6,691 km, i.e. 1,247 km and 2,200 km shorter than Canada–US (8,891 km).",
    "vo": [
-    "second place, kazakhstan and russia, is over 1,200 kilometres shorter"
+    "kazakhstan and russia: over 1,200 kilometres shorter."
    ],
    "screen": [
     "Canada–USA",

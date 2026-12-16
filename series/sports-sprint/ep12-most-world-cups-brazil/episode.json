@@ -45,7 +45,7 @@
  ],
  "post": {
   "title": "Which country has the MOST World Cup titles? 🏆",
-  "premise": "Five World Cups and the only team at every tournament",
+  "premise": "Five titles and a 23-tournament appearance streak",
   "bait": "Brazil, Germany or Italy — which did you pick? 👇",
   "keywords": [
    "most world cups",
@@ -59,17 +59,20 @@
    "sports trivia",
    "map animation"
   ],
-  "description": "Five World Cups and the only team at every tournament. Brazil, Germany or Italy — which did you pick? 👇\n\nSources: FIFA, Wikipedia (Brazil national football team), Britannica, Olympics.com.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nSports Sprint #12",
+  "description": "Five titles and a 23-tournament appearance streak. Brazil, Germany or Italy — which did you pick? 👇\n\nSources: FIFA World Cup 2026, Guinness World Records, ESPN (5 July 2026), Reuters (6 July 2026), Britannica.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nSports Sprint #12",
   "hashtags": [
    "#SportsQuiz",
    "#SportsTrivia",
-   "#thequizwire"
+   "#thequizwire",
+   "#GKshorts",
+   "#shorts"
   ],
   "tags": [
    "WorldCup",
    "Brazil"
   ],
   "cover_emoji": "🏆",
+  "cover_emoji_why": "A trophy signals the tournament theme, not Brazil’s flag or answer.",
   "copy": {
    "comment_cta": "Did you get it before the flag came up?",
    "like_cta_youtube": "Like it if you got it, subscribe for a sports quiz every day.",

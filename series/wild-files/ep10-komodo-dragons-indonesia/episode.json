@@ -17,7 +17,7 @@
   "correct": 0,
   "beat": 3.0,
   "answer_line": "Indonesia",
-  "answer_sub": "5 islands",
+  "answer_sub": "Lesser Sundas only",
   "option_meta": [
    {
     "flag": "id"
@@ -30,7 +30,7 @@
    }
   ],
   "banner": "Indonesia",
-  "banner_sub": "✓  A was right · 5 islands",
+  "banner_sub": "✓  A was right · Lesser Sundas only",
   "outro": {
    "headline": "1 FOR 1?",
    "url": "thequizwire.com"
@@ -45,7 +45,7 @@
  ],
  "post": {
   "title": "Where do KOMODO DRAGONS live in the wild? 🦎",
-  "premise": "The heaviest lizard alive lives on five Indonesian islands",
+  "premise": "Eight Komodo subpopulations, one dated estimate",
   "bait": "Indonesia, Australia or the Philippines — which did you pick? 👇",
   "keywords": [
    "komodo dragon",
@@ -59,17 +59,20 @@
    "wildlife facts",
    "map animation"
   ],
-  "description": "The heaviest lizard alive lives on five Indonesian islands. Indonesia, Australia or the Philippines — which did you pick? 👇\n\nSources: IUCN Red List, UNESCO World Heritage Centre, Smithsonian's National Zoo, PNAS (Fry et al. 2009), Wikipedia.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nWild Files #10",
+  "description": "Eight Komodo subpopulations, one dated estimate. Indonesia, Australia or the Philippines — which did you pick? 👇\n\nSources: IUCN Red List (2019 assessment, published 2021), UNESCO World Heritage Centre, Komodo Survival Program, PNAS (Fry et al. 2009).\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nWild Files #10",
   "hashtags": [
    "#AnimalQuiz",
    "#WildlifeFacts",
-   "#thequizwire"
+   "#thequizwire",
+   "#GKshorts",
+   "#shorts"
   ],
   "tags": [
    "KomodoDragon",
    "Indonesia"
   ],
   "cover_emoji": "🦎",
+  "cover_emoji_why": "A lizard marks the wildlife topic, not the country answer.",
   "copy": {
    "comment_cta": "Did you get it, or did you say Australia?",
    "like_cta_youtube": "Like if you got it right and subscribe for a wildlife quiz every day.",

@@ -299,11 +299,11 @@
    }
   },
   {
-   "at": "s07@forest",
+   "at": "s07@library",
    "do": "geo.pin_in",
    "stage": "stage_map",
    "args": {
-    "pid": "ibc_vista"
+    "pid": "haskell_library"
    }
   },
   {
@@ -365,7 +365,7 @@
    }
   },
   {
-   "at": "s04+0.8",
+   "at": "s04+1.7",
    "do": "geo.scalebar_in",
    "stage": "stage_map"
   },
@@ -506,10 +506,26 @@
    "id": "ak"
   },
   {
-   "at": "s07+0.6",
+   "at": "s07@six",
    "do": "fact_in",
    "id": "f3",
    "until": "s07.end"
+  },
+  {
+   "at": "s06@arctic",
+   "do": "geo.label_in",
+   "stage": "stage_map",
+   "args": {
+    "lid": "arctic_ocean"
+   }
+  },
+  {
+   "at": "s07",
+   "do": "geo.label_out",
+   "stage": "stage_map",
+   "args": {
+    "lid": "arctic_ocean"
+   }
   }
  ],
  "captions": {

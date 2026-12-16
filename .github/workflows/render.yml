@@ -29,7 +29,8 @@ on:
       wide:
         description: 'Also render the native 16:9 version (final_wide.mp4, for long-form compilations)'
         type: boolean
-        default: true
+        # Shorts are vertical-only unless a caller explicitly opts into a long-form companion.
+        default: false
 permissions:
   contents: write
 concurrency:
