@@ -39,7 +39,6 @@ def norm(w): return re.sub(r"[^a-z0-9]", "", w.lower())
 
 def build(ep: Path, estimate=False):
     V = VOICE.load_plan(ep)
-    kv = V.get("kokoro_fallback", {"voice": "am_michael", "speed": 1.0})
     W = {}
     wp = ep / "words.json"
     if wp.exists() and not estimate:
@@ -57,7 +56,7 @@ def build(ep: Path, estimate=False):
         else:
             if not estimate:
                 sys.exit(f"plan: no words.json entry for {vo} — run `voice.py words` (or use --estimate for a preview)")
-            est = estimate_words(ln["text"], ln.get("tone", "neutral"), kv.get("speed", 1.0) * VOICE.TONES[ln.get("tone", "neutral")]["speed"])
+            est = estimate_words(ln["text"], ln.get("tone", "neutral"), VOICE.speed_for(V, ln))
             d, ws, est_used = est["dur"], est["words"], True
         scenes.append({"id": sid, "vo": vo, "start": round(t, 3), "vo_end": round(t + d, 3), "role": ln.get("role", "")})
         for w in ws:

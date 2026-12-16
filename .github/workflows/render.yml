@@ -1,8 +1,8 @@
 # Cloud render — one runner per episode (public repo runner: 4 vCPU / 16 GB, free). QuizWire pipeline (reelkit/episode.sh):
 # pull → tts (Kokoro am_michael) → words → trim → plan → voice → geo → score → assets (maptile via docker) → build → static → quizlint → geolint → facts → provenance → check → textqa → render → encode → qa
 # Start: Actions → render → Run workflow, or `python3 reelkit/cloud.py render <episode_dir>` from any session.
-# Output: <Story-Title>.mp4 + <Story-Title>.jpg (names from episode.json via reelkit/naming.py) + POST_KIT.md + every gate report,
-# attached to a GitHub Release (does not grow the repo). `sha` pins the exact commit (cloud.py always sends it).
+# Output: <Story-Title>.mp4 + <Story-Title>.jpg (names from episode.json via reelkit/naming.py) + POST_KIT.md + every gate report.
+# `publish` controls Release writes (default true for existing callers); `dispatch` separately controls Buffer. Safe QA: publish=false, dispatch=false.
 name: render
 on:
   workflow_dispatch:
@@ -22,6 +22,10 @@ on:
         description: 'Master CRF before the delivery encode'
         required: false
         default: '18'
+      publish:
+        description: 'After a successful render, attach outputs to a GitHub Release (may create or update release assets)'
+        type: boolean
+        default: true
       dispatch:
         description: 'After a successful render, queue the episode on Buffer (YouTube · Instagram · Facebook)'
         type: boolean
@@ -128,6 +132,7 @@ jobs:
             echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cp "$RUNNER_TEMP/pipeline.log" ~/.cache/build/pipeline.log 2>/dev/null || true
       - name: Publish release
+        if: ${{ inputs.publish == true }}
         run: |
           EP="${{ matrix.ep }}"; NAME="$(basename "$EP")"
           TAG="${{ inputs.tag }}"; TAG="${TAG:-$NAME-r${{ github.run_number }}}"

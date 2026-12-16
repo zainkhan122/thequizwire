@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drive cloud renders from any session (stdlib only).
-  python3 reelkit/cloud.py render <episode_dir> [more...] [--tag T] [--wait] [--download DIR]
+  python3 reelkit/cloud.py render <episode_dir> [more...] [--tag T] [--wait] [--download DIR] [--no-publish]
   python3 reelkit/cloud.py status            last 5 render runs
   python3 reelkit/cloud.py fetch <tag> [DIR] download a release (<Story-Title>.mp4/.jpg, POST_KIT.md, gate reports)
   python3 reelkit/cloud.py why [RUN_ID]      gate failures of a run (default: the latest render run)
@@ -106,12 +106,17 @@ def render(a):
         sys.exit(f"budget guard: {left:.0f} min left this month, a render of {len(a.episodes)} episode(s) needs ≈{need} + {MIN_RESERVE} reserve "
                  f"(python3 reelkit/cloud.py minutes · --force to override · budget resets on the 1st)")
     print(f"minutes: {used:.0f} used · {left:.0f} left this month ({'private budget' if private else 'public, free'})")
+    if a.no_publish and a.download:
+        sys.exit("--download requires publishing; omit --download for a non-publishing QA render")
+    if a.no_publish:
+        print("publish: disabled — render/QA only; no GitHub Release assets will be created or replaced")
     if git("status", "--porcelain", "--untracked-files=no"): print("! uncommitted changes are NOT rendered (runner uses origin/main)")
     wait_remote_head(slug, head); token_expiry_warning(slug)
     before = {r["id"] for r in runs(slug, 10)}
     eps = " ".join(a.episodes)
     req("POST", f"{API}/repos/{slug}/actions/workflows/render.yml/dispatches",
-        {"ref": "main", "inputs": {"episodes": eps, "tag": a.tag or "", "crf": str(a.crf), "sha": head}})
+        {"ref": "main", "inputs": {"episodes": eps, "tag": a.tag or "", "crf": str(a.crf), "sha": head,
+                                      "publish": str(not a.no_publish).lower(), "dispatch": "false"}})
     run = None
     for _ in range(30):
         time.sleep(4)
@@ -148,7 +153,8 @@ def fetch_tag(slug, tag, out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("render"); p.add_argument("episodes", nargs="+"); p.add_argument("--tag"); p.add_argument("--crf", default=18)
-    p.add_argument("--wait", action="store_true"); p.add_argument("--download"); p.add_argument("--force", action="store_true", help="dispatch even when the minutes budget guard says no")
+    p.add_argument("--wait", action="store_true"); p.add_argument("--download"); p.add_argument("--no-publish", action="store_true", help="render and QA without creating/replacing GitHub Release assets")
+    p.add_argument("--force", action="store_true", help="dispatch even when the minutes budget guard says no")
     sp.add_parser("status"); sp.add_parser("minutes"); w = sp.add_parser("why"); w.add_argument("run_id", nargs="?")
     p = sp.add_parser("fetch"); p.add_argument("tag"); p.add_argument("dir", nargs="?", default=".")
     a = ap.parse_args()

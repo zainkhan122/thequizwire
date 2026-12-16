@@ -6,7 +6,7 @@ question-first hook read verbatim (Q17), options → 3-s beat → reveal with hi
 story beats with cam moves / pins / stickers, outro without tease, loop frame. Authors supply facts, sources and geography.
 Spec keys (see tools/specs/*.json): id, series, number, seed, question, keyword, difficulty, options[{text,flag,vo}],
 correct, answer_sub, outro_headline, cover_emoji, post{premise,bait,keywords,hashtags,tags,sources_line},
-variety{...}, intent, optional kokoro_speed (defaults to 1.3), question_tone (defaults to urgent), reveal_tone (defaults to revelatory), reveal_pause_after (defaults to 0.45), countdown_seconds (defaults to 3.0), countdown_pause_after (defaults to 0.1), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
+variety{...}, intent, optional kokoro_speed (defaults to 1.3), question_tone (defaults to urgent), reveal_tone (defaults to revelatory), reveal_pause_after (defaults to 0.45), countdown_seconds (defaults to 3.0), countdown_pause_after (defaults to 0.1), voice_speed_scales{line_id:0.7–1.3 (default 1)}, voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
 characters{mascot_face, a{flag,face,x,y}, b{flag,face,x,y}}, geo{fit_bbox, far_bbox, highlight_ids[], labels[], pins[],
 scalebar{km,lonlat}, cams{start,s01,s04,s04b,s05,s05b,s06,s06b,s07,s07b}, pin_beats[{at,pid,out?}]},
 research{topic, myths[], landscape{our_gap, existing[3]}, sources{...}, claims[]}.
@@ -31,6 +31,11 @@ SERIES_TAGS = {"geo-blitz": ["#GeographyQuiz", "#MapQuiz", "#thequizwire"], "spo
 def letters(i): return "ABC"[i]
 
 
+def speed_scale(S, line_id):
+    value = S.get("voice_speed_scales", {}).get(line_id)
+    return {"speed_scale": float(value)} if value is not None else {}
+
+
 def story_beats(S):
     """The explanation as a list of beats. New specs write `story: [...]` (2–5 beats, each its own shape); old specs are
     converted from voice v05–v07 + facts[1:] + stickers so nothing already rendered changes."""
@@ -49,7 +54,7 @@ def story_lines(S):
     for i, b in enumerate(story_beats(S)):
         n = 5 + i
         L.append({"id": f"v{n:02d}", "scene": f"s{n:02d}", "role": "story", "tone": b.get("tone", "resolute"), "energy": b.get("energy", 3), "pause_after": b.get("pause_after", {"revelatory": 0.5, "tender": 0.8}.get(b.get("tone", ""), 0.4)),
-                  "direction": b.get("direction", "say it like you just found out"), "text": b["vo"]["text"], "cues": b["vo"].get("cues", {})})
+                  "direction": b.get("direction", "say it like you just found out"), "text": b["vo"]["text"], "cues": b["vo"].get("cues", {}), **speed_scale(S, f"v{n:02d}")})
     return L
 
 
@@ -74,6 +79,7 @@ def build(S):
     # ---------------- voice.json
     vo = S["voice"]
     opt_vo = ", ".join(o.get("vo", o["text"]) for o in opts[:-1]) + ", or " + opts[-1].get("vo", opts[-1]["text"]) + "?"
+    cta_id = f"v{len(story_beats(S)) + 5:02d}"
     V = {"version": 1, "episode": ep, "backend": "kokoro", "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
          "kokoro_fallback": {"voice": "am_michael", "speed": float(S.get("kokoro_speed", 1.3))}, "intent": S["intent"],
          "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
@@ -82,15 +88,15 @@ def build(S):
          "lines": [
              {"id": "v01", "scene": "s01", "role": "hook", "tone": S.get("question_tone", "urgent"), "energy": 4, "pause_after": 0.3,
               "direction": "the question, cold — curiosity comes from the map moving under it", "text": S.get("question_vo") or q.replace(S["keyword"], S["keyword"].lower()),
-              "cues": vo.get("v01_cues", {})},
+              "cues": vo.get("v01_cues", {}), **speed_scale(S, "v01")},
              {"id": "v02", "scene": "s02", "role": "options", "tone": "neutral", "energy": 3, "pause_after": 0.3, "direction": "quick, each option its own beat",
-              "text": opt_vo, "cues": {"a": opts[0]["cue"], "b": opts[1]["cue"], "c": opts[2]["cue"]}},
+              "text": opt_vo, "cues": {"a": opts[0]["cue"], "b": opts[1]["cue"], "c": opts[2]["cue"]}, **speed_scale(S, "v02")},
              {"id": "v03", "scene": "s03", "role": "countdown", "tone": "neutral", "energy": 1, "pause_after": float(S.get("countdown_pause_after", 0.1)), "direction": "silence — the bar drains", "silence": float(S.get("countdown_seconds", 3.0)), "text": ""},
              {"id": "v04", "scene": "s04", "role": "reveal", "tone": S.get("reveal_tone", "revelatory"), "energy": 4, "pause_after": float(S.get("reveal_pause_after", 0.45)), "direction": "the map answers with you",
-              "text": vo["v04"]["text"], "cues": vo["v04"]["cues"], "climax": True},
+              "text": vo["v04"]["text"], "cues": vo["v04"]["cues"], "climax": True, **speed_scale(S, "v04")},
              ] + story_lines(S) + [
-             {"id": f"v{len(story_beats(S)) + 5:02d}", "scene": f"s{len(story_beats(S)) + 5:02d}", "role": "cta", "tone": "tender", "energy": 3, "pause_after": 0.0, "direction": "punchline, then a short follow — the outro visual asks",
-              "text": vo["v08"]["text"], "cues": ({"follow": "follow"} if "follow" in vo["v08"]["text"].lower() else {})}]}
+             {"id": cta_id, "scene": cta_id.replace("v", "s", 1), "role": "cta", "tone": "tender", "energy": 3, "pause_after": 0.0, "direction": "punchline, then a short follow — the outro visual asks",
+              "text": vo["v08"]["text"], "cues": ({"follow": "follow"} if "follow" in vo["v08"]["text"].lower() else {}), **speed_scale(S, cta_id)}]}
     # ---------------- research.json
     R0 = S["research"]
     R = {"version": 1, "episode": ep, "topic": R0["topic"], "researched": today,

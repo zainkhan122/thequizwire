@@ -50,6 +50,14 @@ TONES = {
     "reverent":   {"pace": (3.2, 5.6), "after": (0.80, 2.00), "speed": 0.88},
 }
 END_HOLD = (2.0, 5.0)
+
+def speed_for(V: dict, line: dict, variant: float = 1.0) -> float:
+    """Kokoro speed = episode base × tone shaping × optional per-line scale × audition variant."""
+    kv = V.get("kokoro_fallback", {"speed": 1.0})
+    return round(float(kv.get("speed", 1.0)) * TONES[line.get("tone", "neutral")]["speed"] *
+                 float(line.get("speed_scale", 1.0)) * float(variant), 3)
+
+
 MARK_DEFAULT = 0.30           # default target for a marked pause (… : —)
 MARK_DROPPED = 0.12           # below this the TTS ignored the mark
 SIL_MIN = 0.15                # silence ≥ 150 ms counts as a pause
@@ -458,6 +466,12 @@ def check_plan(V):
     for i, l in enumerate(V["lines"]):
         if l.get("tone") not in TONES:
             F.append(f"{l['id']}: tone '{l.get('tone')}' not in {sorted(TONES)}"); continue
+        try:
+            scale = float(l.get("speed_scale", 1.0))
+            if not 0.7 <= scale <= 1.3:
+                F.append(f"{l['id']}: speed_scale {scale} outside 0.7–1.3")
+        except (TypeError, ValueError):
+            F.append(f"{l['id']}: speed_scale must be a number in 0.7–1.3")
         if not 1 <= int(l.get("energy", 0)) <= 5:
             F.append(f"{l['id']}: energy must be 1–5")
         if not l.get("direction"):
@@ -571,7 +585,7 @@ def cmd_sample(a):
         d = Path.home() / ".cache/build" / ep.name / "voice_sample"; d.mkdir(parents=True, exist_ok=True)
         kv = V.get("kokoro_fallback", {"voice": "am_michael", "speed": 1.0})
         for f in (0.94, 1.0, 1.06):
-            sp = round(kv["speed"] * TONES[line["tone"]]["speed"] * f, 3)
+            sp = speed_for(V, line, f)
             out = d / f"{line['id']}_kokoro_{sp}.wav"
             kokoro_speak(line["text"], kv["voice"], sp, str(out)); takes.append(out)
     if not takes:
@@ -617,7 +631,7 @@ def cmd_kokoro(a):
     for l in V["lines"]:
         if only and l["id"] not in only:
             continue
-        sp = round(kv["speed"] * TONES[l["tone"]]["speed"], 3)
+        sp = speed_for(V, l)
         d = kokoro_speak(l["text"], kv["voice"], sp, str(out / f"{l['id']}.wav"))
         print(f"{l['id']}  {d:5.2f}s  speed {sp}  {l['text'][:60]}")
 
