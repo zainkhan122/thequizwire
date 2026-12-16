@@ -1,20 +1,20 @@
-# Channel stats — 2026-12-15T06:47Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-16T02:24Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- sports-sprint: 29 posts · +15 in 7 d · 10807 total
-- wild-files: 28 posts · +12 in 7 d · 12440 total
+- geo-blitz: 41 posts · +17 in 7 d · 19155 total
+- wild-files: 28 posts · +13 in 7 d · 12441 total
+- sports-sprint: 29 posts · +12 in 7 d · 10808 total
 - body-brain: 21 posts · +11 in 7 d · 7656 total
-- geo-blitz: 41 posts · +7 in 7 d · 19145 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
 last 24 h:
+- ep10-nile-basin-countries (geo-blitz): +5 · 548 total
+- ep11-budapest-buda-pest (geo-blitz): +3 · 614 total
+- ep13-southern-alps-new-zealand (geo-blitz): +2 · 1119 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
-- ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): geo-blitz +6 (21) · wild-files +4 (13) · body-brain +4 (9) · sports-sprint +2 (13) · geo-stories +0 (3)
+series (7 d): geo-blitz +16 (21) · wild-files +4 (13) · body-brain +4 (9) · sports-sprint +2 (13) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
@@ -24,14 +24,14 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## threads — 71 posts · metric views · buffer insights · 71/71 sent posts with metrics
 last 24 h:
-- ep21-strongest-bite-saltwater-crocodile (wild-files): +8 · 8 total
+- ep21-strongest-bite-saltwater-crocodile (wild-files): +1 · 9 total
+- ep24-first-world-cup-uruguay (sports-sprint): +1 · 1 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-- ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): sports-sprint +13 (16) · wild-files +8 (15) · body-brain +7 (12) · geo-blitz +1 (20) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=12 med 2.5
-→ slots: ['19:00', '10:00']
+series (7 d): sports-sprint +10 (16) · wild-files +9 (15) · body-brain +7 (12) · geo-blitz +1 (20) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=13 med 1
+→ slots: ['10:00', '19:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
@@ -41,13 +41,13 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=12 med 2.5
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
-| ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 8 | 8 | 8 | 8 | 0 | 0 |
+| ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 1 | 1 | 1 | 0 | 0 |
+| ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 1 | 9 | 8 | 0 | 0 |
 | ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep23-most-olympic-hockey-golds-india | threads | Fri 19:00 | views | 9 | 0 | 9 | 9 | 0 | 0 |
 | ep32-eight-thousanders-nepal | threads | Thu 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep20-most-bird-species-colombia | threads | Wed 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
-| ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | 0 | 4 | 4 | 0 | 0 |
+| ep22-table-tennis-invented-england | threads | Tue 19:00 | views | 4 | 0 | None | 4 | 0 | 0 |
 | ep16-who-discovered-penicillin-britain-fleming | threads | Mon 19:00 | views | 5 | 0 | 5 | 0 | 0 | 0 |
 | ep14-first-x-ray-germany-roentgen | threads | Sun 19:00 | views | 305 | 0 | 0 | 305 | 1 | 0 |
 | st07-lesotho-kingdom-in-the-sky | threads | Tue 19:00 | views | 19 | 0 | 0 | None | 0 | 0 |
@@ -165,9 +165,9 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=12 med 2.5
 | ep13-southern-alps-new-zealand | threads | Fri 10:00 | views | 15 | 0 | 0 | None | 1 | 0 |
 | ep14-most-time-zones-france | youtube | Fri 10:00 | views | 1267 | 0 | 0 | None | 113 | 1 |
 | ep12-coldest-desert-antarctica | threads | Fri 09:00 | views | 6 | 0 | 0 | None | 0 | 0 |
-| ep13-southern-alps-new-zealand | youtube | Fri 09:00 | views | 1117 | 0 | 0 | None | 129 | 0 |
+| ep13-southern-alps-new-zealand | youtube | Fri 09:00 | views | 1119 | 2 | 2 | None | 129 | 0 |
 | ep12-coldest-desert-antarctica | youtube | Fri 09:00 | views | 1020 | 0 | 0 | None | 161 | 3 |
 | ep11-budapest-buda-pest | threads | Fri 09:00 | views | 3 | 0 | 0 | None | 0 | 0 |
-| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 611 | 0 | 0 | None | 48 | 2 |
+| ep11-budapest-buda-pest | youtube | Fri 09:00 | views | 614 | 3 | 3 | None | 48 | 2 |
 | ep10-nile-basin-countries | threads | Fri 08:00 | views | 2 | 0 | 0 | None | 0 | 0 |
-| ep10-nile-basin-countries | youtube | Fri 08:00 | views | 543 | 0 | 0 | None | 31 | 0 |
+| ep10-nile-basin-countries | youtube | Fri 08:00 | views | 548 | 5 | 5 | None | 31 | 0 |
