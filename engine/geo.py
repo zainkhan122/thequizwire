@@ -469,6 +469,7 @@ CSS = f"""
 .geo .geo-pin{{position:absolute;width:0;height:0;transform-origin:0 0}}
 .geo .geo-pin .pinhead{{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:{RED};border:4px solid {CREAM};box-shadow:0 4px 14px rgba(0,0,0,.45)}}
 .geo .geo-pin .pinlabel{{position:absolute;left:22px;top:-24px;white-space:nowrap;font-family:'Oswald';font-weight:600;font-size:36px;letter-spacing:.04em;color:{CREAM};background:{INK};padding:4px 14px 2px;border-left:6px solid {RED}}}
+.geo .geo-pin.outline .pinlabel{{-webkit-text-stroke:3px #0B1620;paint-order:stroke fill}}   /* pin-label edge over bright satellite pixels */
 .geo .geo-pin.left .pinlabel{{left:auto;right:22px;border-left:0;border-right:6px solid {RED}}}   /* pins {{"side": "left"}}: label runs west of the head (avoids a neighbour to the east) */
 .geo .geo-pin.back,.geo .geo-label.back{{visibility:hidden!important}}
 .geo .geo-pin .ping{{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:5px solid #FF2D2D;opacity:0;pointer-events:none}}

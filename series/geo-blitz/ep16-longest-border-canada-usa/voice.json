@@ -5,13 +5,13 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.3
+  "speed": 1.35
  },
  "intent": "A surveyor's brag: one measured boundary, two ocean-spanning stretches. Numbers land like mile markers.",
  "pacing_profile": "fact-first hook at pace, three option pairs, 3-s beat, two stretches draw themselves on the reveal, bar race → Alaska counter → Haskell Library + forest vista, punchline + four-word follow",
  "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
  "start_hold": 0.0,
- "end_hold": 2.4,
+ "end_hold": 2.2,
  "sample_line": "v04",
  "lines": [
   {
@@ -52,7 +52,7 @@
    "energy": 1,
    "pause_after": 0.0,
    "direction": "silence — the bar drains",
-   "silence": 3.0,
+   "silence": 2.5,
    "text": ""
   },
   {
@@ -61,7 +61,7 @@
    "role": "reveal",
    "tone": "urgent",
    "energy": 4,
-   "pause_after": 0.45,
+   "pause_after": 0.25,
    "direction": "the map answers with you",
    "text": "Canada and the USA share a border from Atlantic to Pacific; Alaska reaches the Arctic.",
    "cues": {

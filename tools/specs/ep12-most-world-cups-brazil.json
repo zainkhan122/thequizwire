@@ -575,7 +575,8 @@
       "layer": "hl"
      }
     }
-   ]
+   ],
+   "pause_after": 0.35
   },
   {
    "vo": {
@@ -645,7 +646,8 @@
     "kicker": "2026",
     "text": "23rd appearance"
    },
-   "card_at": 3.2
+   "card_at": 3.2,
+   "pause_after": 0.35
   },
   {
    "vo": {
@@ -736,5 +738,7 @@
   }
  ],
  "cover_emoji_why": "A trophy signals the tournament theme, not Brazil’s flag or answer.",
- "kokoro_speed": 1.32
+ "kokoro_speed": 1.32,
+ "countdown_seconds": 2.5,
+ "countdown_pause_after": 0.0
 }

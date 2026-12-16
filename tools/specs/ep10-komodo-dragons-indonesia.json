@@ -186,7 +186,7 @@
      -9.15
     ],
     "text": "Komodo National Park",
-    "cls": "tag",
+    "cls": "tag outline",
     "in": "s06@park",
     "out": "s07.end"
    }
@@ -199,7 +199,8 @@
      -8.577
     ],
     "label": "Komodo",
-    "qid": "Q107640"
+    "qid": "Q107640",
+    "cls": "outline"
    },
    {
     "id": "rinca",
@@ -790,8 +791,10 @@
   }
  ],
  "cover_emoji_why": "A lizard marks the wildlife topic, not the country answer.",
- "kokoro_speed": 1.3,
+ "kokoro_speed": 1.53,
  "question_tone": "tense",
+ "countdown_seconds": 2.5,
+ "countdown_pause_after": 0.0,
  "reveal_tone": "somber",
  "reveal_pause_after": 0.6
 }

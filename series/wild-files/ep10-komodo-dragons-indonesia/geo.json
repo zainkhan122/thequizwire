@@ -41,7 +41,8 @@
       -8.577
      ],
      "label": "Komodo",
-     "qid": "Q107640"
+     "qid": "Q107640",
+     "cls": "outline"
     },
     {
      "id": "rinca",
@@ -92,7 +93,7 @@
       -9.15
      ],
      "text": "Komodo National Park",
-     "cls": "tag",
+     "cls": "tag outline",
      "in": "s06@park",
      "out": "s07.end"
     }

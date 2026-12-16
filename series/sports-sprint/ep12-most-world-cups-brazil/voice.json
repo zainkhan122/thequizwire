@@ -50,9 +50,9 @@
    "role": "countdown",
    "tone": "neutral",
    "energy": 1,
-   "pause_after": 0.1,
+   "pause_after": 0.0,
    "direction": "silence — the bar drains",
-   "silence": 3.0,
+   "silence": 2.5,
    "text": ""
   },
   {
@@ -77,7 +77,7 @@
    "role": "story",
    "tone": "resolute",
    "energy": 4,
-   "pause_after": 0.4,
+   "pause_after": 0.35,
    "direction": "commentator counting bars",
    "text": "Germany has four. Italy has four. Brazil keeps going, all the way to five.",
    "cues": {
@@ -91,7 +91,7 @@
    "role": "story",
    "tone": "resolute",
    "energy": 4,
-   "pause_after": 0.4,
+   "pause_after": 0.35,
    "direction": "the streak, counted fast",
    "text": "Brazil appeared in all 23 men's FIFA World Cups from 1930 through 2026—the only team to do so.",
    "cues": {

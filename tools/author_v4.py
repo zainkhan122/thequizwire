@@ -6,7 +6,7 @@ question-first hook read verbatim (Q17), options → 3-s beat → reveal with hi
 story beats with cam moves / pins / stickers, outro without tease, loop frame. Authors supply facts, sources and geography.
 Spec keys (see tools/specs/*.json): id, series, number, seed, question, keyword, difficulty, options[{text,flag,vo}],
 correct, answer_sub, outro_headline, cover_emoji, post{premise,bait,keywords,hashtags,tags,sources_line},
-variety{...}, intent, optional kokoro_speed (defaults to 1.3), question_tone (defaults to urgent), reveal_tone (defaults to revelatory), reveal_pause_after (defaults to 0.45), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
+variety{...}, intent, optional kokoro_speed (defaults to 1.3), question_tone (defaults to urgent), reveal_tone (defaults to revelatory), reveal_pause_after (defaults to 0.45), countdown_seconds (defaults to 3.0), countdown_pause_after (defaults to 0.1), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
 characters{mascot_face, a{flag,face,x,y}, b{flag,face,x,y}}, geo{fit_bbox, far_bbox, highlight_ids[], labels[], pins[],
 scalebar{km,lonlat}, cams{start,s01,s04,s04b,s05,s05b,s06,s06b,s07,s07b}, pin_beats[{at,pid,out?}]},
 research{topic, myths[], landscape{our_gap, existing[3]}, sources{...}, claims[]}.
@@ -59,7 +59,7 @@ def build(S):
     today = datetime.date.today().isoformat()
     # ---------------- episode.json
     E = {"id": ep, "format": "quiz-v3", "series": series, "number": n, "title": q, "difficulty": S.get("difficulty", "MEDIUM"), "seed": S["seed"],
-         "quiz": {"question": q, "keyword": S["keyword"], "options": [o["text"] for o in opts], "correct": ci, "beat": 3.0,
+         "quiz": {"question": q, "keyword": S["keyword"], "options": [o["text"] for o in opts], "correct": ci, "beat": float(S.get("countdown_seconds", 3.0)),
                   "answer_line": ans, "answer_sub": S["answer_sub"], "option_meta": [({"flag": o["flag"]} if o.get("flag") else {"emoji": o["emoji"]} if o.get("emoji") else {}) for o in opts],   # number/text options may carry no icon
                   "banner": ans, "banner_sub": f"✓  {letters(ci)} was right · {S['answer_sub']}",
                   "outro": {"headline": S.get("outro_headline", "TOO EASY?"), "url": "thequizwire.com"}},
@@ -85,8 +85,8 @@ def build(S):
               "cues": vo.get("v01_cues", {})},
              {"id": "v02", "scene": "s02", "role": "options", "tone": "neutral", "energy": 3, "pause_after": 0.3, "direction": "quick, each option its own beat",
               "text": opt_vo, "cues": {"a": opts[0]["cue"], "b": opts[1]["cue"], "c": opts[2]["cue"]}},
-             {"id": "v03", "scene": "s03", "role": "countdown", "tone": "neutral", "energy": 1, "pause_after": 0.1, "direction": "silence — the bar drains", "silence": 3.0, "text": ""},
-             {"id": "v04", "scene": "s04", "role": "reveal", "tone": S.get("reveal_tone", "revelatory"), "energy": 4, "pause_after": S.get("reveal_pause_after", 0.45), "direction": "the map answers with you",
+             {"id": "v03", "scene": "s03", "role": "countdown", "tone": "neutral", "energy": 1, "pause_after": float(S.get("countdown_pause_after", 0.1)), "direction": "silence — the bar drains", "silence": float(S.get("countdown_seconds", 3.0)), "text": ""},
+             {"id": "v04", "scene": "s04", "role": "reveal", "tone": S.get("reveal_tone", "revelatory"), "energy": 4, "pause_after": float(S.get("reveal_pause_after", 0.45)), "direction": "the map answers with you",
               "text": vo["v04"]["text"], "cues": vo["v04"]["cues"], "climax": True},
              ] + story_lines(S) + [
              {"id": f"v{len(story_beats(S)) + 5:02d}", "scene": f"s{len(story_beats(S)) + 5:02d}", "role": "cta", "tone": "tender", "energy": 3, "pause_after": 0.0, "direction": "punchline, then a short follow — the outro visual asks",
