@@ -99,10 +99,10 @@
    }
   },
   "v06": {
-   "text": "The US ranked third for 1896 births and thirty-seventh for 1996 births in the study.",
+   "text": "Men in the United States ranked number 3 for the oldest cohort and number 37 for the newest.",
    "cues": {
     "ranked": "ranked",
-    "cohort": "births"
+    "cohort": "cohort"
    }
   },
   "v07": {
@@ -445,7 +445,7 @@
      "bbc_2016"
     ],
     "vo": [
-     "the us ranked third for 1896 births and thirty-seventh for 1996 births in the study."
+     "men in the united states ranked number 3 for the oldest cohort and number 37 for the newest."
     ],
     "screen": [
      "US men: rank by birth cohort",
@@ -571,14 +571,15 @@
     "kicker": "13 CM",
     "text": "gained across a century"
    },
-   "card_at": 0.6
+   "card_at": 0.6,
+   "pause_after": 0.35
   },
   {
    "vo": {
-    "text": "The US ranked third for 1896 births and thirty-seventh for 1996 births in the study.",
+    "text": "Men in the United States ranked number 3 for the oldest cohort and number 37 for the newest.",
     "cues": {
      "ranked": "ranked",
-     "cohort": "births"
+     "cohort": "cohort"
     }
    },
    "direction": "the rank falls while the camera leaves",
@@ -643,7 +644,8 @@
     "kicker": "RANK BY COHORT",
     "text": "1896 → 3rd · 1996 → 37th"
    },
-   "card_at": 0.4
+   "card_at": 0.4,
+   "pause_after": 0.45
   },
   {
    "vo": {
@@ -727,7 +729,8 @@
     "size": 170,
     "rot": 8,
     "at": 0.45
-   }
+   },
+   "pause_after": 0.3
   }
  ],
  "extra_elements": [
@@ -743,5 +746,5 @@
   }
  ],
  "cover_emoji_why": "A ruler signals measurement, not the Netherlands answer.",
- "kokoro_speed": 1.55
+ "kokoro_speed": 1.38
 }

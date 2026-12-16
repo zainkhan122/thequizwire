@@ -354,7 +354,7 @@
    "stage": "stage_map"
   },
   {
-   "at": "s06@padar",
+   "at": "s06@park",
    "do": "geo.highlight_pulse",
    "args": {
     "fid": "360",
@@ -461,7 +461,7 @@
    }
   },
   {
-   "at": "s06@padar",
+   "at": "s06@park",
    "do": "geo.pin_in",
    "stage": "stage_map",
    "args": {

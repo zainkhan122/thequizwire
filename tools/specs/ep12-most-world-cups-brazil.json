@@ -676,9 +676,9 @@
      "fans": "crowd"
     }
    },
-   "direction": "drop the voice; let it sting",
+   "direction": "a matter-of-fact note; let the home upset land cleanly",
    "energy": 3,
-   "tone": "tender",
+   "tone": "resolute",
    "card": {
     "kicker": "1950",
     "text": "final lost at the Maracanã"
@@ -740,7 +740,7 @@
      -22.85
     ]
    ],
-   "pause_after": 0.7
+   "pause_after": 0.35
   }
  ],
  "extra_elements": [
@@ -756,5 +756,5 @@
   }
  ],
  "cover_emoji_why": "A trophy signals the tournament theme, not Brazil’s flag or answer.",
- "kokoro_speed": 1.55
+ "kokoro_speed": 1.39
 }

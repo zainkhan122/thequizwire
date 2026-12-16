@@ -5,7 +5,7 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.55
+  "speed": 1.39
  },
  "intent": "A stadium announcer reading the record book: numbers first, then the one defeat that still hurts.",
  "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
@@ -103,10 +103,10 @@
    "id": "v07",
    "scene": "s07",
    "role": "story",
-   "tone": "tender",
+   "tone": "resolute",
    "energy": 3,
-   "pause_after": 0.7,
-   "direction": "drop the voice; let it sting",
+   "pause_after": 0.35,
+   "direction": "a matter-of-fact note; let the home upset land cleanly",
    "text": "Uruguay beat Brazil in the 1950 Maracanã final before a crowd often estimated near 200,000.",
    "cues": {
     "hurt": "beat",

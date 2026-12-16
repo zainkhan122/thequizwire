@@ -5,7 +5,7 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.8
+  "speed": 1.55
  },
  "intent": "A ranger's briefing: calm, exact, slightly dangerous. Numbers like a field guide.",
  "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
@@ -77,9 +77,9 @@
    "role": "story",
    "tone": "resolute",
    "energy": 3,
-   "pause_after": 0.4,
+   "pause_after": 0.35,
    "direction": "a dated estimate, then the no-current-census caveat",
-   "text": "In 2019, IUCN estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. Not a current census.",
+   "text": "In 2019, IUCN estimated 3,458 dragons. Juveniles included; hatchlings in trees were not. Not a current census.",
    "cues": {
     "estimated": "estimated",
     "census": "census"
@@ -91,12 +91,11 @@
    "role": "story",
    "tone": "resolute",
    "energy": 4,
-   "pause_after": 0.4,
-   "direction": "compare the two regions as a small bar chart; Padar is explicitly in the park range",
-   "text": "Five distinct subpopulations live in Komodo National Park, including Padar; three more live on Flores.",
+   "pause_after": 0.35,
+   "direction": "compare the five park populations with the three on Flores; keep the regions distinct",
+   "text": "Five listed dragon populations are in Komodo National Park; Flores has three more.",
    "cues": {
     "park": "Park",
-    "padar": "Padar",
     "flores": "Flores"
    }
   },

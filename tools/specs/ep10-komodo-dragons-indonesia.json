@@ -93,17 +93,16 @@
    }
   },
   "v05": {
-   "text": "In 2019, IUCN estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. Not a current census.",
+   "text": "In 2019, IUCN estimated 3,458 dragons. Juveniles included; hatchlings in trees were not. Not a current census.",
    "cues": {
     "estimated": "estimated",
     "census": "census"
    }
   },
   "v06": {
-   "text": "Five distinct subpopulations live in Komodo National Park, including Padar; three more live on Flores.",
+   "text": "Five listed dragon populations are in Komodo National Park; Flores has three more.",
    "cues": {
     "park": "Park",
-    "padar": "Padar",
     "flores": "Flores"
    }
   },
@@ -306,7 +305,7 @@
     "pid": "komodo"
    },
    {
-    "at": "s06@padar",
+    "at": "s06@park",
     "pid": "padar"
    },
    {
@@ -495,7 +494,7 @@
      "ksp_padar"
     ],
     "vo": [
-     "five distinct subpopulations live in komodo national park, including padar; three more live on flores."
+     "five listed dragon populations are in komodo national park; flores has three more."
     ],
     "screen": [
      "Komodo National Park",
@@ -544,7 +543,7 @@
      "wiki_komodo"
     ],
     "vo": [
-     "in 2019, iucn estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. not a current census."
+     "in 2019, iucn estimated 3,458 dragons. juveniles included; hatchlings in trees were not. not a current census."
     ],
     "screen": [
      "2019 IUCN estimate",
@@ -569,7 +568,7 @@
  "story": [
   {
    "vo": {
-    "text": "In 2019, IUCN estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. Not a current census.",
+    "text": "In 2019, IUCN estimated 3,458 dragons. Juveniles included; hatchlings in trees were not. Not a current census.",
     "cues": {
      "estimated": "estimated",
      "census": "census"
@@ -632,18 +631,18 @@
     "kicker": "IUCN · 2019",
     "text": "Not a current census"
    },
-   "card_at": null
+   "card_at": null,
+   "pause_after": 0.35
   },
   {
    "vo": {
-    "text": "Five distinct subpopulations live in Komodo National Park, including Padar; three more live on Flores.",
+    "text": "Five listed dragon populations are in Komodo National Park; Flores has three more.",
     "cues": {
      "park": "Park",
-     "padar": "Padar",
      "flores": "Flores"
     }
    },
-   "direction": "compare the two regions as a small bar chart; Padar is explicitly in the park range",
+   "direction": "compare the five park populations with the three on Flores; keep the regions distinct",
    "energy": 4,
    "tone": "resolute",
    "cam": [
@@ -679,7 +678,7 @@
      }
     },
     {
-     "at": "@@padar",
+     "at": "@@park",
      "do": "geo.highlight_pulse",
      "args": {
       "fid": "360",
@@ -723,7 +722,8 @@
      "unit": "",
      "max_value": 5
     }
-   ]
+   ],
+   "pause_after": 0.35
   },
   {
    "vo": {
@@ -789,5 +789,5 @@
   }
  ],
  "cover_emoji_why": "A lizard marks the wildlife topic, not the country answer.",
- "kokoro_speed": 1.8
+ "kokoro_speed": 1.55
 }

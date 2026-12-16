@@ -5,7 +5,7 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.55
+  "speed": 1.38
  },
  "intent": "A doctor reading a growth chart out loud: friendly, precise, one surprise per line.",
  "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
@@ -76,7 +76,7 @@
    "role": "story",
    "tone": "resolute",
    "energy": 3,
-   "pause_after": 0.4,
+   "pause_after": 0.35,
    "direction": "then versus now, as shapes",
    "text": "A century earlier, Dutch men born in 1896 averaged 169 centimetres in the same study.",
    "cues": {
@@ -90,12 +90,12 @@
    "role": "story",
    "tone": "revelatory",
    "energy": 4,
-   "pause_after": 0.5,
+   "pause_after": 0.45,
    "direction": "the rank falls while the camera leaves",
-   "text": "The US ranked third for 1896 births and thirty-seventh for 1996 births in the study.",
+   "text": "Men in the United States ranked number 3 for the oldest cohort and number 37 for the newest.",
    "cues": {
     "ranked": "ranked",
-    "cohort": "births"
+    "cohort": "cohort"
    }
   },
   {
@@ -104,7 +104,7 @@
    "role": "story",
    "tone": "neutral",
    "energy": 3,
-   "pause_after": 0.4,
+   "pause_after": 0.3,
    "direction": "flat, final",
    "text": "Dutch men born in 2001 averaged 182.9 centimetres at age nineteen in a separate survey.",
    "cues": {
