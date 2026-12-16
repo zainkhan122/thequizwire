@@ -6,7 +6,7 @@ question-first hook read verbatim (Q17), options → 3-s beat → reveal with hi
 story beats with cam moves / pins / stickers, outro without tease, loop frame. Authors supply facts, sources and geography.
 Spec keys (see tools/specs/*.json): id, series, number, seed, question, keyword, difficulty, options[{text,flag,vo}],
 correct, answer_sub, outro_headline, cover_emoji, post{premise,bait,keywords,hashtags,tags,sources_line},
-variety{...}, intent, optional kokoro_speed (defaults to 1.3), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
+variety{...}, intent, optional kokoro_speed (defaults to 1.3), question_tone (defaults to urgent), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
 characters{mascot_face, a{flag,face,x,y}, b{flag,face,x,y}}, geo{fit_bbox, far_bbox, highlight_ids[], labels[], pins[],
 scalebar{km,lonlat}, cams{start,s01,s04,s04b,s05,s05b,s06,s06b,s07,s07b}, pin_beats[{at,pid,out?}]},
 research{topic, myths[], landscape{our_gap, existing[3]}, sources{...}, claims[]}.
@@ -80,7 +80,7 @@ def build(S):
          "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
          "start_hold": 0.0, "end_hold": 2.4, "sample_line": "v04", "title": q,
          "lines": [
-             {"id": "v01", "scene": "s01", "role": "hook", "tone": "urgent", "energy": 4, "pause_after": 0.3,
+             {"id": "v01", "scene": "s01", "role": "hook", "tone": S.get("question_tone", "urgent"), "energy": 4, "pause_after": 0.3,
               "direction": "the question, cold — curiosity comes from the map moving under it", "text": S.get("question_vo") or q.replace(S["keyword"], S["keyword"].lower()),
               "cues": vo.get("v01_cues", {})},
              {"id": "v02", "scene": "s02", "role": "options", "tone": "neutral", "energy": 3, "pause_after": 0.3, "direction": "quick, each option its own beat",
