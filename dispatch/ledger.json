@@ -6512,7 +6512,7 @@
    "platform": "threads",
    "post_id": "6b15a240b623788d98c4a42d",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/05b10a38f895/Which-is-the-LARGEST-landlocked-country.mp4",
    "due_at": "2026-12-16T00:00:00.000Z",
    "created_at": "2026-12-06T17:58:24.076Z",
@@ -6520,9 +6520,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:26+00:00"
+   "sent_at": "2026-12-16T00:05:15.009Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/Dg_RhTKBvrc",
+   "refreshed_at": "2026-12-16T04:23:48+00:00"
   },
   {
    "episode": "ep15-most-tea-per-person-turkey",
@@ -6539,7 +6539,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:28+00:00"
+   "refreshed_at": "2026-12-16T04:23:50+00:00"
   },
   {
    "episode": "ep33-wettest-place-mawsynram-india",
@@ -6556,7 +6556,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:30+00:00"
+   "refreshed_at": "2026-12-16T04:23:52+00:00"
   },
   {
    "episode": "ep23-smallest-bird-bee-hummingbird-cuba",
@@ -6573,7 +6573,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:32+00:00"
+   "refreshed_at": "2026-12-16T04:23:54+00:00"
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:34+00:00"
+   "refreshed_at": "2026-12-16T04:23:56+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:34+00:00"
+   "refreshed_at": "2026-12-16T04:23:56+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-15T06:47:36+00:00"
+   "refreshed_at": "2026-12-16T04:23:58+00:00"
   }
  ]
 }
