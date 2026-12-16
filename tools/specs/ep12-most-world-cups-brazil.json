@@ -569,21 +569,11 @@
     },
     {
      "at": "@@five",
-     "do": "character_in",
-     "id": "cha"
-    },
-    {
-     "at": "@@five",
      "do": "geo.highlight_pulse",
      "args": {
       "fid": "076",
       "layer": "hl"
      }
-    },
-    {
-     "at": "@.end",
-     "do": "character_out",
-     "id": "cha"
     }
    ]
   },
@@ -621,7 +611,7 @@
      "type": "counter",
      "start": 1930,
      "end": 2026,
-     "y": 520,
+     "y": 880,
      "label": "23 World Cups, 23 appearances",
      "fmt": "raw",
      "size": 210
@@ -643,22 +633,12 @@
      "id": "years"
     },
     {
-     "at": "@@only",
-     "do": "character_in",
-     "id": "cha"
-    },
-    {
      "at": "@@missing",
      "do": "geo.highlight_pulse",
      "args": {
       "fid": "076",
       "layer": "hl"
      }
-    },
-    {
-     "at": "@.end",
-     "do": "character_out",
-     "id": "cha"
     }
    ],
    "card": {

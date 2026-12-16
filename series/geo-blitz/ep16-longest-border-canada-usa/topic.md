@@ -1,4 +1,4 @@
-# Where is the LONGEST land border on Earth?
+# Which two countries share Earth's LONGEST border?
 
 ## Signal
 news: Geography Worlds' 2026-10-09 explainer on measuring long borders (https://geographyworlds.com/blog/countries-with-the-longest-borders/) is a recent topical prompt; it is secondary context, not the authority for this episode's figures. “Longest border in the world” is the search phrase to target, with no claim that its current volume has been measured.

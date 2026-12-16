@@ -3,11 +3,11 @@
  "format": "quiz-v3",
  "series": "geo-blitz",
  "number": 16,
- "title": "Where is the LONGEST land border on Earth?",
+ "title": "Which two countries share Earth's LONGEST border?",
  "difficulty": "MEDIUM",
  "seed": 2616,
  "quiz": {
-  "question": "Where is the LONGEST land border on Earth?",
+  "question": "Which two countries share Earth's LONGEST border?",
   "keyword": "LONGEST",
   "options": [
    "Canada–USA",

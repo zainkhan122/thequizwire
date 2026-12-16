@@ -1,4 +1,4 @@
-# Where is the LONGEST land border on Earth?
+# Which two countries share Earth's LONGEST border?
 
 ## Hook fact
 The International Boundary Commission (IBC) gives the Canada–US boundary as 8,891 km in two ocean-spanning reaches: 6,416 km Atlantic–Pacific, plus 2,475 km Pacific–Arctic through Alaska. It is the longest land boundary between two adjoining countries. The IBC also maintains a 6 m clear vista along the land boundary; that forest-cut fact is not a claim that the whole border is a wall-free corridor.

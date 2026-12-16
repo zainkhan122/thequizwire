@@ -1,7 +1,7 @@
 {
  "version": 1,
  "episode": "ep16-longest-border-canada-usa",
- "topic": "Where is the longest land border on Earth? (Canada – United States, 8,891 km)",
+ "topic": "Which two countries share Earth's longest border? (Canada – United States, 8,891 km)",
  "researched": "2026-10-14",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "sources": {
@@ -91,13 +91,13 @@
     "statcan"
    ],
    "vo": [
-    "where is the longest land border on earth?",
+    "which two countries share earth's longest border?",
     "canada and the usa, kazakhstan and russia, or argentina and chile",
     "canada and the usa share a border from atlantic to pacific; alaska reaches the arctic.",
     "two border stretches. three oceans. follow us."
    ],
    "screen": [
-    "Where is the LONGEST land border on Earth?",
+    "Which two countries share Earth's LONGEST border?",
     "Canada–USA",
     "Kazakhstan–Russia",
     "Argentina–Chile",
