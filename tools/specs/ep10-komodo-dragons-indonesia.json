@@ -93,7 +93,7 @@
    }
   },
   "v05": {
-   "text": "The 2019 assessment estimated 3,458 dragons, including juveniles but excluding tree-dwelling hatchlings. Not a current census.",
+   "text": "In 2019, IUCN estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. Not a current census.",
    "cues": {
     "estimated": "estimated",
     "census": "census"
@@ -544,7 +544,7 @@
      "wiki_komodo"
     ],
     "vo": [
-     "the 2019 assessment estimated 3,458 dragons, including juveniles but excluding tree-dwelling hatchlings. not a current census."
+     "in 2019, iucn estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. not a current census."
     ],
     "screen": [
      "2019 IUCN estimate",
@@ -569,7 +569,7 @@
  "story": [
   {
    "vo": {
-    "text": "The 2019 assessment estimated 3,458 dragons, including juveniles but excluding tree-dwelling hatchlings. Not a current census.",
+    "text": "In 2019, IUCN estimated 3,458 dragons—juveniles included, tree-dwelling hatchlings excluded. Not a current census.",
     "cues": {
      "estimated": "estimated",
      "census": "census"

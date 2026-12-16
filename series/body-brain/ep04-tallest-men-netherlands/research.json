@@ -70,7 +70,7 @@
    "title": "A century of trends in adult human height",
    "url": "https://elifesciences.org/articles/13410",
    "date": "2016-07-26",
-   "notes": "1996 birth cohort: Dutch men tallest at 182.5 cm; Dutch men 1896 cohort ≈169 cm (+13 cm in a century); US men ranked 3rd (1896 cohort) → 37th (1996 cohort); Latvian women tallest (169.8 cm)"
+   "notes": "The study models mean adult height by birth cohort from 1,472 measured population-based studies; Dutch men born in 1996 were tallest at 182.5 cm. Estimates are for height at age 18, not a live current ranking."
   },
   "ncdrisc_site": {
    "type": "primary",
@@ -127,6 +127,22 @@
    "url": "https://www.cbs.nl/en-gb/about-us/contact/addresses",
    "date": "2026-10-14",
    "notes": "Official CBS addresses page lists Henri Faasdreef 312, 2492 JP The Hague as a CBS office; used to identify/place the separate CBS pin, not as evidence for height estimates."
+  },
+  "ncdrisc_data": {
+   "type": "primary",
+   "publisher": "NCD Risk Factor Collaboration (NCD-RisC)",
+   "title": "Mean height at age 18 by country, sex, and birth year — data file",
+   "url": "https://ncdrisc.org/downloads/height/NCD_RisC_eLife_2016_height_age18_countries.csv",
+   "date": "2026-10-14",
+   "notes": "Direct NCD-RisC CSV URL retained for replication; retrieval was incomplete in this pass, so it was not parsed. The exact cohort values used here were extracted from the full OWID Grapher CSV (owid_data) and checked against the eLife 2016 report; do not describe this direct file as parsed."
+  },
+  "owid_data": {
+   "type": "reference",
+   "publisher": "Our World in Data",
+   "title": "Average height of men — Netherlands (Grapher data)",
+   "url": "https://ourworldindata.org/grapher/average-height-of-men.csv?time=1896..1996&country=~NLD",
+   "date": "2026-10-14",
+   "notes": "Downloaded in full and parsed in this pass: Netherlands male mean height is 169.43192 cm for the 1896 birth cohort and 182.53539 cm for the 1996 cohort, a 13.10347 cm difference. OWID republishes the NCD-RisC eLife 2016 model series; this is an accessible numeric cross-check, not an independent study."
   }
  },
  "claims": [
@@ -138,12 +154,13 @@
     "ncdrisc",
     "cbs_2021",
     "bbc_2016",
-    "wiki_height"
+    "wiki_height",
+    "owid_data"
    ],
    "vo": [
     "which country has the tallest men on average",
     "netherlands, germany, or the usa",
-    "the netherlands. for the 1996 birth cohort, dutch men averaged nearly 183 centimetres—the tallest male cohort in this study."
+    "the netherlands: men born in 1996 averaged nearly 183 centimetres—the tallest male cohort studied."
    ],
    "screen": [
     "182.5 CM",
@@ -156,18 +173,19 @@
   {
    "id": "C02",
    "weight": "core",
-   "text": "Dutch men born in the 1896 cohort averaged about 169 cm; the 1996 cohort averaged 182.5 cm, a gain of about 13 cm.",
+   "text": "NCD-RisC's model estimates mean male height at age 18 at 169.43 cm for the Netherlands' 1896 birth cohort and 182.54 cm for its 1996 cohort, a gain of about 13.1 cm over the century.",
    "sources": [
     "ncdrisc",
-    "bbc_2016"
+    "bbc_2016",
+    "owid_data"
    ],
    "vo": [
-    "a century earlier, dutch men averaged about 169 centimetres."
+    "a century earlier, dutch men born in 1896 averaged 169 centimetres."
    ],
    "screen": [
     "born 1896",
     "born 1996",
-    "169 cm",
+    "169.4 cm",
     "182.5 cm",
     "13 CM",
     "gained across a century"

@@ -63,7 +63,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "The Netherlands. For the 1996 birth cohort, Dutch men averaged nearly 183 centimetres—the tallest male cohort in this study.",
+   "text": "The Netherlands: men born in 1996 averaged nearly 183 centimetres—the tallest male cohort studied.",
    "cues": {
     "answer": "netherlands",
     "tallest": "tallest"
@@ -78,7 +78,7 @@
    "energy": 3,
    "pause_after": 0.4,
    "direction": "then versus now, as shapes",
-   "text": "A century earlier, Dutch men averaged about 169 centimetres.",
+   "text": "A century earlier, Dutch men born in 1896 averaged 169 centimetres.",
    "cues": {
     "earlier": "earlier",
     "century": "century"

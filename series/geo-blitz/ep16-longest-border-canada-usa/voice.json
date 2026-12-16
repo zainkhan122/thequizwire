@@ -62,7 +62,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "Canada and the USA: eight thousand eight hundred and ninety-one kilometres. The main stretch runs Atlantic to Pacific; Alaska runs Pacific to Arctic.",
+   "text": "The border between Canada and the USA spans 8,891 kilometres, Atlantic to Pacific; Alaska runs Pacific to Arctic.",
    "cues": {
     "answer": "canada",
     "atlantic": "atlantic",
@@ -78,9 +78,9 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "let the gap show",
-   "text": "Kazakhstan and Russia: over 1,200 kilometres shorter.",
+   "text": "Second place is over 1,200 kilometres shorter.",
    "cues": {
-    "kazakhstan": "kazakhstan",
+    "kazakhstan": "Second",
     "shorter": "shorter"
    }
   },

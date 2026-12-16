@@ -93,7 +93,7 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "the streak, counted fast",
-   "text": "Brazil is the only team to appear in all 23 World Cups, never missing an edition since 1930.",
+   "text": "Brazil is the only team to appear in all 23 men's FIFA World Cups since 1930, never missing a single edition.",
    "cues": {
     "only": "only",
     "missing": "missing"
@@ -105,12 +105,13 @@
    "role": "story",
    "tone": "tender",
    "energy": 3,
-   "pause_after": 0.8,
+   "pause_after": 0.7,
    "direction": "drop the voice; let it sting",
-   "text": "And the hurt: 1950, the final lost at home in the Maracanã, with about 200,000 watching.",
+   "text": "The 1950 sting: Brazil lost the final at home in the Maracanã before about 200,000 fans.",
    "cues": {
-    "hurt": "hurt",
-    "home": "home"
+    "hurt": "sting",
+    "home": "home",
+    "fans": "fans"
    }
   },
   {

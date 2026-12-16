@@ -100,17 +100,18 @@
    }
   },
   "v06": {
-   "text": "Brazil is the only team to appear in all 23 World Cups, never missing an edition since 1930.",
+   "text": "Brazil is the only team to appear in all 23 men's FIFA World Cups since 1930, never missing a single edition.",
    "cues": {
     "only": "only",
     "missing": "missing"
    }
   },
   "v07": {
-   "text": "And the hurt: 1950, the final lost at home in the Maracanã, with about 200,000 watching.",
+   "text": "The 1950 sting: Brazil lost the final at home in the Maracanã before about 200,000 fans.",
    "cues": {
-    "hurt": "hurt",
-    "home": "home"
+    "hurt": "sting",
+    "home": "home",
+    "fans": "fans"
    }
   },
   "v08": {
@@ -432,7 +433,7 @@
      "fifa_history"
     ],
     "vo": [
-     "brazil is the only team to appear in all 23 world cups, never missing an edition since 1930."
+     "brazil is the only team to appear in all 23 men's fifa world cups since 1930, never missing a single edition."
     ],
     "screen": [
      "23 World Cups, 23 appearances",
@@ -460,7 +461,7 @@
      "britannica_wc"
     ],
     "vo": [
-     "and the hurt: 1950, the final lost at home in the maracanã, with about 200,000 watching."
+     "the 1950 sting: brazil lost the final at home in the maracanã before about 200,000 fans."
     ],
     "screen": [
      "1950",
@@ -588,7 +589,7 @@
   },
   {
    "vo": {
-    "text": "Brazil is the only team to appear in all 23 World Cups, never missing an edition since 1930.",
+    "text": "Brazil is the only team to appear in all 23 men's FIFA World Cups since 1930, never missing a single edition.",
     "cues": {
      "only": "only",
      "missing": "missing"
@@ -668,10 +669,11 @@
   },
   {
    "vo": {
-    "text": "And the hurt: 1950, the final lost at home in the Maracanã, with about 200,000 watching.",
+    "text": "The 1950 sting: Brazil lost the final at home in the Maracanã before about 200,000 fans.",
     "cues": {
-     "hurt": "hurt",
-     "home": "home"
+     "hurt": "sting",
+     "home": "home",
+     "fans": "fans"
     }
    },
    "direction": "drop the voice; let it sting",
@@ -690,13 +692,6 @@
     ]
    ],
    "cam_dur": 1.2,
-   "cam_hold": [
-    1.9,
-    [
-     -42.5,
-     -22.85
-    ]
-   ],
    "pulse": false,
    "devices": [
     {
@@ -728,8 +723,24 @@
       "fid": "076",
       "layer": "hl"
      }
+    },
+    {
+     "at": "@@fans",
+     "do": "geo.highlight_pulse",
+     "args": {
+      "fid": "076",
+      "layer": "hl"
+     }
     }
-   ]
+   ],
+   "cam_hold": [
+    1.9,
+    [
+     -42.5,
+     -22.85
+    ]
+   ],
+   "pause_after": 0.7
   }
  ],
  "extra_elements": [

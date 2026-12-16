@@ -420,6 +420,15 @@
    "stage": "stage_map"
   },
   {
+   "at": "s07@fans",
+   "do": "geo.highlight_pulse",
+   "args": {
+    "fid": "076",
+    "layer": "hl"
+   },
+   "stage": "stage_map"
+  },
+  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
