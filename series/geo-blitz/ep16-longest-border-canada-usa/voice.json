@@ -5,7 +5,7 @@
  "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
  "kokoro_fallback": {
   "voice": "am_michael",
-  "speed": 1.3
+  "speed": 1.63
  },
  "intent": "A surveyor's brag: one measured boundary, two ocean-spanning stretches. Numbers land like mile markers.",
  "pacing_profile": "fact-first hook at pace, three option pairs, 3-s beat, two stretches draw themselves on the reveal, bar race → Alaska counter → Haskell Library + forest vista, punchline + four-word follow",
@@ -62,11 +62,11 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "The border between Canada and the USA spans 8,891 kilometres, Atlantic to Pacific; Alaska runs Pacific to Arctic.",
+   "text": "Canada and the USA share a border from Atlantic to Pacific; Alaska reaches the Arctic.",
    "cues": {
-    "answer": "canada",
-    "atlantic": "atlantic",
-    "alaska": "alaska"
+    "answer": "Canada",
+    "atlantic": "Atlantic",
+    "alaska": "Alaska"
    },
    "climax": true
   },
@@ -78,9 +78,9 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "let the gap show",
-   "text": "Second place is over 1,200 kilometres shorter.",
+   "text": "Between Kazakhstan and Russia, the second-longest border is over 1,200 kilometres shorter.",
    "cues": {
-    "kazakhstan": "Second",
+    "kazakhstan": "Kazakhstan",
     "shorter": "shorter"
    }
   },
@@ -92,10 +92,10 @@
    "energy": 4,
    "pause_after": 0.4,
    "direction": "count it out while flying north",
-   "text": "Alaska alone adds 2,475 kilometres, up to the Arctic Ocean.",
+   "text": "Alaska adds 2,475 kilometres, reaching north to the Arctic Ocean.",
    "cues": {
-    "alaska": "alaska",
-    "arctic": "arctic"
+    "alaska": "Alaska",
+    "arctic": "Arctic"
    }
   },
   {
@@ -106,9 +106,9 @@
    "energy": 3,
    "pause_after": 0.4,
    "direction": "close, quiet, human scale",
-   "text": "The Haskell Library straddles the border at Derby Line. Elsewhere, the IBC keeps a six metre vista through forest.",
+   "text": "The Haskell Library straddles Derby Line's border; the IBC keeps a vista six metres wide through forest.",
    "cues": {
-    "library": "library",
+    "library": "Library",
     "six": "six",
     "forest": "forest"
    }

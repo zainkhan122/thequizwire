@@ -85,11 +85,11 @@
    "wild": "wild"
   },
   "v04": {
-   "text": "Indonesia: the Lesser Sunda range includes Komodo, Rinca, Flores, and nearby islands. Nowhere else on Earth.",
+   "text": "Wild Komodo dragons live only on Indonesia's Lesser Sunda islands: Komodo, Rinca and Flores.",
    "cues": {
-    "answer": "indonesia",
-    "komodo": "komodo",
-    "flores": "flores"
+    "answer": "Indonesia's",
+    "komodo": "Komodo",
+    "flores": "Flores"
    }
   },
   "v05": {
@@ -100,15 +100,15 @@
    }
   },
   "v06": {
-   "text": "It lists 5 subpopulations in Komodo National Park, including Padar, and 3 on Flores.",
+   "text": "Five distinct subpopulations live in Komodo National Park, including Padar; three more live on Flores.",
    "cues": {
-    "park": "park",
+    "park": "Park",
     "padar": "Padar",
     "flores": "Flores"
    }
   },
   "v07": {
-   "text": "A 2009 study found venom glands; the venom can lower blood pressure and slow clotting.",
+   "text": "A 2009 study found venom glands; venom can lower blood pressure and slow clotting.",
    "cues": {
     "venom": "venom",
     "clotting": "clotting"
@@ -459,7 +459,7 @@
     "vo": [
      "where do komodo dragons live in the wild",
      "indonesia, australia, or philippines",
-     "indonesia: the lesser sunda range includes komodo, rinca, flores, and nearby islands. nowhere else on earth."
+     "wild komodo dragons live only on indonesia's lesser sunda islands: komodo, rinca and flores."
     ],
     "screen": [
      "8 SUBPOPULATIONS",
@@ -495,7 +495,7 @@
      "ksp_padar"
     ],
     "vo": [
-     "it lists 5 subpopulations in komodo national park, including padar, and 3 on flores."
+     "five distinct subpopulations live in komodo national park, including padar; three more live on flores."
     ],
     "screen": [
      "Komodo National Park",
@@ -515,7 +515,7 @@
      "natgeo_komodo"
     ],
     "vo": [
-     "a 2009 study found venom glands; the venom can lower blood pressure and slow clotting."
+     "a 2009 study found venom glands; venom can lower blood pressure and slow clotting."
     ],
     "screen": [
      "VENOM",
@@ -636,9 +636,9 @@
   },
   {
    "vo": {
-    "text": "It lists 5 subpopulations in Komodo National Park, including Padar, and 3 on Flores.",
+    "text": "Five distinct subpopulations live in Komodo National Park, including Padar; three more live on Flores.",
     "cues": {
-     "park": "park",
+     "park": "Park",
      "padar": "Padar",
      "flores": "Flores"
     }
@@ -727,7 +727,7 @@
   },
   {
    "vo": {
-    "text": "A 2009 study found venom glands; the venom can lower blood pressure and slow clotting.",
+    "text": "A 2009 study found venom glands; venom can lower blood pressure and slow clotting.",
     "cues": {
      "venom": "venom",
      "clotting": "clotting"
@@ -788,5 +788,6 @@
    "rot": 6
   }
  ],
- "cover_emoji_why": "A lizard marks the wildlife topic, not the country answer."
+ "cover_emoji_why": "A lizard marks the wildlife topic, not the country answer.",
+ "kokoro_speed": 1.8
 }

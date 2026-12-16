@@ -2,7 +2,7 @@
  "version": 1,
  "episode": "ep12-most-world-cups-brazil",
  "topic": "Which country has won the most FIFA World Cups? (Brazil, 5)",
- "researched": "2026-10-14",
+ "researched": "2026-12-16",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "myths": [
   {
@@ -174,8 +174,8 @@
    "vo": [
     "which country has the most world cup titles",
     "brazil, germany, or italy",
-    "brazil. 5 fifa world cup titles. nobody else has more than 4.",
-    "germany has 4. italy has 4. brazil keeps going, all the way to 5."
+    "brazil. five fifa world cup titles. nobody else has more than four.",
+    "germany has four. italy has four. brazil keeps going, all the way to five."
    ],
    "screen": [
     "5 TITLES",
@@ -197,7 +197,7 @@
     "fifa_history"
    ],
    "vo": [
-    "brazil is the only team to appear in all 23 men's fifa world cups since 1930, never missing a single edition."
+    "brazil appeared in all 23 men's fifa world cups from 1930 through 2026—the only team to do so."
    ],
    "screen": [
     "23 World Cups, 23 appearances",
@@ -225,7 +225,7 @@
     "britannica_wc"
    ],
    "vo": [
-    "the 1950 sting: brazil lost the final at home in the maracanã before about 200,000 fans."
+    "uruguay beat brazil in the 1950 maracanã final before a crowd often estimated near 200,000."
    ],
    "screen": [
     "1950",

@@ -2,7 +2,7 @@
  "version": 1,
  "episode": "ep04-tallest-men-netherlands",
  "topic": "Which country has the tallest men? (Netherlands — NCD-RisC 2016: 182.5 cm for the 1996 birth cohort)",
- "researched": "2026-10-14",
+ "researched": "2026-12-16",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "myths": [
   {
@@ -160,7 +160,7 @@
    "vo": [
     "which country has the tallest men on average",
     "netherlands, germany, or the usa",
-    "the netherlands: men born in 1996 averaged nearly 183 centimetres—the tallest male cohort studied."
+    "the netherlands: men born in 1996 averaged nearly 183 centimetres—the tallest male cohort in the study."
    ],
    "screen": [
     "182.5 CM",
@@ -180,7 +180,7 @@
     "owid_data"
    ],
    "vo": [
-    "a century earlier, dutch men born in 1896 averaged 169 centimetres."
+    "a century earlier, dutch men born in 1896 averaged 169 centimetres in the same study."
    ],
    "screen": [
     "born 1896",
@@ -200,7 +200,7 @@
     "bbc_2016"
    ],
    "vo": [
-    "men in the united states ranked number 3 for the oldest cohort and number 37 for the newest."
+    "the us ranked third for 1896 births and thirty-seventh for 1996 births in the study."
    ],
    "screen": [
     "US men: rank by birth cohort",
@@ -219,7 +219,7 @@
     "cbs_addresses"
    ],
    "vo": [
-    "for the 2001 birth cohort, men born in the netherlands averaged nearly 183 centimetres at age 19."
+    "dutch men born in 2001 averaged 182.9 centimetres at age nineteen in a separate survey."
    ],
    "screen": [
     "182.9 cm at age 19",

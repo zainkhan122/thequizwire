@@ -6,7 +6,7 @@ question-first hook read verbatim (Q17), options → 3-s beat → reveal with hi
 story beats with cam moves / pins / stickers, outro without tease, loop frame. Authors supply facts, sources and geography.
 Spec keys (see tools/specs/*.json): id, series, number, seed, question, keyword, difficulty, options[{text,flag,vo}],
 correct, answer_sub, outro_headline, cover_emoji, post{premise,bait,keywords,hashtags,tags,sources_line},
-variety{...}, intent, voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
+variety{...}, intent, optional kokoro_speed (defaults to 1.3), voice{v04,v05,v06,v07,v08 (text + cues)}, facts[4]{kicker,text}, stickers[3]{id,emoji,x,y,size,rot},
 characters{mascot_face, a{flag,face,x,y}, b{flag,face,x,y}}, geo{fit_bbox, far_bbox, highlight_ids[], labels[], pins[],
 scalebar{km,lonlat}, cams{start,s01,s04,s04b,s05,s05b,s06,s06b,s07,s07b}, pin_beats[{at,pid,out?}]},
 research{topic, myths[], landscape{our_gap, existing[3]}, sources{...}, claims[]}.
@@ -75,7 +75,7 @@ def build(S):
     vo = S["voice"]
     opt_vo = ", ".join(o.get("vo", o["text"]) for o in opts[:-1]) + ", or " + opts[-1].get("vo", opts[-1]["text"]) + "?"
     V = {"version": 1, "episode": ep, "backend": "kokoro", "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
-         "kokoro_fallback": {"voice": "am_michael", "speed": 1.3}, "intent": S["intent"],
+         "kokoro_fallback": {"voice": "am_michael", "speed": float(S.get("kokoro_speed", 1.3))}, "intent": S["intent"],
          "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
          "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
          "start_hold": 0.0, "end_hold": 2.4, "sample_line": "v04", "title": q,

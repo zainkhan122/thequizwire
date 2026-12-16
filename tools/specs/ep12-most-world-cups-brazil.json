@@ -85,33 +85,33 @@
    "titles": "titles"
   },
   "v04": {
-   "text": "Brazil. 5 FIFA World Cup titles. Nobody else has more than 4.",
+   "text": "Brazil. Five FIFA World Cup titles. Nobody else has more than four.",
    "cues": {
     "answer": "brazil",
-    "five": "5",
+    "five": "Five",
     "nobody": "nobody"
    }
   },
   "v05": {
-   "text": "Germany has 4. Italy has 4. Brazil keeps going, all the way to 5.",
+   "text": "Germany has four. Italy has four. Brazil keeps going, all the way to five.",
    "cues": {
     "germany": "germany",
-    "five": "5"
+    "five": "five"
    }
   },
   "v06": {
-   "text": "Brazil is the only team to appear in all 23 men's FIFA World Cups since 1930, never missing a single edition.",
+   "text": "Brazil appeared in all 23 men's FIFA World Cups from 1930 through 2026—the only team to do so.",
    "cues": {
     "only": "only",
-    "missing": "missing"
+    "missing": "all"
    }
   },
   "v07": {
-   "text": "The 1950 sting: Brazil lost the final at home in the Maracanã before about 200,000 fans.",
+   "text": "Uruguay beat Brazil in the 1950 Maracanã final before a crowd often estimated near 200,000.",
    "cues": {
-    "hurt": "sting",
-    "home": "home",
-    "fans": "fans"
+    "hurt": "beat",
+    "home": "Maracanã",
+    "fans": "crowd"
    }
   },
   "v08": {
@@ -410,8 +410,8 @@
     "vo": [
      "which country has the most world cup titles",
      "brazil, germany, or italy",
-     "brazil. 5 fifa world cup titles. nobody else has more than 4.",
-     "germany has 4. italy has 4. brazil keeps going, all the way to 5."
+     "brazil. five fifa world cup titles. nobody else has more than four.",
+     "germany has four. italy has four. brazil keeps going, all the way to five."
     ],
     "screen": [
      "5 TITLES",
@@ -433,7 +433,7 @@
      "fifa_history"
     ],
     "vo": [
-     "brazil is the only team to appear in all 23 men's fifa world cups since 1930, never missing a single edition."
+     "brazil appeared in all 23 men's fifa world cups from 1930 through 2026—the only team to do so."
     ],
     "screen": [
      "23 World Cups, 23 appearances",
@@ -461,7 +461,7 @@
      "britannica_wc"
     ],
     "vo": [
-     "the 1950 sting: brazil lost the final at home in the maracanã before about 200,000 fans."
+     "uruguay beat brazil in the 1950 maracanã final before a crowd often estimated near 200,000."
     ],
     "screen": [
      "1950",
@@ -499,10 +499,10 @@
  "story": [
   {
    "vo": {
-    "text": "Germany has 4. Italy has 4. Brazil keeps going, all the way to 5.",
+    "text": "Germany has four. Italy has four. Brazil keeps going, all the way to five.",
     "cues": {
      "germany": "germany",
-     "five": "5"
+     "five": "five"
     }
    },
    "direction": "commentator counting bars",
@@ -589,10 +589,10 @@
   },
   {
    "vo": {
-    "text": "Brazil is the only team to appear in all 23 men's FIFA World Cups since 1930, never missing a single edition.",
+    "text": "Brazil appeared in all 23 men's FIFA World Cups from 1930 through 2026—the only team to do so.",
     "cues": {
      "only": "only",
-     "missing": "missing"
+     "missing": "all"
     }
    },
    "direction": "the streak, counted fast",
@@ -669,11 +669,11 @@
   },
   {
    "vo": {
-    "text": "The 1950 sting: Brazil lost the final at home in the Maracanã before about 200,000 fans.",
+    "text": "Uruguay beat Brazil in the 1950 Maracanã final before a crowd often estimated near 200,000.",
     "cues": {
-     "hurt": "sting",
-     "home": "home",
-     "fans": "fans"
+     "hurt": "beat",
+     "home": "Maracanã",
+     "fans": "crowd"
     }
    },
    "direction": "drop the voice; let it sting",
@@ -755,5 +755,6 @@
    "rot": -6
   }
  ],
- "cover_emoji_why": "A trophy signals the tournament theme, not Brazil’s flag or answer."
+ "cover_emoji_why": "A trophy signals the tournament theme, not Brazil’s flag or answer.",
+ "kokoro_speed": 1.55
 }

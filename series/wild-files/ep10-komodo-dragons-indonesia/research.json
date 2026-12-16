@@ -2,7 +2,7 @@
  "version": 1,
  "episode": "ep10-komodo-dragons-indonesia",
  "topic": "Where do Komodo dragons live in the wild? (Indonesia — IUCN 2019 assessment: eight subpopulations, including Padar)",
- "researched": "2026-10-14",
+ "researched": "2026-12-16",
  "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
  "myths": [
   {
@@ -166,7 +166,7 @@
    "vo": [
     "where do komodo dragons live in the wild",
     "indonesia, australia, or philippines",
-    "indonesia: the lesser sunda range includes komodo, rinca, flores, and nearby islands. nowhere else on earth."
+    "wild komodo dragons live only on indonesia's lesser sunda islands: komodo, rinca and flores."
    ],
    "screen": [
     "8 SUBPOPULATIONS",
@@ -202,7 +202,7 @@
     "ksp_padar"
    ],
    "vo": [
-    "it lists 5 subpopulations in komodo national park, including padar, and 3 on flores."
+    "five distinct subpopulations live in komodo national park, including padar; three more live on flores."
    ],
    "screen": [
     "Komodo National Park",
@@ -222,7 +222,7 @@
     "natgeo_komodo"
    ],
    "vo": [
-    "a 2009 study found venom glands; the venom can lower blood pressure and slow clotting."
+    "a 2009 study found venom glands; venom can lower blood pressure and slow clotting."
    ],
    "screen": [
     "VENOM",
