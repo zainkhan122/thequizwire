@@ -6529,7 +6529,7 @@
    "platform": "threads",
    "post_id": "6b16826d40cf23ed6e1855bc",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/e941de5d7880/Who-drinks-the-MOST-tea-per-person.mp4",
    "due_at": "2026-12-17T00:00:00.000Z",
    "created_at": "2026-12-07T09:54:53.844Z",
@@ -6537,9 +6537,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-16T19:29:57+00:00"
+   "sent_at": "2026-12-17T00:04:26.510Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/DhB2OjQPEAs",
+   "refreshed_at": "2026-12-17T07:22:28+00:00"
   },
   {
    "episode": "ep33-wettest-place-mawsynram-india",
@@ -6556,7 +6556,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-16T19:29:59+00:00"
+   "refreshed_at": "2026-12-17T07:22:29+00:00"
   },
   {
    "episode": "ep23-smallest-bird-bee-hummingbird-cuba",
@@ -6573,7 +6573,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-16T19:30:02+00:00"
+   "refreshed_at": "2026-12-17T07:22:32+00:00"
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-16T19:30:04+00:00"
+   "refreshed_at": "2026-12-17T07:22:33+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-16T19:30:05+00:00"
+   "refreshed_at": "2026-12-17T07:22:34+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-16T19:30:06+00:00"
+   "refreshed_at": "2026-12-17T07:22:36+00:00"
   }
  ]
 }
