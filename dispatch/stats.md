@@ -1,7 +1,7 @@
-# Channel stats — 2026-12-17T21:18Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-18T06:43Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- geo-blitz: 42 posts · +18 in 7 d · 19160 total
+- geo-blitz: 43 posts · +18 in 7 d · 19160 total
 - wild-files: 28 posts · +13 in 7 d · 12444 total
 - sports-sprint: 29 posts · +10 in 7 d · 10808 total
 - body-brain: 22 posts · +10 in 7 d · 7661 total
@@ -22,26 +22,27 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## facebook — 0 posts · metric — · buffer insights · 0/71 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 73 posts · metric views · buffer insights · 73/73 sent posts with metrics
+## threads — 74 posts · metric views · buffer insights · 74/74 sent posts with metrics
 last 24 h:
 - ep15-most-tea-per-person-turkey (body-brain): +5 · 5 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): sports-sprint +10 (16) · wild-files +9 (15) · geo-blitz +6 (21) · body-brain +6 (13) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=14 med 2.5
+series (7 d): sports-sprint +10 (16) · wild-files +9 (15) · geo-blitz +6 (22) · body-brain +6 (13) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=15 med 4
 → slots: ['19:00', '10:00']
 
 ## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 120 units on 2026-12-17
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 180 units on 2026-12-17
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 5 | 5 | None | 0 | 0 |
+| ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
+| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 5 | 5 | 5 | 0 | 0 |
 | ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
 | ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 0 | 9 | 8 | 0 | 0 |
