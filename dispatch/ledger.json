@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T15:03:05+00:00"
+   "refreshed_at": "2026-12-19T20:19:38+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T15:03:05+00:00"
+   "refreshed_at": "2026-12-19T20:19:38+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T15:03:07+00:00"
+   "refreshed_at": "2026-12-19T20:19:40+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6757,7 +6757,10 @@
    "created_at": "2026-12-19T16:07:46.186Z",
    "recorded_at": "2026-12-19T16:07:46+00:00",
    "title": "Where were the first Winter Olympics held? Not who you think ⛸️",
-   "account": "BUFFER_API_KEY"
+   "account": "BUFFER_API_KEY",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-19T20:19:41+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6770,20 +6773,26 @@
    "created_at": "2026-12-19T16:07:46.842Z",
    "recorded_at": "2026-12-19T16:07:47+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-19T20:19:42+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
    "platform": "facebook",
    "post_id": "6b26abd4ba690c34a1e2d096",
    "channel_id": "695a159a457dae6a34d901bc",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/9006fbbef302/Where-were-the-FIRST-Winter-Olympics-held.mp4",
    "due_at": "2026-12-19T18:00:00.000Z",
    "created_at": "2026-12-19T16:07:48.754Z",
    "recorded_at": "2026-12-19T16:07:52+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": "2026-12-19T18:01:03.655Z",
+   "external_link": "https://www.facebook.com/reel/1174252801976360/",
+   "refreshed_at": "2026-12-19T20:19:44+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6796,7 +6805,10 @@
    "created_at": "2026-12-19T16:07:52.324Z",
    "recorded_at": "2026-12-19T16:07:52+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY_2"
+   "account": "BUFFER_API_KEY_2",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-19T20:19:46+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6809,7 +6821,10 @@
    "created_at": "2026-12-19T16:07:52.790Z",
    "recorded_at": "2026-12-19T16:07:53+00:00",
    "title": null,
-   "account": "BUFFER_API_KEY"
+   "account": "BUFFER_API_KEY",
+   "sent_at": null,
+   "external_link": null,
+   "refreshed_at": "2026-12-19T20:19:47+00:00"
   }
  ]
 }
