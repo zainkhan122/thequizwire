@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-19T12:18Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-19T15:03Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - wild-files: 29 posts · +18 in 7 d · 12453 total
@@ -35,7 +35,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=16 med 4.0
 
 ## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 180 units on 2026-12-18
+## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 60 units on 2026-12-19
 
 ## Every post
 
