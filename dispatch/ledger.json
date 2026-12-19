@@ -6563,7 +6563,7 @@
    "platform": "threads",
    "post_id": "6b1a4cd4563a660e27a26f7c",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/861b41bff77e/Which-country-is-home-to-the-SMALLEST-bird.mp4",
    "due_at": "2026-12-19T00:00:00.000Z",
    "created_at": "2026-12-10T06:55:16.189Z",
@@ -6571,9 +6571,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-18T21:13:31+00:00"
+   "sent_at": "2026-12-19T00:05:26.426Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/DhG_8HxCWRC",
+   "refreshed_at": "2026-12-19T06:25:26+00:00"
   },
   {
    "episode": "ep34-river-crosses-equator-twice-congo",
@@ -6590,7 +6590,7 @@
    "retried": true,
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-18T21:13:33+00:00"
+   "refreshed_at": "2026-12-19T06:25:28+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-18T21:13:33+00:00"
+   "refreshed_at": "2026-12-19T06:25:28+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,7 +6744,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-18T21:13:35+00:00"
+   "refreshed_at": "2026-12-19T06:25:30+00:00"
   }
  ]
 }
