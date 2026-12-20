@@ -6580,7 +6580,7 @@
    "platform": "threads",
    "post_id": "6b1a4cd9563a660e27a26f80",
    "channel_id": "6a6dd3b24b2d03035f7e82e8",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/8644da811fa0/Which-river-crosses-the-Equator-TWICE.mp4",
    "due_at": "2026-12-20T00:00:00.000Z",
    "created_at": "2026-12-10T06:55:21.177Z",
@@ -6588,9 +6588,9 @@
    "title": null,
    "account": "BUFFER_API_KEY",
    "retried": true,
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:38+00:00"
+   "sent_at": "2026-12-20T00:03:28.246Z",
+   "external_link": "https://www.threads.com/@thequizwire/post/DhJkf7QBhqM",
+   "refreshed_at": "2026-12-20T06:32:43+00:00"
   },
   {
    "episode": "wild-files-vol-1",
@@ -6713,7 +6713,7 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:38+00:00"
+   "refreshed_at": "2026-12-20T06:32:43+00:00"
   },
   {
    "episode": "sports-sprint-vol-1",
@@ -6744,39 +6744,45 @@
    ],
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:40+00:00"
+   "refreshed_at": "2026-12-20T06:32:45+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
    "platform": "youtube",
    "post_id": "6b26abd2425e7504c4437115",
    "channel_id": "6a72ff4f99afb44349064208",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/9006fbbef302/Where-were-the-FIRST-Winter-Olympics-held.mp4",
    "due_at": "2026-12-20T00:00:00.000Z",
    "created_at": "2026-12-19T16:07:46.186Z",
    "recorded_at": "2026-12-19T16:07:46+00:00",
    "title": "Where were the first Winter Olympics held? Not who you think ⛸️",
    "account": "BUFFER_API_KEY",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:41+00:00"
+   "sent_at": "2026-12-20T00:00:49.288Z",
+   "external_link": "https://www.youtube.com/shorts/t9UK7mFxcBM",
+   "refreshed_at": "2026-12-20T06:32:45+00:00",
+   "yt_video_id": "t9UK7mFxcBM",
+   "yt_thumbnail_at": "2026-12-20T06:33:00+00:00",
+   "yt_thumbnail_src": "approved",
+   "yt_playlist_id": "PLI_QR7mmV4wE",
+   "yt_series_item": "UExJX1FSN21tVjR3RS40QzRDOEU0QUYwNUIxN0M1",
+   "yt_tags_at": "2026-12-20T06:33:02+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
    "platform": "instagram",
    "post_id": "6b26abd2c7a6e541bdd32e54",
    "channel_id": "695bfd29457dae6a34df0f74",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/9006fbbef302/Where-were-the-FIRST-Winter-Olympics-held.mp4",
    "due_at": "2026-12-20T00:00:00.000Z",
    "created_at": "2026-12-19T16:07:46.842Z",
    "recorded_at": "2026-12-19T16:07:47+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:42+00:00"
+   "sent_at": "2026-12-20T00:01:48.930Z",
+   "external_link": "https://www.instagram.com/reel/DhJkSM8JuhL/",
+   "refreshed_at": "2026-12-20T06:32:47+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6799,16 +6805,16 @@
    "platform": "twitter",
    "post_id": "6b26abd88853afb10bcf5f2e",
    "channel_id": "69f30e2a5c4c051afaf58634",
-   "state": "scheduled",
+   "state": "sent",
    "media_url": "https://zainkhan122.github.io/thequizwire-media/media/9006fbbef302/Where-were-the-FIRST-Winter-Olympics-held.mp4",
    "due_at": "2026-12-19T22:00:00.000Z",
    "created_at": "2026-12-19T16:07:52.324Z",
    "recorded_at": "2026-12-19T16:07:52+00:00",
    "title": null,
    "account": "BUFFER_API_KEY_2",
-   "sent_at": null,
-   "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:46+00:00"
+   "sent_at": "2026-12-19T22:00:37.324Z",
+   "external_link": "https://x.com/2049746939164676096/status/2134408586725892493",
+   "refreshed_at": "2026-12-20T06:32:49+00:00"
   },
   {
    "episode": "ep26-first-winter-olympics-chamonix-france",
@@ -6824,7 +6830,7 @@
    "account": "BUFFER_API_KEY",
    "sent_at": null,
    "external_link": null,
-   "refreshed_at": "2026-12-19T20:19:47+00:00"
+   "refreshed_at": "2026-12-20T06:32:49+00:00"
   }
  ]
 }

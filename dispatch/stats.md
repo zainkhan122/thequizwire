@@ -1,47 +1,49 @@
-# Channel stats — 2026-12-19T20:19Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-20T06:33Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- geo-blitz: 43 posts · +22 in 7 d · 19166 total
-- wild-files: 29 posts · +21 in 7 d · 12453 total
+- sports-sprint: 30 posts · +372 in 7 d · 11179 total
+- wild-files: 29 posts · +34 in 7 d · 12466 total
+- geo-blitz: 44 posts · +24 in 7 d · 19168 total
 - body-brain: 22 posts · +10 in 7 d · 7665 total
-- sports-sprint: 29 posts · +1 in 7 d · 10808 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
-## youtube — 59 posts · metric views · buffer insights · 59/59 sent posts with metrics
+## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
+- ep26-first-winter-olympics-chamonix-france (sports-sprint): +371 · 371 total
+- ep10-komodo-dragons-indonesia (wild-files): +13 · 805 total
+- ep17-deepest-lake-baikal (geo-blitz): +2 · 1010 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
-- ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): geo-blitz +11 (21) · body-brain +4 (9) · wild-files +3 (13) · sports-sprint +0 (13) · geo-stories +0 (3)
+series (7 d): sports-sprint +371 (14) · wild-files +16 (13) · geo-blitz +13 (21) · body-brain +4 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights · 0/72 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## instagram — 0 posts · metric — · buffer insights · 0/73 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
 ## facebook — 0 posts · metric — · buffer insights · 0/72 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## threads — 75 posts · metric views · buffer insights · 75/75 sent posts with metrics
+## threads — 76 posts · metric views · buffer insights · 76/76 sent posts with metrics
 last 24 h:
 - ep23-smallest-bird-bee-hummingbird-cuba (wild-files): +9 · 9 total
 - ep33-wettest-place-mawsynram-india (geo-blitz): +1 · 6 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-series (7 d): wild-files +18 (16) · geo-blitz +11 (22) · body-brain +6 (13) · sports-sprint +1 (16) · geo-stories +0 (8)
-hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=16 med 4.0
+series (7 d): wild-files +18 (16) · geo-blitz +11 (23) · body-brain +6 (13) · sports-sprint +1 (16) · geo-stories +0 (8)
+hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=17 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights · 0/70 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
+## twitter — 0 posts · metric — · buffer insights · 0/71 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 59/59 thumbnails · 59 series-playlist items · 32 channel-playlist items · 59 tagged · quota 120 units on 2026-12-19
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 332 units on 2026-12-19
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 9 | 9 | 9 | None | 0 | 0 |
+| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 371 | 371 | 371 | None | None | None |
+| ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 9 | 9 | 9 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 1 | 6 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
 | ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
@@ -147,8 +149,8 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=16 med 4.0
 | ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1007 | 0 | 0 | None | 79 | 0 |
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | 0 | None | 48 | 0 |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | 0 | 0 | None | 1 | 0 |
-| ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1008 | 0 | 0 | None | 124 | 2 |
-| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 792 | 0 | 0 | None | 118 | 0 |
+| ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1010 | 2 | 2 | None | 124 | 2 |
+| ep10-komodo-dragons-indonesia | youtube | Tue 12:00 | views | 805 | 13 | 13 | None | 118 | 0 |
 | ep04-tallest-men-netherlands | threads | Mon 19:00 | views | 1 | 0 | 0 | None | 0 | 0 |
 | ep04-tallest-men-netherlands | youtube | Mon 19:00 | views | 1207 | 0 | 4 | None | 69 | 1 |
 | ep11-first-modern-olympics-athens | youtube | Sun 12:00 | views | 1069 | 0 | 0 | None | 35 | 0 |
