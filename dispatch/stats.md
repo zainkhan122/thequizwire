@@ -1,20 +1,20 @@
-# Channel stats — 2026-12-20T06:33Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-20T12:26Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- sports-sprint: 30 posts · +372 in 7 d · 11179 total
-- wild-files: 29 posts · +34 in 7 d · 12466 total
-- geo-blitz: 44 posts · +24 in 7 d · 19168 total
+- sports-sprint: 30 posts · +592 in 7 d · 11399 total
+- wild-files: 29 posts · +35 in 7 d · 12467 total
+- geo-blitz: 44 posts · +34 in 7 d · 19179 total
 - body-brain: 22 posts · +10 in 7 d · 7665 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +371 · 371 total
+- ep26-first-winter-olympics-chamonix-france (sports-sprint): +591 · 591 total
 - ep10-komodo-dragons-indonesia (wild-files): +13 · 805 total
 - ep17-deepest-lake-baikal (geo-blitz): +2 · 1010 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
-series (7 d): sports-sprint +371 (14) · wild-files +16 (13) · geo-blitz +13 (21) · body-brain +4 (9) · geo-stories +0 (3)
+series (7 d): sports-sprint +591 (14) · wild-files +16 (13) · geo-blitz +12 (21) · body-brain +4 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 → slots: ['19:00', '12:00']
 
@@ -24,12 +24,12 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=4 med 715.5
 
 ## threads — 76 posts · metric views · buffer insights · 76/76 sent posts with metrics
 last 24 h:
-- ep23-smallest-bird-bee-hummingbird-cuba (wild-files): +9 · 9 total
-- ep33-wettest-place-mawsynram-india (geo-blitz): +1 · 6 total
+- ep34-river-crosses-equator-twice-congo (geo-blitz): +10 · 10 total
+- ep23-smallest-bird-bee-hummingbird-cuba (wild-files): +1 · 10 total
+- ep31-largest-landlocked-kazakhstan (geo-blitz): +1 · 6 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
-- st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-series (7 d): wild-files +18 (16) · geo-blitz +11 (23) · body-brain +6 (13) · sports-sprint +1 (16) · geo-stories +0 (8)
+series (7 d): geo-blitz +22 (23) · wild-files +19 (16) · body-brain +6 (13) · sports-sprint +1 (16) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=17 med 4
 → slots: ['19:00', '10:00']
 
@@ -41,12 +41,12 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=17 med 4
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 0 | 0 | 0 | None | 0 | 0 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 371 | 371 | 371 | None | None | None |
-| ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 9 | 9 | 9 | 9 | 0 | 0 |
-| ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 1 | 6 | 5 | 0 | 0 |
+| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 10 | 10 | 10 | None | 0 | 1 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 591 | 591 | 591 | None | None | None |
+| ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 1 | 10 | 9 | 0 | 0 |
+| ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
-| ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
+| ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 6 | 1 | 6 | 5 | 0 | 0 |
 | ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
 | ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 0 | 9 | 8 | 0 | 0 |
 | ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 1 | 0 | 1 | 1 | 0 | 0 |
@@ -68,7 +68,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=17 med 4
 | st01-bolivia-navy-no-coast | youtube | Thu 12:00 | views | 253 | 0 | 0 | None | 1 | 0 |
 | st01-bolivia-navy-no-coast | threads | Thu 10:00 | views | 5 | 0 | 0 | None | 0 | 0 |
 | ep30-highest-capital-la-paz | threads | Tue 19:00 | views | 2 | 0 | 0 | None | 0 | 0 |
-| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1015 | 0 | 1 | 935 | 25 | 0 |
+| ep30-highest-capital-la-paz | youtube | Tue 12:00 | views | 1015 | 0 | 0 | 935 | 25 | 0 |
 | ep19-biggest-eyes-colossal-squid | threads | Tue 10:00 | views | 4 | 0 | 0 | 3 | 0 | 0 |
 | ep29-most-islands-sweden | threads | Mon 19:00 | views | 5 | 0 | 0 | None | 0 | 0 |
 | ep19-biggest-eyes-colossal-squid | youtube | Mon 19:00 | views | 1285 | 0 | 0 | None | 65 | 0 |
