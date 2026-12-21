@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-21T15:32Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-21T19:09Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - sports-sprint: 31 posts · +1016 in 7 d · 11823 total
@@ -9,8 +9,8 @@
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +4 · 1014 total
 - ep11-most-elephants-botswana (wild-files): +3 · 1010 total
+- ep26-first-winter-olympics-chamonix-france (sports-sprint): +1 · 1014 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
@@ -35,7 +35,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=18 med 4.5
 
 ## twitter — 0 posts · metric — · buffer insights · 0/71 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 180 units on 2026-12-20
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-21
 
 ## Every post
 
@@ -43,7 +43,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=18 med 4.5
 |---|---|---|---|---|---|---|---|---|---|
 | ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 1 | 1 | 1 | None | 0 | 0 |
 | ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 10 | 0 | 10 | 10 | 0 | 1 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1014 | 4 | 1014 | 1013 | 19 | 0 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1014 | 1 | 1014 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 10 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
