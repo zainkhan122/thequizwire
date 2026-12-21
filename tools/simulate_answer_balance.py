@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
-"""Read-only, reproducible replay of correct-answer letter allocation.
+"""Read-only replay of answer-letter balancing over the repository quiz inventory.
 
-The replay assigns each stored v3 question a stable ``qw:<series>:<episode>`` ID,
-then runs the same deterministic least-used-letter allocator independently for
-3-choice and 4-choice arms. It never edits episode files or schedules/publishes
-content. Current 3-choice questions receive a clearly marked, simulation-only
-fourth distractor in the 4-choice arm; that arm evaluates position balance, not
-question-writing quality.
+The replay orders the fixed published v3 episodes by their YouTube publish
+timestamps, then follows with every ready v3 episode in daily-picker priority
+order. Published letters remain historical observations; ready episodes form
+the forward acceptance sequence. The primary 3-choice arm is seeded by the
+published 3-choice letters. The 4-choice arm starts clean unless published
+4-choice history exists. A clean-start 3-choice sensitivity run is also
+reported. No episode files are edited and no dispatch/publishing action occurs.
 
 Usage:
   python3 tools/simulate_answer_balance.py
   python3 tools/simulate_answer_balance.py --report docs/ANSWER_BALANCE_SIMULATION.md
-  python3 tools/simulate_answer_balance.py --extra-backlog /path/to/backlog.json
-
-An extra-backlog JSON file is an ordered array of objects with ``series`` and
-``id`` (or ``episode_id``) fields. The repository's ready/unshipped backlog is
-already included in the episode inventory and must not be repeated in that file.
 """
 from __future__ import annotations
 
@@ -23,7 +19,6 @@ import argparse
 import collections
 import json
 import math
-import re
 import shlex
 import sys
 from pathlib import Path
@@ -32,30 +27,24 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reelkit"))
 from quiz_contract import (  # noqa: E402
+    BALANCE_ALGORITHM,
+    BALANCE_LOOKBACK,
     LETTERS,
     balanced_target_index,
     build_answer_shuffle,
     make_question_id,
     validate_answer_shuffle,
 )
+from quiz_history import ordered_episode_records  # noqa: E402
 
-SHIP_BY_RE = re.compile(r"##\s+Ship by\s*\n+\s*(\d{4}-\d{2}-\d{2})")
 DONE_STATES = {"sent", "scheduled", "sending"}
 
 
 def _read_json(path: Path, fallback: Any) -> Any:
     try:
         return json.loads(path.read_text())
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return fallback
-
-
-def _ship_by(ep_dir: Path) -> str:
-    path = ep_dir / "topic.md"
-    if not path.exists():
-        return "9999-12-31"
-    match = SHIP_BY_RE.search(path.read_text())
-    return match.group(1) if match else "9999-12-31"
 
 
 def _load_episodes(root: Path) -> list[dict[str, Any]]:
@@ -91,9 +80,11 @@ def _load_episodes(root: Path) -> list[dict[str, Any]]:
         rows.append({
             "series": series,
             "episode_id": episode_id,
+            "episode_key": path.parent.name,
             "question_id": question_id,
             "relative_path": path.parent.relative_to(root).as_posix(),
             "episode_dir": path.parent,
+            "episode_json_path": path,
             "status": episode.get("status", "(missing)"),
             "number": episode.get("number", 0),
             "options": options,
@@ -103,81 +94,67 @@ def _load_episodes(root: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def _scheduled_order(root: Path, episodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
-    """Use first appearance in dispatch/daily.json, then editorial backlog order.
+def _ordered_inventory(root: Path, episodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return published rows, ready rows, and all rows in accepted replay order."""
+    by_path = {row["episode_json_path"].resolve(): row for row in episodes}
+    ordered: list[dict[str, Any]] = []
+    for record in ordered_episode_records(root):
+        row = by_path.get(record["path"].resolve())
+        if row is None:
+            continue
+        row["publish_timestamp"] = record["published_at"]
+        row["ship_by"] = record["ship_by"]
+        row["last_series_due_at"] = record["last_series_due_at"]
+        ordered.append(row)
 
-    Entries are de-duplicated: a multi-day plan or a long-form package cannot
-    turn one episode into multiple observations in the rolling-window test.
-    Unplanned records sort by topic ship-by, series, episode number, then path.
-    """
-    by_path = {row["relative_path"]: row for row in episodes}
-    days = _read_json(root / "dispatch/daily.json", {}).get("days", {})
-    selected: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for _, paths in sorted(days.items()):
-        for entry in paths:
-            rel = str(entry).removeprefix("./")
-            if rel in by_path and rel not in seen:
-                selected.append(by_path[rel])
-                seen.add(rel)
-    scheduled_count = len(selected)
-    remaining = [row for row in episodes if row["relative_path"] not in seen]
-    remaining.sort(key=lambda row: (
-        _ship_by(row["episode_dir"]), row["series"],
-        int(row["number"]) if str(row["number"]).isdigit() else 0,
-        row["relative_path"],
-    ))
-    return selected + remaining, scheduled_count
+    if len(ordered) != len(episodes):
+        missing = sorted(row["relative_path"] for row in episodes
+                         if row["episode_json_path"].resolve() not in {r["episode_json_path"].resolve() for r in ordered})
+        raise ValueError("quiz-history ordering omitted v3 episode(s): " + ", ".join(missing))
+    other = [row for row in ordered if row["status"] not in ("published", "ready")]
+    if other:
+        details = ", ".join(f"{row['relative_path']} ({row['status']})" for row in other)
+        raise ValueError("selected replay accepts only published and ready v3 episodes; found " + details)
 
-
-def _load_extra_backlog(path: Path | None, known_ids: set[str]) -> list[dict[str, Any]]:
-    if path is None:
-        return []
-    raw = json.loads(path.read_text())
-    if not isinstance(raw, list):
-        raise ValueError("extra backlog must be a JSON array of {series, id} objects")
-    rows = []
-    seen = set(known_ids)
-    for index, item in enumerate(raw):
-        if not isinstance(item, dict):
-            raise ValueError(f"extra backlog row {index + 1} must be an object")
-        series = item.get("series")
-        episode_id = item.get("episode_id", item.get("id"))
-        question_id = make_question_id(series, episode_id)
-        if question_id in seen:
-            raise ValueError(f"extra backlog repeats an existing question ID: {question_id}")
-        seen.add(question_id)
-        rows.append({
-            "series": series.strip().lower(),
-            "episode_id": episode_id.strip().lower(),
-            "question_id": question_id,
-            "relative_path": f"(extra backlog) {question_id}",
-            "episode_dir": None,
-            "status": "extra backlog",
-            "number": 0,
-            "options": None,
-            "source_correct": None,
-            "actual_letter": None,
-        })
-    return rows
+    published = [row for row in ordered if row["status"] == "published"]
+    ready = [row for row in ordered if row["status"] == "ready"]
+    if len(published) + len(ready) != len(episodes):
+        raise ValueError("published and ready v3 inventory rows are not a disjoint partition")
+    for position, row in enumerate(published, 1):
+        if not row.get("publish_timestamp"):
+            raise ValueError(f"published episode lacks a YouTube publish timestamp in dispatch/ledger.json: {row['relative_path']}")
+        row["publish_position"] = position
+        row["sequence_position"] = position
+    for position, row in enumerate(ready, 1):
+        row["picker_position"] = position
+        row["sequence_position"] = len(published) + position
+    return published, ready, published + ready
 
 
-def _current_inventory(root: Path, episodes: list[dict[str, Any]], scheduled_count: int) -> dict[str, Any]:
+def _current_inventory(root: Path, episodes: list[dict[str, Any]],
+                       published: list[dict[str, Any]], ready: list[dict[str, Any]]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ledger = _read_json(root / "dispatch/ledger.json", {}).get("posts", [])
-    done = {row.get("episode") for row in ledger if row.get("state") in DONE_STATES}
+    if not isinstance(ledger, list):
+        ledger = []
+    done = {
+        row.get("episode") for row in ledger
+        if isinstance(row, dict) and row.get("state") in DONE_STATES
+    }
     pending_rows = _read_json(root / "dispatch/pending.json", {}).get("rows", [])
-    done.update(row.get("episode") for row in pending_rows)
-    ready = [row for row in episodes if row["status"] == "ready"]
-    eligible_ready = [row for row in ready if row["episode_id"] not in done]
-    return {
+    if not isinstance(pending_rows, list):
+        pending_rows = []
+    done.update(row.get("episode") for row in pending_rows if isinstance(row, dict))
+    eligible = [row for row in ready if row["episode_key"] not in done]
+    inventory = {
         "v3_episode_count": len(episodes),
         "status_counts": dict(sorted(collections.Counter(row["status"] for row in episodes).items())),
         "stored_option_counts": dict(sorted(collections.Counter(str(len(row["options"])) for row in episodes).items())),
-        "first_planned_unique_v3_episodes": scheduled_count,
+        "published_count": len(published),
         "ready_status_backlog_rows": len(ready),
-        "daily_picker_eligible_ready_rows": len(eligible_ready),
+        "daily_picker_eligible_ready_rows": len(eligible),
         "pending_queue_rows": len(pending_rows),
     }
+    return inventory, eligible
 
 
 def _fit_options(row: dict[str, Any], count: int) -> tuple[list[str], int, bool]:
@@ -185,7 +162,8 @@ def _fit_options(row: dict[str, Any], count: int) -> tuple[list[str], int, bool]
 
     Missing choices are synthetic placeholders; extra distractors are removed
     deterministically, never the correct answer. This allows the 4-choice arm
-    to test placement without pretending that a fourth real distractor exists.
+    to test position balance without pretending that a fourth real distractor
+    exists.
     """
     if row["options"] is None:
         options = [f"Simulation correct answer {row['question_id']}"]
@@ -200,9 +178,8 @@ def _fit_options(row: dict[str, Any], count: int) -> tuple[list[str], int, bool]
         candidates.sort(key=lambda i: (row["question_id"] + f"\0drop\0{i}"), reverse=True)
         removed = set(candidates[:len(options) - count])
         kept = [i for i in range(len(options)) if i not in removed]
-        new_correct = kept.index(correct)
+        correct = kept.index(correct)
         options = [options[i] for i in kept]
-        correct = new_correct
     while len(options) < count:
         synthetic = True
         filler = f"__SIMULATION_ONLY_DISTRACTOR_{len(options) + 1}_{row['episode_id']}__"
@@ -249,8 +226,9 @@ def _rolling_summary(letters: list[str], rows: list[dict[str, Any]], window: int
 
 
 def _simulate_arm(rows: list[dict[str, Any]], count: int, window: int,
-                  max_share: float) -> dict[str, Any]:
-    prior: list[str] = []
+                  max_share: float, initial_letters: list[str]) -> dict[str, Any]:
+    prior = [letter for letter in initial_letters if isinstance(letter, str) and letter in LETTERS[:count]]
+    initial_seed = list(prior)
     replay_rows = []
     for row in rows:
         options, source_correct, synthetic = _fit_options(row, count)
@@ -278,13 +256,25 @@ def _simulate_arm(rows: list[dict[str, Any]], count: int, window: int,
             raise AssertionError(f"simulated answer-order contract failed for {row['question_id']}: {failures}")
         letter = LETTERS[display_correct]
         prior.append(letter)
-        replay_rows.append({**row, "simulated_letter": letter, "synthetic_choice_used": synthetic})
+        replay_rows.append({
+            **row,
+            "simulated_letter": letter,
+            "synthetic_choice_used": synthetic,
+            "balance_counts_before": record["balance_counts_before"],
+        })
 
     distribution = collections.Counter(row["simulated_letter"] for row in replay_rows)
     rolling = _rolling_summary([row["simulated_letter"] for row in replay_rows], replay_rows, window, max_share)
     return {
         "option_count": count,
         "episode_count": len(replay_rows),
+        "initial_history_episode_count": len(initial_seed),
+        "initial_history_distribution": {
+            letter: collections.Counter(initial_seed).get(letter, 0) for letter in LETTERS[:count]
+        },
+        "initial_history_sequence": "".join(initial_seed),
+        "balance_algorithm": BALANCE_ALGORITHM,
+        "balance_lookback": BALANCE_LOOKBACK,
         "distribution": {letter: distribution.get(letter, 0) for letter in LETTERS[:count]},
         "letter_sequence": "".join(row["simulated_letter"] for row in replay_rows),
         "synthetic_choice_rows": sum(row["synthetic_choice_used"] for row in replay_rows),
@@ -294,123 +284,278 @@ def _simulate_arm(rows: list[dict[str, Any]], count: int, window: int,
     }
 
 
-def run_simulation(root: Path = ROOT, window: int = 20, max_share: float = 0.4,
-                   extra_backlog: Path | None = None) -> dict[str, Any]:
+def _distribution(rows: list[dict[str, Any]], key: str = "actual_letter") -> dict[str, int]:
+    counts = collections.Counter(row[key] for row in rows if row.get(key) in LETTERS)
+    return {letter: counts.get(letter, 0) for letter in LETTERS}
+
+
+def run_simulation(root: Path = ROOT, window: int = 20,
+                   max_share: float = 0.4) -> dict[str, Any]:
     if window < 1:
         raise ValueError("window must be at least 1")
     if not 0 < max_share <= 1:
         raise ValueError("max_share must be > 0 and <= 1")
-    episodes = _load_episodes(root)
-    ordered, scheduled_count = _scheduled_order(root, episodes)
-    extras = _load_extra_backlog(extra_backlog, {row["question_id"] for row in ordered})
-    all_rows = ordered + extras
 
-    inventory = _current_inventory(root, episodes, scheduled_count)
-    actual_rows = [row for row in ordered if row["actual_letter"] is not None]
-    actual_letters = [row["actual_letter"] for row in actual_rows]
-    actual_counts = collections.Counter(actual_letters)
-    actual_rolling = _rolling_summary(actual_letters, actual_rows, window, max_share)
-    arms = {str(count): _simulate_arm(all_rows, count, window, max_share) for count in (3, 4)}
-    return {
+    episodes = _load_episodes(root)
+    published, ready, ordered = _ordered_inventory(root, episodes)
+    inventory, eligible = _current_inventory(root, episodes, published, ready)
+    if len({row["question_id"] for row in ordered}) != len(ordered):
+        raise ValueError("the accepted replay order contains duplicate question IDs")
+
+    published_seed = {
+        count: [row["actual_letter"] for row in published if len(row["options"]) == count]
+        for count in (3, 4)
+    }
+    primary_arms = {
+        str(count): _simulate_arm(ready, count, window, max_share, published_seed[count])
+        for count in (3, 4)
+    }
+    clean_start_3 = _simulate_arm(ready, 3, window, max_share, [])
+
+    primary_rows_by_id = {
+        str(count): {row["question_id"]: row for row in arm["rows"]}
+        for count, arm in primary_arms.items()
+    }
+    clean3_by_id = {row["question_id"]: row for row in clean_start_3["rows"]}
+    eligible_rank = {row["question_id"]: position for position, row in enumerate(eligible, 1)}
+
+    sequence_rows: list[dict[str, Any]] = []
+    for row in published:
+        sequence_rows.append({
+            "phase": "historical baseline",
+            "sequence_position": row["sequence_position"],
+            "forward_position": None,
+            "eligible_rank": None,
+            "question_id": row["question_id"],
+            "series": row["series"],
+            "episode_id": row["episode_id"],
+            "status": row["status"],
+            "publish_timestamp": row["publish_timestamp"],
+            "ship_by": None,
+            "currently_eligible": False,
+            "stored_letter": row["actual_letter"],
+            "seeded_3_choice_letter": None,
+            "clean_3_choice_letter": None,
+            "4_choice_letter": None,
+        })
+    for row in ready:
+        qid = row["question_id"]
+        primary3 = primary_rows_by_id["3"][qid]
+        primary4 = primary_rows_by_id["4"][qid]
+        clean3 = clean3_by_id[qid]
+        sequence_rows.append({
+            "phase": "forward acceptance",
+            "sequence_position": row["sequence_position"],
+            "forward_position": row["picker_position"],
+            "eligible_rank": eligible_rank.get(qid),
+            "question_id": qid,
+            "series": row["series"],
+            "episode_id": row["episode_id"],
+            "status": row["status"],
+            "publish_timestamp": None,
+            "ship_by": row["ship_by"],
+            "currently_eligible": qid in eligible_rank,
+            "stored_letter": row["actual_letter"],
+            "seeded_3_choice_letter": primary3["simulated_letter"],
+            "clean_3_choice_letter": clean3["simulated_letter"],
+            "4_choice_letter": primary4["simulated_letter"],
+        })
+
+    published_stored = _distribution(published)
+    ready_stored = _distribution(ready)
+    combined_stored = _distribution(ordered)
+    report = {
         "window": window,
         "max_share": max_share,
         "inventory": inventory,
-        "extra_backlog_rows": len(extras),
-        "sequence_policy": "first occurrence in dispatch/daily.json by date; remaining v3 files by topic ship-by, series, episode number, path; extra manifest rows in file order",
-        "stored_positions": {
-            "episode_count": len(actual_rows),
-            "distribution": {letter: actual_counts.get(letter, 0) for letter in LETTERS},
-            "letter_sequence": "".join(actual_letters),
-            "rolling": actual_rolling,
+        "replay_episode_count": len(ordered),
+        "sequence_policy": (
+            "status=published v3 episodes by dispatch/ledger.json YouTube publish timestamp "
+            "(published_at, then sent_at, then due_at), followed by every status=ready v3 episode "
+            "in tools/daily_pick.py priority order: topic ship-by, latest scheduled/sent due_at for "
+            "the series, episode number, then repository path."
+        ),
+        "historical_seed_by_option_count": {
+            str(count): {
+                "episode_count": len(published_seed[count]),
+                "sequence": "".join(published_seed[count]),
+                "distribution": {
+                    letter: collections.Counter(published_seed[count]).get(letter, 0)
+                    for letter in LETTERS[:count]
+                },
+            }
+            for count in (3, 4)
         },
-        "arms": arms,
+        "stored_positions": {
+            "episode_count": len(ordered),
+            "distribution": combined_stored,
+            "historical_baseline": {
+                "episode_count": len(published),
+                "distribution": published_stored,
+                "letter_sequence": "".join(row["actual_letter"] for row in published),
+            },
+            "ready_forward": {
+                "episode_count": len(ready),
+                "distribution": ready_stored,
+                "letter_sequence": "".join(row["actual_letter"] for row in ready),
+            },
+        },
+        "arms": primary_arms,
+        "clean_start_sensitivity": {"3": clean_start_3},
+        "sequence_rows": sequence_rows,
+        "immediate_eligible_rows": [row for row in sequence_rows if row["currently_eligible"]],
+        "ordered_question_ids": [row["question_id"] for row in sequence_rows],
     }
+    return report
 
 
-def _fmt_counts(counts: dict[str, int]) -> str:
-    return ", ".join(f"{letter}={count}" for letter, count in counts.items())
+def _fmt_counts(counts: dict[str, int], include_zero: bool = False) -> str:
+    return ", ".join(
+        f"{letter}={count}" for letter, count in counts.items()
+        if include_zero or count
+    ) or "none"
+
+
+def _rolling_text(rolling: dict[str, Any], window: int) -> str:
+    worst = rolling["worst_window"]
+    if not worst:
+        return "no full rolling window"
+    counts = {letter: value for letter, value in worst["counts"].items() if value}
+    return (
+        f"{rolling['max_count']}/{window} ({rolling['max_share']:.0%}), "
+        f"positions {worst['start_position_1_based']}–{worst['end_position_1_based']} "
+        f"({_fmt_counts(counts)})"
+    )
 
 
 def render_markdown(report: dict[str, Any], command: str = "python3 tools/simulate_answer_balance.py") -> str:
     inventory = report["inventory"]
     stored = report["stored_positions"]
     arms = report["arms"]
+    sensitivity = report["clean_start_sensitivity"]["3"]
     window = report["window"]
     allowed = math.floor(window * report["max_share"] + 1e-12)
+    sequence_rows = report["sequence_rows"]
+    published = [row for row in sequence_rows if row["phase"] == "historical baseline"]
+    ready = [row for row in sequence_rows if row["phase"] == "forward acceptance"]
+    eligible = report["immediate_eligible_rows"]
+
     lines = [
         "# Correct-answer letter balance simulation",
         "",
         f"Reproduce from the repository root with `{command}`.",
         "",
-        "## Dataset and sequence",
+        "## Inventory and replay order",
         "",
-        f"- **v3 episode files:** {inventory['v3_episode_count']} (stored choices: "
-        + "; ".join(f"{count} choice(s) × {n}" for count, n in inventory["stored_option_counts"].items()) + ").",
-        f"- **Status:** " + ", ".join(f"{status}={count}" for status, count in inventory["status_counts"].items()) + ".",
-        f"- **Ready backlog:** {inventory['ready_status_backlog_rows']} `status=ready` files; "
-        f"{inventory['daily_picker_eligible_ready_rows']} are currently eligible under `tools/daily_pick.py`'s ledger/pending filter. "
-        "These are a subset of the v3 files above, not additional episodes.",
-        f"- **Dispatch state:** {inventory['first_planned_unique_v3_episodes']} unique v3 files appear in `dispatch/daily.json`; "
-        f"`dispatch/pending.json` has {inventory['pending_queue_rows']} row(s).",
-        f"- **Additional backlog manifest:** {report['extra_backlog_rows']} row(s) supplied to this run.",
-        f"- **Order:** {report['sequence_policy']}.",
+        f"- **Unique v3 episodes:** {report['replay_episode_count']} total: "
+        f"{len(published)} published historical baseline + {len(ready)} ready forward acceptance rows.",
+        f"- **Stored choices:** " + "; ".join(
+            f"{count} choice(s) × {n}" for count, n in inventory["stored_option_counts"].items()
+        ) + ".",
+        f"- **Current ready eligibility:** {inventory['daily_picker_eligible_ready_rows']} of "
+        f"{inventory['ready_status_backlog_rows']} ready rows pass the ledger/pending filter; "
+        f"the pending queue contains {inventory['pending_queue_rows']} row(s). The eligible rows are a subset of the 65, not extra episodes.",
+        f"- **Order:** {report['sequence_policy']}",
+        "- Each v3 question ID appears once in the 77-row inventory. The 14 `config/calendar.json` prompts are excluded until they have episode IDs and option sets; no separate backlog manifest is used.",
         "",
-        "This checkout has no separate machine-readable episode backlog manifest beyond the ready episode files and dispatch queue. "
-        "`config/calendar.json` contains 14 event-angle prompts, but not episode IDs or option sets; it is not counted as an authored-episode backlog here and may overlap existing questions. "
-        "If a different, additional episode backlog was intended, pass it as an ordered JSON array of `{\"series\": \"...\", \"id\": \"...\"}` rows with `--extra-backlog`; the script rejects duplicate IDs.",
+        "### Published historical baseline",
         "",
-        "## Stored positions (unchanged repository data)",
+        "These are fixed observed positions, not counterfactually reassigned.",
         "",
-        f"- Distribution: **{_fmt_counts({k: v for k, v in stored['distribution'].items() if v})}** across {stored['episode_count']} episodes.",
+        "| Publish order | Publish timestamp (ledger) | Question ID | Stored letter |",
+        "|---:|---|---|:---:|",
     ]
-    raw_roll = stored["rolling"]
-    if raw_roll["worst_window"]:
-        worst = raw_roll["worst_window"]
+    for row in published:
         lines.append(
-            f"- Worst rolling-{window}: **{raw_roll['max_count']}/{window} "
-            f"({raw_roll['max_share']:.0%})**, window positions {worst['start_position_1_based']}–"
-            f"{worst['end_position_1_based']} ({_fmt_counts({k: v for k, v in worst['counts'].items() if v})}). "
-            f"The stored pre-contract positions {'pass' if raw_roll['passed'] else 'do not pass'} the {allowed}/{window} cap."
+            f"| {row['sequence_position']} | {row['publish_timestamp']} | `{row['question_id']}` | {row['stored_letter']} |"
         )
-    else:
-        lines.append(f"- Fewer than {window} stored rows; there is no full rolling window to evaluate.")
 
     lines.extend([
         "",
-        "## Counterfactual balanced replay",
+        "### Ready forward acceptance sequence",
         "",
-        "Each arm starts with an empty simulated history and replays the same stable question IDs in the order above. "
-        "The correct source answer is kept attached to its option through the deterministic SHA-256 shuffle. "
-        "No episode file is changed. The four-choice arm uses a simulation-only fourth distractor where needed; "
-        "it tests letter placement, not the quality or approval of that distractor.",
+        "The ordered rows below are the exact 65-episode picker-priority sequence. The `eligible now` rank is a filtered view of this list; it does not add or replay an episode a second time.",
         "",
-        f"A rolling-{window} window may contain at most **{allowed}** instances of any one letter "
-        f"({report['max_share']:.0%} cap). Every full window is checked.",
+        "| Picker position | Question ID | Ship by | Eligible now | Stored | Seeded 3-choice | Clean 3-choice | 4-choice |",
+        "|---:|---|---|---:|:---:|:---:|:---:|:---:|",
+    ])
+    for row in ready:
+        eligible_label = str(row["eligible_rank"]) if row["eligible_rank"] is not None else "—"
+        lines.append(
+            f"| {row['forward_position']} | `{row['question_id']}` | {row['ship_by']} | {eligible_label} | "
+            f"{row['stored_letter']} | {row['seeded_3_choice_letter']} | {row['clean_3_choice_letter']} | {row['4_choice_letter']} |"
+        )
+
+    lines.extend([
         "",
-        "| Arm | Correct-letter counts | Worst rolling window | Result |",
-        "|---|---|---:|---|",
+        "### Six currently eligible episodes (immediate picker window)",
+        "",
+        "This is the current ledger/pending-eligible subset, shown in picker priority. Each entry refers to its existing row above; the simulated letters are the same single-replay assignments, not a second run.",
+        "",
+        "| Eligible rank | Position in 65-row sequence | Ship by | Question ID | Stored | Seeded 3-choice | Clean 3-choice | 4-choice |",
+        "|---:|---:|---|---|:---:|:---:|:---:|:---:|",
+    ])
+    for row in eligible:
+        lines.append(
+            f"| {row['eligible_rank']} | {row['forward_position']} | {row['ship_by']} | `{row['question_id']}` | "
+            f"{row['stored_letter']} | {row['seeded_3_choice_letter']} | {row['clean_3_choice_letter']} | {row['4_choice_letter']} |"
+        )
+    if len(eligible) < window:
+        lines.append("")
+        lines.append(
+            f"The immediate subset has {len(eligible)} rows, fewer than a full rolling-{window} window; "
+            "the cap is evaluated across the full forward sequence, not on this subset alone."
+        )
+
+    lines.extend([
+        "",
+        "## Stored positions (unchanged repository data)",
+        "",
+        "| Portion | Episodes | Current correct-letter positions |",
+        "|---|---:|---|",
+        f"| Published historical baseline | {stored['historical_baseline']['episode_count']} | {_fmt_counts(stored['historical_baseline']['distribution'])} |",
+        f"| Ready forward inventory | {stored['ready_forward']['episode_count']} | {_fmt_counts(stored['ready_forward']['distribution'])} |",
+        f"| Combined unique inventory | {stored['episode_count']} | {_fmt_counts(stored['distribution'])} |",
+        "",
+        "## Rolling-window allocator and acceptance results",
+        "",
+        f"The allocator is `{BALANCE_ALGORITHM}`: for each option-count arm it selects the least-used correct letter in the most recent **{BALANCE_LOOKBACK}** valid same-count answers, with a question-ID SHA-256 tie-break. Older imbalance therefore decays instead of forcing a large catch-up run. The seeded primary uses the actual published history for matching option counts; the 4-choice arm starts clean because the historical baseline contains no four-choice episode.",
+        "",
+        f"Acceptance is checked on every full rolling-{window} window wholly within the 65-row forward sequence (cap **{allowed}/{window}**, {report['max_share']:.0%}). The fixed historical baseline is reported and seeds the allocator, but is not itself retested as a future acceptance window.",
+        "",
+        "| Primary arm | Matching published seed | Forward letter counts | Worst forward rolling window | Result |",
+        "|---|---:|---|---|---|",
     ])
     for key in ("3", "4"):
         arm = arms[key]
-        roll = arm["rolling"]
         lines.append(
-            f"| {key} choices | {_fmt_counts(arm['distribution'])} | "
-            f"{roll['max_count']}/{window} ({roll['max_share']:.0%}) | "
-            f"{'PASS' if arm['passed'] else 'FAIL'} |"
+            f"| {key} choices | {arm['initial_history_episode_count']} | "
+            f"{_fmt_counts(arm['distribution'], include_zero=True)} | "
+            f"{_rolling_text(arm['rolling'], window)} | {'PASS' if arm['passed'] else 'FAIL'} |"
         )
     lines.extend([
         "",
-        f"**Rolling windows checked:** {arms['3']['rolling']['window_count']} per arm; "
-        "the counterfactual replay meets the cap in both arms.",
+        f"**Full forward windows checked:** {arms['3']['rolling']['window_count']} per primary arm. "
+        f"The seeded 3-choice acceptance result is {'PASS' if arms['3']['passed'] else 'FAIL'}; "
+        f"the clean-start 4-choice result is {'PASS' if arms['4']['passed'] else 'FAIL'}.",
         "",
-        "### Exact replay sequences",
+        "### Clean-start sensitivity (3 choices only)",
         "",
-        f"- **3-choice:** `{arms['3']['letter_sequence']}`",
-        f"- **4-choice:** `{arms['4']['letter_sequence']}`",
+        f"With no historical letters seeded, the 3-choice forward distribution is **{_fmt_counts(sensitivity['distribution'], include_zero=True)}**; "
+        f"worst rolling window **{_rolling_text(sensitivity['rolling'], window)}** — "
+        f"{'PASS' if sensitivity['passed'] else 'FAIL'}. This is sensitivity only, not the primary acceptance result.",
         "",
-        "The stored distribution above is intentionally reported separately: this simulation proves the proposed allocator's "
-        "counterfactual output over this inventory, but it does not retroactively rebalance already-rendered or published episodes. "
-        "No live experiment, dispatch, or publishing action is performed by this tool.",
+        "### Exact forward answer-letter sequences",
+        "",
+        f"- **3-choice, historically seeded (primary):** `{arms['3']['letter_sequence']}`",
+        f"- **3-choice, clean-start sensitivity:** `{sensitivity['letter_sequence']}`",
+        f"- **4-choice, clean start (primary):** `{arms['4']['letter_sequence']}`",
+        "",
+        "The four-choice arm uses a simulation-only fourth distractor where needed; this tests answer-letter placement, not distractor quality. No episode file is changed.",
+        "",
+        "## Experiment-plan gate status",
+        "",
+        "The experiment remains **documentation only**. Four-choice browser layout QA is recorded as passing in `docs/FOUR_CHOICE_BROWSER_QA.md`. The seeded rolling-20 simulation must pass, and orchestrator approval is still required before activation. This simulator does not activate an experiment, dispatch content, or publish anything.",
         "",
     ])
     return "\n".join(lines)
@@ -421,7 +566,6 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=ROOT, help="repository root (default: this checkout)")
     parser.add_argument("--window", type=int, default=20, help="rolling window length (default: 20)")
     parser.add_argument("--max-share", type=float, default=0.4, help="maximum permitted letter share (default: 0.4)")
-    parser.add_argument("--extra-backlog", type=Path, help="ordered JSON list of additional {series, id} question identities")
     parser.add_argument("--report", type=Path, help="also write the Markdown report to this path")
     args = parser.parse_args()
 
@@ -430,12 +574,10 @@ def main() -> int:
         command_parts += ["--window", str(args.window)]
     if args.max_share != 0.4:
         command_parts += ["--max-share", str(args.max_share)]
-    if args.extra_backlog:
-        command_parts += ["--extra-backlog", str(args.extra_backlog)]
     command = " ".join(shlex.quote(part) for part in command_parts)
 
     try:
-        report = run_simulation(args.root.resolve(), args.window, args.max_share, args.extra_backlog)
+        report = run_simulation(args.root.resolve(), args.window, args.max_share)
         markdown = render_markdown(report, command)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         parser.error(str(exc))

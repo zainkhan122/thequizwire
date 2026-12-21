@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "reelkit"))
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT / "tools"))
 from quiz_contract import (  # noqa: E402
+    BALANCE_ALGORITHM,
+    BALANCE_LOOKBACK,
     LETTERS,
     balanced_target_index,
     build_answer_shuffle,
@@ -63,14 +65,75 @@ class AnswerOrderTests(unittest.TestCase):
             self.assertEqual(set(counts), set(LETTERS[:n]))
             self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
 
-    def test_repo_inventory_counterfactual_rolling20_cap(self):
+    def test_repo_inventory_uses_selected_order_and_seeded_rolling20_cap(self):
         report = run_simulation(ROOT)
-        self.assertGreaterEqual(report["inventory"]["v3_episode_count"], 20)
+        inventory = report["inventory"]
+        self.assertEqual(inventory["v3_episode_count"], 77)
+        self.assertEqual(inventory["published_count"], 12)
+        self.assertEqual(inventory["ready_status_backlog_rows"], 65)
+        self.assertEqual(inventory["daily_picker_eligible_ready_rows"], 6)
+        self.assertEqual(report["replay_episode_count"], 77)
+        self.assertEqual(len(report["ordered_question_ids"]), 77)
+        self.assertEqual(len(set(report["ordered_question_ids"])), 77)
+        rows = report["sequence_rows"]
+        self.assertEqual([row["phase"] for row in rows[:12]], ["historical baseline"] * 12)
+        self.assertEqual([row["phase"] for row in rows[12:]], ["forward acceptance"] * 65)
+        self.assertEqual(rows[0]["question_id"], "qw:geo-blitz:ep10-nile-basin-countries")
+        self.assertEqual(rows[11]["question_id"], "qw:sports-sprint:ep11-first-modern-olympics-athens")
+        self.assertEqual(rows[12]["question_id"], "qw:geo-blitz:ep18-newest-un-member")
+        self.assertEqual(rows[-1]["question_id"], "qw:wild-files:ep11-most-elephants-botswana")
+        self.assertEqual(report["historical_seed_by_option_count"]["3"]["distribution"],
+                         {"A": 1, "B": 10, "C": 1})
+        self.assertEqual(report["historical_seed_by_option_count"]["4"]["episode_count"], 0)
+
+        expected_eligible = [
+            "ep17-most-centenarians-japan",
+            "ep24-most-wild-rhinos-south-africa",
+            "ep35-largest-island-greenland",
+            "ep27-most-olympic-football-golds-hungary",
+            "ep22-deepest-diving-mammal-cuviers-beaked-whale",
+            "ep25-first-olympic-flame-amsterdam",
+        ]
+        self.assertEqual([row["question_id"].split(":")[-1]
+                          for row in report["immediate_eligible_rows"]], expected_eligible)
+
         for arm in report["arms"].values():
             self.assertTrue(arm["passed"], arm["rolling"])
-            self.assertEqual(arm["episode_count"], report["inventory"]["v3_episode_count"])
+            self.assertEqual(arm["episode_count"], 65)
+            self.assertEqual(arm["balance_algorithm"], BALANCE_ALGORITHM)
+            self.assertEqual(arm["balance_lookback"], BALANCE_LOOKBACK)
             self.assertLessEqual(arm["rolling"]["max_count"], 8)
-            self.assertEqual(arm["rolling"]["window_count"], arm["episode_count"] - 19)
+            self.assertEqual(arm["rolling"]["window_count"], 46)
+            for row in arm["rows"]:
+                self.assertLessEqual(sum(row["balance_counts_before"].values()), BALANCE_LOOKBACK)
+        self.assertEqual(report["arms"]["3"]["initial_history_episode_count"], 12)
+        self.assertEqual(report["arms"]["4"]["initial_history_episode_count"], 0)
+
+        clean_3 = report["clean_start_sensitivity"]["3"]
+        self.assertTrue(clean_3["passed"], clean_3["rolling"])
+        self.assertEqual(clean_3["episode_count"], 65)
+        self.assertEqual(clean_3["initial_history_episode_count"], 0)
+        self.assertLessEqual(clean_3["rolling"]["max_count"], 8)
+
+    def test_allocator_uses_only_the_recent_same_count_lookback(self):
+        qid = make_question_id("unit", "ep99-recent-history")
+        prior = ["A"] * 30 + ["B"] * 10 + ["C"] * 9
+        target, counts = balanced_target_index(qid, 3, prior)
+        self.assertEqual(counts, {"A": 0, "B": 10, "C": 9})
+        self.assertEqual(sum(counts.values()), BALANCE_LOOKBACK)
+        display, correct, record = build_answer_shuffle(
+            qid, ["Alpha", "Bravo", "Charlie"], 0,
+            target_index=target, balance_counts=counts,
+        )
+        self.assertEqual(LETTERS[correct], "A")
+        self.assertEqual(record["balance_algorithm"], BALANCE_ALGORITHM)
+        self.assertEqual(record["balance_window"], BALANCE_LOOKBACK)
+        self.assertEqual(validate_answer_shuffle({
+            "id": "ep99-recent-history", "series": "unit", "question_id": qid,
+            "format": "quiz-v3",
+            "quiz": {"options": display, "correct": correct, "option_count": 3,
+                     "option_shuffle": record},
+        }), [])
 
     def test_question_id_and_answer_order_are_deterministic(self):
         qid = make_question_id(" Geo-Blitz ", " EP99-Seeded-Fixture ")
@@ -187,6 +250,7 @@ class ScaffoldIntegrationTests(unittest.TestCase):
         (self.root / "series").mkdir()
         shutil.copy2(ROOT / "tools/new_episode.py", self.root / "tools/new_episode.py")
         shutil.copy2(ROOT / "reelkit/quiz_contract.py", self.root / "reelkit/quiz_contract.py")
+        shutil.copy2(ROOT / "reelkit/quiz_history.py", self.root / "reelkit/quiz_history.py")
         (self.root / "series/test-series").mkdir()
         registry = {
             "series": [{"slug": "test-series", "name": "Test Series", "next_number": 1,
@@ -293,6 +357,23 @@ class ScaffoldIntegrationTests(unittest.TestCase):
         self.assertIn("created ep01-fixture-0", result.stdout)
         created = json.loads((self.root / "series/test-series/ep01-fixture-0/episode.json").read_text())
         self.assertEqual(validate_answer_shuffle(created), [])
+
+    def test_scaffold_balances_against_only_the_recent_19(self):
+        for index in range(49):
+            episode_dir = self.root / "series/test-series" / f"ep00-history-{index:03d}"
+            episode_dir.mkdir()
+            correct = 0 if index < 30 else (1 if index < 40 else 2)
+            (episode_dir / "episode.json").write_text(json.dumps({"quiz": {
+                "options": ["Old A", "Old B", "Old C"], "correct": correct,
+            }}))
+
+        self._run_scaffold("Does the rolling window use recent answers?", ["Alpha", "Bravo", "Charlie"], 0)
+        created = json.loads((self.root / "series/test-series/ep01-fixture-0/episode.json").read_text())
+        order = created["quiz"]["option_shuffle"]
+        self.assertEqual(order["balance_counts_before"], {"A": 0, "B": 10, "C": 9})
+        self.assertEqual(order["target_letter"], "A")
+        self.assertEqual(order["balance_algorithm"], BALANCE_ALGORITHM)
+        self.assertEqual(order["balance_window"], BALANCE_LOOKBACK)
 
 
 if __name__ == "__main__":

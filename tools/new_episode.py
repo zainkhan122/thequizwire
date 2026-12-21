@@ -10,6 +10,7 @@ tools/new_episode.py — scaffold a v3 episode by default; use --option-count 4 
 
 What it does
   • picks the number: series.json `next_number` (bumps it in place so the feed numbering never collides)
+  • balances the correct letter against the latest 19 matching-choice answers in published-then-picker history order
   • creates series/<series>/ep<NN>-<slug>/ with every template file, then rewrites
       episode.json  id/series/number/title/difficulty/quiz/post (hashtags from channel + series)
       voice.json    the 7-scene skeleton with the question + option read-out already filled; story lines left as TODO
@@ -27,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reelkit"))
 from quiz_contract import LETTERS, balanced_target_index, build_answer_shuffle, make_question_id
+from quiz_history import ordered_episode_records
 
 ROOT = Path(__file__).resolve().parents[1]
 TPL = ROOT / "series/_template"
@@ -87,11 +89,8 @@ def main():
     q = a.question.strip(); source_opts = [o.strip() for o in a.options]
     question_id = make_question_id(a.series, eid)
     prior_letters = []
-    for _path in ROOT.glob("series/*/ep*/episode.json"):
-        try:
-            _old = json.loads(_path.read_text())
-        except (OSError, json.JSONDecodeError):
-            continue
+    for _entry in ordered_episode_records(ROOT):
+        _old = _entry["data"]
         if not isinstance(_old, dict) or not isinstance(_old.get("quiz"), dict):
             continue
         _old_q = _old["quiz"]

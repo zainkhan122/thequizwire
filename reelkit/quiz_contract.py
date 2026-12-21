@@ -13,6 +13,8 @@ from typing import Any
 
 LETTERS = "ABCD"
 SHUFFLE_ALGORITHM = "sha256-rank-v1"
+BALANCE_ALGORITHM = "rolling-least-used-v1"
+BALANCE_LOOKBACK = 19
 ID_PART_RE = re.compile(r"[a-z0-9][a-z0-9._-]*\Z")
 
 
@@ -76,17 +78,25 @@ def _target_from_counts(question_id: str, count: int, counts: dict[str, int]) ->
 
 
 def balanced_target_index(question_id: str, count: int, prior_letters: list[str]) -> tuple[int, dict[str, int]]:
-    """Choose a least-used correct letter; a question-ID hash breaks ties deterministically."""
+    """Choose the least-used letter in the recent same-count history.
+
+    Only the latest ``BALANCE_LOOKBACK`` valid answer letters participate. This
+    bounds correction after an imbalanced historical run, while the question-ID
+    hash keeps ties deterministic. Callers must provide ``prior_letters`` in the
+    intended replay order.
+    """
     if not isinstance(question_id, str) or not question_id.strip():
         raise ValueError("question_id is required for answer-letter allocation")
     if type(count) is not int or count not in (3, 4):
         raise ValueError("quiz option count must be 3 or 4")
     if not isinstance(prior_letters, (list, tuple)):
         raise ValueError("prior_letters must be a list or tuple")
-    counts = {letter: 0 for letter in LETTERS[:count]}
-    for letter in prior_letters:
-        if isinstance(letter, str) and letter in counts:
-            counts[letter] += 1
+    letters = LETTERS[:count]
+    recent = [letter for letter in prior_letters if isinstance(letter, str) and letter in letters]
+    recent = recent[-BALANCE_LOOKBACK:]
+    counts = {letter: 0 for letter in letters}
+    for letter in recent:
+        counts[letter] += 1
     return _target_from_counts(question_id, count, counts), counts
 
 
@@ -137,6 +147,8 @@ def build_answer_shuffle(question_id: str, source_options: list[str], source_cor
         "display_correct": display_correct,
         "display_correct_letter": LETTERS[display_correct],
         "target_letter": LETTERS[target_index] if target_index is not None else None,
+        "balance_algorithm": BALANCE_ALGORITHM if target_index is not None else None,
+        "balance_window": BALANCE_LOOKBACK if target_index is not None else None,
         "balance_counts_before": recorded_counts,
         "override_reason": reason,
     }
@@ -210,6 +222,16 @@ def validate_answer_shuffle(episode: dict[str, Any]) -> list[str]:
                 failures.append("target_letter does not follow the recorded least-used-letter allocation")
         except ValueError:
             failures.append("balanced option order requires non-negative balance_counts_before for every letter")
+        if "balance_algorithm" in record or "balance_window" in record:
+            if record.get("balance_algorithm") != BALANCE_ALGORITHM:
+                failures.append(f"quiz.option_shuffle.balance_algorithm must be {BALANCE_ALGORITHM}")
+            balance_window = record.get("balance_window")
+            if type(balance_window) is not int or balance_window != BALANCE_LOOKBACK:
+                failures.append(f"quiz.option_shuffle.balance_window must be {BALANCE_LOOKBACK}")
+            elif isinstance(balance_counts, dict):
+                recorded_count = sum(value for value in balance_counts.values() if type(value) is int)
+                if recorded_count > balance_window:
+                    failures.append("balance_counts_before exceeds the recorded rolling balance window")
 
     reason = record.get("override_reason")
     if order != expected and (not isinstance(reason, str) or len(reason.strip()) < 12):
