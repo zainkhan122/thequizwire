@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-tools/new_episode.py — scaffold an episode folder from series/_template_v2 (default, Plan v2) or series/_template (--v1).
+tools/new_episode.py — scaffold a v3 episode by default; use --option-count 4 for four choices,
+--v2 for the flat three-choice look, or --v1 for the legacy four-choice card.
 
   python3 tools/new_episode.py geo-blitz "Which is the longest river in Africa?" \
-      --options "Nile" "Congo" "Niger" "Zambezi" --correct 0 --difficulty EASY --slug longest-river-africa
-  python3 tools/new_episode.py body-brain "How many bones does an adult human have?" --options 206 212 198 220 --correct 0
+      --options "Nile" "Congo" "Niger" --correct 0 --difficulty EASY --slug longest-river-africa
+  python3 tools/new_episode.py body-brain "How many bones does an adult human have?" \
+      --options 206 212 198 220 --correct 0 --option-count 4
 
 What it does
   • picks the number: series.json `next_number` (bumps it in place so the feed numbering never collides)
@@ -23,12 +25,14 @@ It never touches an existing folder (refuses), never writes outside series/, nev
 import argparse, json, re, shutil, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reelkit"))
+from quiz_contract import LETTERS, balanced_target_index, build_answer_shuffle, make_question_id
+
 ROOT = Path(__file__).resolve().parents[1]
 TPL = ROOT / "series/_template"
 TPL2 = ROOT / "series/_template_v2"      # Plan v2 "Guess it → See it"
 TPL3 = ROOT / "series/_template_v3"      # v3 satellite quiz (default since 2026-10-15, docs/V3_LOOK.md)
 SERIES = ROOT / "series/series.json"
-LETTERS = "ABCD"
 
 
 def slugify(s):
@@ -44,7 +48,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("series", help="series slug from series/series.json (geo-blitz, body-brain, sports-sprint, wild-files, …)")
     ap.add_argument("question")
-    ap.add_argument("--options", nargs="+", required=True, metavar="OPT", help="3 options (v2, default) or 4 with --v1")
+    ap.add_argument("--options", nargs="+", required=True, metavar="OPT", help="3 options by default; use --option-count 4 for the v3 four-choice treatment")
+    ap.add_argument("--option-count", type=int, choices=[3, 4], default=None, help="v3 option count (default 3; --v1 remains fixed at 4 and --v2 at 3)")
     ap.add_argument("--v1", action="store_true", help="scaffold the old 4-option card format from series/_template")
     ap.add_argument("--v2", action="store_true", help="scaffold the flat v2 look (series/_template_v2) instead of v3")
     ap.add_argument("--keyword", help="v2: the word(s) of the question to colour in the hook (default: the capitalised word of the title)")
@@ -61,9 +66,11 @@ def main():
     S = load(SERIES); ser = next((s for s in S["series"] if s["slug"] == a.series), None)
     if not ser: sys.exit(f"new_episode: unknown series {a.series!r} — register it in series/series.json first")
     if not ser.get("active"): print(f"  ! {ser['name']} is registered but inactive (series.json active=false) — scaffolding anyway")
-    v2 = not a.v1; n_opt = 4 if a.v1 else 3
-    if len(a.options) != n_opt: sys.exit(f"new_episode: {'--v1 needs 4 options' if a.v1 else 'v2 needs exactly 3 options (use --v1 for the 4-option card)'}")
-    if not 0 <= a.correct < n_opt: sys.exit(f"new_episode: --correct must be 0..{n_opt - 1}")
+    v2 = not a.v1; n_opt = 4 if a.v1 else (a.option_count or 3)
+    if a.v2 and n_opt != 3: sys.exit("new_episode: the flat --v2 design is fixed at 3 options; use the v3 default for option-count experiments")
+    if a.v1 and a.option_count not in (None, 4): sys.exit("new_episode: --v1 is fixed at 4 options; --option-count 4 is optional")
+    if len(a.options) != n_opt: sys.exit(f"new_episode: expected exactly {n_opt} options, got {len(a.options)}")
+    if not 0 <= a.correct < n_opt: sys.exit(f"new_episode: --correct must be 0..{n_opt - 1} in the source --options order")
     num = a.number or ser["next_number"]
     slug = a.slug or slugify(a.question)
     ep = ROOT / "series" / a.series / f"ep{num:02d}-{slug}"
@@ -75,21 +82,57 @@ def main():
     eid = ep.name
     use_map = a.series == "geo-blitz" or a.map
 
-    # episode.json
+    # episode.json — the author marks the correct source option; seeded shuffle owns its final A/B/C/D position.
     E = load(ep / "episode.json")
-    q = a.question.strip(); opts = [o.strip() for o in a.options]
-    E.update({"id": eid, "series": a.series, "number": num, "title": q, "difficulty": a.difficulty, "seed": 1000 + num, "hook_type": a.hook})
+    q = a.question.strip(); source_opts = [o.strip() for o in a.options]
+    question_id = make_question_id(a.series, eid)
+    prior_letters = []
+    for _path in ROOT.glob("series/*/ep*/episode.json"):
+        try:
+            _old = json.loads(_path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(_old, dict) or not isinstance(_old.get("quiz"), dict):
+            continue
+        _old_q = _old["quiz"]
+        _old_options = _old_q.get("options", [])
+        if not isinstance(_old_options, list):
+            continue
+        _old_count = _old_q.get("option_count", len(_old_options))
+        _old_shuffle = _old_q.get("option_shuffle")
+        _old_shuffle = _old_shuffle if isinstance(_old_shuffle, dict) else {}
+        _letter = _old_shuffle.get("display_correct_letter")
+        if not isinstance(_letter, str) or _letter not in LETTERS[:n_opt]:
+            _old_correct = _old_q.get("correct")
+            _letter = LETTERS[_old_correct] if type(_old_correct) is int and 0 <= _old_correct < len(_old_options) else None
+        if (type(_old_count) is int and _old_count == n_opt and len(_old_options) == n_opt
+                and isinstance(_letter, str) and _letter in LETTERS[:n_opt]):
+            prior_letters.append(_letter)
+    target_index, balance_counts = balanced_target_index(question_id, n_opt, prior_letters)
+    try:
+        opts, correct, shuffle_record = build_answer_shuffle(question_id, source_opts, a.correct,
+                                                             target_index=target_index, balance_counts=balance_counts)
+    except ValueError as exc:
+        sys.exit(f"new_episode: {exc}")
+    # The templates carry demo icons; never transfer those onto unrelated author options.
+    source_meta = [{} for _ in source_opts]
+    option_meta = [source_meta[i] for i in shuffle_record["display_to_source"]]
+    E.update({"id": eid, "question_id": question_id, "series": a.series, "number": num, "title": q,
+              "difficulty": a.difficulty, "seed": 1000 + num, "hook_type": a.hook})
     if v2:
         kw = a.keyword or next((w for w in q.replace("?", "").split() if w.isupper() and len(w) > 2), None)
         E["format"] = "quiz-v2" if a.v2 else "quiz-v3"
-        E["quiz"] = {"question": q, "keyword": kw, "options": opts, "correct": a.correct, "beat": 1.5 if a.v2 else 3.0,
-                     **({} if a.v2 else {"option_meta": [{} for _ in opts], "banner": opts[a.correct][:16],
+        E["quiz"] = {"question": q, "keyword": kw, "options": opts, "correct": correct, "option_count": n_opt,
+                     "option_shuffle": shuffle_record, "beat": 1.5 if a.v2 else 3.0,
+                     **({} if a.v2 else {"option_meta": option_meta, "banner": opts[correct][:16],
+                                         "banner_sub": f"✓ {LETTERS[correct]} was right",
                                          "outro": {"headline": "DID YOU GET IT?", "url": "thequizwire.com"}}),
-                     "answer_line": opts[a.correct], "answer_sub": "TODO — one sourced number or place (≤ 40 chars)",
+                     "answer_line": opts[correct], "answer_sub": "TODO — one sourced number or place (≤ 40 chars)",
                      **({"tease": a.tease, "cta_line": "One map question a day · Subscribe" if use_map else "One question a day · Subscribe"} if a.v2 else {})}
     else:
-        E["quiz"] = {"question": q, "options": opts, "correct": a.correct, "countdown": S["defaults"]["countdown_seconds"],
-                     "answer_line": opts[a.correct], "answer_sub": "TODO — one sourced number or place (≤ 60 chars)"}
+        E["quiz"] = {"question": q, "options": opts, "correct": correct, "option_count": n_opt,
+                     "option_shuffle": shuffle_record, "countdown": S["defaults"]["countdown_seconds"],
+                     "answer_line": opts[correct], "answer_sub": "TODO — one sourced number or place (≤ 60 chars)"}
     E["credits"] = ["Natural Earth"] if use_map else []
     E["post"] = {"title": f"{q} {ser['name']} #{num}" if not v2 else q,
                  "description": (f"{q} Guess first — then see it.\n\nWhat was your first guess?\n\n{ser['name']} #{num}" if v2 else f"{q} Answer in 3… 2… 1.\n\n{S['channel']['description_tail']}"),
@@ -99,13 +142,15 @@ def main():
     # voice.json — question + read-out filled, story TODO
     V = load(ep / "voice.json")
     def first_word(t): return re.sub(r"[^a-z0-9'-]", "", t.split()[0].lower())
-    ans_word = first_word(opts[a.correct])
+    ans_word = first_word(opts[correct])
     if v2:
-        read = f"{opts[0]}, {opts[1]}, or {opts[2]}?"
+        read = (f"A, {opts[0]}. B, {opts[1]}. C, {opts[2]}. Or D, {opts[3]}." if n_opt == 4
+                else f"{opts[0]}, {opts[1]}, or {opts[2]}?")
+        option_cues = {LETTERS[i].lower(): first_word(opts[i]) for i in range(n_opt)}
         for l in V["lines"]:
             if l["id"] == "v01": l["text"] = q; l["cues"] = {"which": first_word(q)}
-            elif l["id"] == "v02": l["text"] = read; l["cues"] = {"a": first_word(opts[0]), "b": first_word(opts[1]), "c": first_word(opts[2])}
-            elif l["id"] == "v04": l["text"] = f"It's {opts[a.correct]}… TODO one sourced number."; l["cues"] = {"answer": ans_word, "number": "todo"}
+            elif l["id"] == "v02": l["text"] = read; l["cues"] = option_cues
+            elif l["id"] == "v04": l["text"] = f"It's {opts[correct]}… TODO one sourced number."; l["cues"] = {"answer": ans_word, "number": "todo"}
             elif l["id"] == "v05": l["text"] = "TODO see-it beat one (one claim, shown on the visual)."; l["cues"] = {"seven": "todo", "saudi": "see-it"}
             elif l["id"] == "v06": l["text"] = "TODO see-it beat two."; l["cues"] = {"bigger": "todo"}
             elif l["id"] == "v07": l["text"] = "TODO payoff — the number people repeat."; l["cues"] = {"three": "todo"}
@@ -116,8 +161,8 @@ def main():
         read = f"{LETTERS[0]}, {opts[0]}. {LETTERS[1]}, {opts[1]}. {LETTERS[2]}, {opts[2]}. Or {LETTERS[3]}, {opts[3]}."
         for l in V["lines"]:
             if l["id"] == "v01": l["text"] = f"TODO hook sentence. {q}"; l["cues"] = {"which": first_word(q)}
-            elif l["id"] == "v02": l["text"] = read
-            elif l["id"] == "v04": l["text"] = f"It's {LETTERS[a.correct]}… {opts[a.correct]}. TODO one sourced detail."; l["cues"] = {"answer": ans_word, "number": "todo"}
+            elif l["id"] == "v02": l["text"] = read; l["cues"] = {LETTERS[i].lower(): first_word(opts[i]) for i in range(4)}
+            elif l["id"] == "v04": l["text"] = f"It's {LETTERS[correct]}… {opts[correct]}. TODO one sourced detail."; l["cues"] = {"answer": ans_word, "number": "todo"}
             elif l["id"] == "v05": l["text"] = "TODO story sentence, every fact becomes a research.json claim."; l["cues"] = {"seven": "todo", "saudi": "story"}
             elif l["id"] == "v06": l["text"] = "TODO second story sentence, the one that makes the answer stick."; l["cues"] = {"bigger": "second"}
     V["episode"] = eid; V["title"] = q

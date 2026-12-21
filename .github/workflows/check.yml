@@ -35,12 +35,14 @@ jobs:
         run: python3 -m compileall -q reelkit engine tools tests
       - name: Shell parses
         run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
-      - name: Size guard
-        run: python3 tools/repo_guard.py
       - name: Map runtime unit tests (d3-geo projections, clipExtent, world-atlas ids)
         run: node tests/test_geo_runtime.mjs
+      - name: Quiz identity, answer-order, scaffold, and four-choice render tests
+        run: python3 tests/test_repo_controls.py
       - name: Self-test (template + disputed-border fixture through plan → geo → compose → static → quizlint → geolint → facts → provenance)
         run: python3 tests/selftest.py
+      - name: Size guard
+        run: python3 tools/repo_guard.py
       - name: Committed episodes — offline gates
         run: |
           set -e

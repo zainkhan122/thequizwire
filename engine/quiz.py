@@ -259,28 +259,30 @@ class Quiz:
         self.J(f"tl.to('#{hid}',{{autoAlpha:0,y:-40,scale:0.96,duration:{f(dur)},ease:'power2.in'}},{f(t)});")
 
     def pills(self, cid, options, correct, meta=None):
-        """Three option pills; meta[i] = {"flag": "nz"} | {"emoji": "1f3d4"} | {} (icon circle on the left of the label)."""
-        assert len(options) == 3 and 0 <= correct < 3, "v3 pills need exactly 3 options and a correct index"
-        self.cards[cid] = {"correct": correct, "options": options, "seconds": 1.5, "v2": True}
-        meta = meta or [{}] * 3
+        """Three-choice control or four-choice treatment; icons stay aligned with their shuffled option."""
+        n = len(options)
+        assert n in (3, 4) and 0 <= correct < n, "v3 pills need 3 or 4 options and a valid correct index"
+        self.cards[cid] = {"correct": correct, "options": list(options), "seconds": 1.5, "v2": True}
+        meta = meta or [{}] * n
         rows = []
         for i, o in enumerate(options):
-            m = meta[i] if i < len(meta) else {}
+            m = meta[i] if i < len(meta) and isinstance(meta[i], dict) else {}
             icon = (f'<span class="pflag" style="background-image:url(assets/geo/flags/{m["flag"].lower()}.svg)"></span>' if m.get("flag")
                     else f'<img class="pemo" src="assets/stickers/{m["emoji"]}.svg" alt="">' if m.get("emoji") else "")
-            # pill C's bottom (≈ 1240) dips 50 px into the caption band (1190+); words sit at y 1500 so they never touch — declare it
-            rows.append(f'<div class="pill tu" id="{cid}_o{i}"{DISTRACTOR if i != correct else ""}{ALLOW}{CAPZ}>'
+            cls = "pill pill4" if n == 4 else "pill"
+            rows.append(f'<div class="{cls} tu" id="{cid}_o{i}"{DISTRACTOR if i != correct else ""}{ALLOW}{CAPZ}>'
                         f'<span class="let" data-fc="skip"{ALLOW}{CAPZ}>{LETTERS[i]}</span>{icon}<span class="otext"{ALLOW}{CAPZ}>{esc(o)}</span></div>')
-        return (f'<div id="{cid}" class="pills" data-layout-allow-overlap="true">{"".join(rows)}</div>'
+        pills_cls = "pills pills4" if n == 4 else "pills"
+        return (f'<div id="{cid}" class="{pills_cls}" data-layout-allow-overlap="true">{"".join(rows)}</div>'
                 f'<div class="ring3" id="{cid}_ring" data-layout-allow-overlap="true"><svg width="200" height="200" viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"></circle>'
                 f'<circle class="fg" id="{cid}_arc" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"></circle></svg>'
                 + "".join(f'<div class="dg tu" id="{cid}_d{i}" data-tq-dwell="off" data-fc="skip"{ALLOW}{CAPZ}>{i}</div>' for i in range(5, 0, -1)) + '</div>'
-                f'<div class="tease3 tu" id="{cid}_tease" data-tq-dwell="off" data-fc="skip" data-layout-allow-overlap="true"{CAPZ}>GUESS BEFORE THE TIMER ENDS</div>')   # countdown lives in the band on purpose (ring 1275–1475, tease 1512)
+                f'<div class="tease3 tu" id="{cid}_tease" data-tq-dwell="off" data-fc="skip" data-layout-allow-overlap="true"{CAPZ}>GUESS BEFORE THE TIMER ENDS</div>')
 
     def pills_in(self, t, cid=None, gap=0.12):
         cid = cid or next(iter(self.cards))
         self.J(f"tl.set('#{cid}',{{autoAlpha:1}},{f(t)});")
-        for i in range(3):
+        for i in range(len(self.cards[cid]["options"])):
             self.J(f"tl.fromTo('#{cid}_o{i}',{{autoAlpha:0,x:-80,scale:0.9}},{{autoAlpha:1,x:0,scale:1,duration:0.38,ease:'back.out(1.4)',immediateRender:false}},{f(t + i * gap)});")
 
     def beat3(self, t0, cid=None, seconds=3.0):
@@ -294,7 +296,7 @@ class Quiz:
             d = nd - i; ts = t0 + i * step
             self.J(f"tl.fromTo('#{cid}_d{d}',{{autoAlpha:0,scale:1.6}},{{autoAlpha:1,scale:1,duration:0.22,ease:'back.out(2.5)',immediateRender:false}},{f(ts)});")
             self.J(f"tl.to('#{cid}_d{d}',{{autoAlpha:0,scale:0.5,duration:0.12,ease:'power2.in'}},{f(ts + step - 0.12)});")
-        for i in range(3):
+        for i in range(len(self.cards[cid]["options"])):
             self.J(f"tl.to('#{cid}_o{i}',{{scale:1.03,duration:{f(step / 2)},ease:'sine.inOut',yoyo:true,repeat:{2 * nd - 1}}},{f(t0)});")
         self.J(f"tl.to('#{cid}_ring',{{autoAlpha:0,scale:0.7,duration:0.2}},{f(t0 + n)});")
         self.J(f"tl.to('#{cid}_tease',{{autoAlpha:0,duration:0.2}},{f(t0 + n - 0.25)});")     # gone before the reveal caption lands
@@ -302,7 +304,7 @@ class Quiz:
 
     def reveal_pills(self, t, cid=None, correct=None):
         cid = cid or next(iter(self.cards)); c = self.cards[cid]["correct"] if correct is None else correct
-        for i in range(3):
+        for i in range(len(self.cards[cid]["options"])):
             if i == c:
                 self.J(f"tl.to('#{cid}_o{i}',{{backgroundColor:'#137A36',borderColor:'#ffffff',scale:1.06,duration:0.3,ease:'back.out(3)'}},{f(t)});")
                 self.J(f"tl.to('#{cid}_o{i} .let',{{backgroundColor:'#ffffff',color:'#137A36',duration:0.3}},{f(t)});")
@@ -311,7 +313,7 @@ class Quiz:
 
     def pills_out(self, t, cid=None, dur=0.35):
         cid = cid or next(iter(self.cards))
-        for i in range(3):
+        for i in range(len(self.cards[cid]["options"])):
             self.J(f"tl.to('#{cid}_o{i}',{{autoAlpha:0,x:90,duration:{f(dur)},ease:'power2.in'}},{f(t + i * 0.06)});")
         self.J(f"tl.set('#{cid}',{{autoAlpha:0}},{f(t + dur + 0.2)});")
 
@@ -535,6 +537,11 @@ CSS = f"""
 .v3 .pill{{position:absolute;left:0;width:940px;height:124px;display:flex;align-items:center;gap:26px;padding:0 34px 0 22px;background:rgba(10,16,28,.74);border:3px solid rgba(255,255,255,.4);border-radius:70px;
   box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff;font-family:'Oswald';font-weight:600;font-size:58px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;visibility:hidden;opacity:0;transform-origin:50% 50%}}
 .v3 .pill:nth-child(1){{top:0}} .v3 .pill:nth-child(2){{top:150px}} .v3 .pill:nth-child(3){{top:300px}}
+/* Four-choice treatment: four compact, lettered rows stop before the caption band at y=1190. */
+.v3 .pills.pills4{{height:400px}}
+.v3 .pills.pills4 .pill{{height:94px;border-radius:52px;font-size:46px}}
+.v3 .pills.pills4 .pill:nth-child(1){{top:0}} .v3 .pills.pills4 .pill:nth-child(2){{top:100px}} .v3 .pills.pills4 .pill:nth-child(3){{top:200px}} .v3 .pills.pills4 .pill:nth-child(4){{top:300px}}
+.v3 .pills.pills4 .pill .let{{flex:0 0 68px;width:68px;height:68px;line-height:68px;font-size:40px}}
 .v3 .pill .let{{flex:0 0 76px;width:76px;height:76px;line-height:76px;margin:0;text-align:center;border-radius:50%;background:#fff;color:#0B1620;font-family:'Anton';font-weight:400;font-size:46px;top:0}}
 .v3 .pill .pflag{{flex:0 0 88px;width:88px;height:88px;border-radius:50%;background-size:cover;background-position:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}}
 .v3 .pill .pemo{{flex:0 0 84px;width:84px;height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}}

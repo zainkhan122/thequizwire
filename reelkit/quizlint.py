@@ -4,7 +4,8 @@
     python3 reelkit/quizlint.py <ep> [--hf <hf_dir>] [--release] [--report out/quizlint.json]
 
 FAIL (exit 1)
-  Q1 quiz        4 options, valid `correct`, answer_line names the correct option, difficulty in the registry levels,
+  Q1 quiz        legacy v1: 4 options · v2: 3 · v3: 3 or 4; valid `correct`, answer_line names the correct option,
+                 stable question/answer-order contract when present, difficulty in the registry levels,
                  series registered (and active unless --allow-inactive)
   Q2 structure   voice.json roles in order hook → options → countdown → reveal → story(≥1) → cta; the countdown line is a
                  `silence` of ≥ 2 s; `reveal` beat not before the countdown ends; exactly one `countdown` beat
@@ -36,13 +37,15 @@ v2 (episode.json "format": "quiz-v2", docs/PLAN_V2.md §2) replaces Q1/Q2's card
   Q25 no-hint cover  the cover icon must not point at the answer (owner 2026-11-07): cover_emoji ≠ the correct option's emoji/flag, ≠ the flag of the answer country, and `cover_emoji_why` must be recorded (topic icon or neutral)
   Q18 copy      post.copy hand-written per channel (reelkit/postkit.py check): no answer/demonym/fact-number spoilers, no template sentences
   Q16 variety    v3: `variety` block in the pools (docs/VARIETY.md); ≥ 4/8 axes equal to the previous episode, 3-in-a-row opener/reveal/outro/hook stem, or the same emoji set → FAIL
-  Q13 length     exactly 3 options · total 22–40 s (FAIL) / 26–36 s (else WARN) · question ≤ 76 chars · option ≤ 26 chars ·
+  Q13 length     3-option control or 4-option v3 arm · total 22–40 s (FAIL) / 26–36 s (else WARN) · question ≤ 76 chars · option ≤ 26 chars ·
                  fact ≤ 80 chars (short plates under word-timed captions) · chips_out → fact_in hand-off ≥ 0.45 s
 """
 import os, argparse, json, re, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from quiz_contract import validate_answer_shuffle
 ORDER = ["hook", "options", "countdown", "reveal", "story", "cta"]
 MOTION_W = {"geo": 0.75, "globe": 1.0, "maptile": 1.0, "chart": 0.5, "plate": 0.25, "color": 0.0, "clip": 1.0}
 HOUSE_TAGS = {"#GKshorts", "#thequizwire", "#shorts"}
@@ -50,6 +53,60 @@ TIME_RE = re.compile(r"(end|s\w+?)(?:\.(end))?(?:@([\w-]+))?(?:([+-])([\d.]+))?"
 
 
 def norm(s): return re.sub(r"[^a-z0-9 ]", "", str(s).lower())
+
+
+def quiz_option_errors(E):
+    """Validate option cardinality, answer mapping, and the optional stable-order contract."""
+    failures = []
+    if not isinstance(E, dict) or not isinstance(E.get("quiz"), dict):
+        return ["Q1: quiz must be an object"]
+    q = E["quiz"]
+    options = q.get("options", [])
+    if not isinstance(options, list):
+        failures.append("Q1: quiz.options must be a list")
+        options = []
+
+    fmt = E.get("format")
+    if fmt == "quiz-v3":
+        raw_count = q.get("option_count", len(options))
+        if type(raw_count) is not int or raw_count not in (3, 4):
+            failures.append("Q1: v3 option_count must be the integer 3 or 4")
+            n_opt = len(options)
+        else:
+            n_opt = raw_count
+    elif fmt == "quiz-v2":
+        n_opt = 3
+        if "option_count" in q and (type(q["option_count"]) is not int or q["option_count"] != 3):
+            failures.append("Q1: quiz-v2 option_count must remain 3")
+    else:
+        n_opt = 4
+
+    if len(options) != n_opt:
+        label = "Q13" if fmt in ("quiz-v2", "quiz-v3") else "Q1"
+        failures.append(f"{label}: quiz needs exactly {n_opt} options")
+    correct = q.get("correct")
+    correct_limit = n_opt if n_opt in (3, 4) else len(options)
+    valid_correct = type(correct) is int and 0 <= correct < correct_limit
+    if not valid_correct:
+        failures.append(f"Q1: quiz.correct must be 0–{correct_limit - 1}")
+
+    if "question_id" in E or "option_shuffle" in q:
+        for failure in validate_answer_shuffle(E):
+            failures.append(f"Q1 answer-order contract: {failure}")
+
+    # This remains a Q1 invariant for contract-bearing episodes too; a correct index
+    # alone does not catch a stale answer_line after the source/display options shuffle.
+    if valid_correct and options:
+        co = norm(options[correct])
+        answer_line = norm(q.get("answer_line", ""))
+        key = [word for word in co.split() if word not in (
+            "the", "of", "a", "an", "peninsula", "river", "mountain", "ocean",
+            "sea", "desert", "lake", "island", "islands", "country",
+        )] or co.split()
+        if not any(word in answer_line for word in key):
+            failures.append(f"Q1: answer_line '{q.get('answer_line')}' does not name the correct option '{options[correct]}'")
+    return failures
+
 
 _SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 _TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -137,13 +194,8 @@ def main():
     series = next((s for s in reg["series"] if s["slug"] == E.get("series")), None)
     # ---- Q1
     q = E.get("quiz", {})
-    v2 = E.get("format") in ("quiz-v2", "quiz-v3"); n_opt = 3 if v2 else 4
-    if len(q.get("options", [])) != n_opt: F.append(f"{'Q13' if v2 else 'Q1'}: quiz needs exactly {n_opt} options")
-    if not isinstance(q.get("correct"), int) or not 0 <= q.get("correct", -1) < n_opt: F.append(f"Q1: quiz.correct must be 0–{n_opt - 1}")
-    else:
-        co = norm(q["options"][q["correct"]]); al = norm(q.get("answer_line", ""))
-        key = [w for w in co.split() if w not in ("the", "of", "a", "an", "peninsula", "river", "mountain", "ocean", "sea", "desert", "lake", "island", "islands", "country")] or co.split()
-        if not any(w in al for w in key): F.append(f"Q1: answer_line '{q.get('answer_line')}' does not name the correct option '{q['options'][q['correct']]}'")
+    v2 = E.get("format") in ("quiz-v2", "quiz-v3")
+    F.extend(quiz_option_errors(E))
     if E.get("difficulty") not in reg["defaults"]["difficulty_levels"]: F.append(f"Q1: difficulty '{E.get('difficulty')}' not in {reg['defaults']['difficulty_levels']}")
     if not series: F.append(f"Q1: series '{E.get('series')}' not in series/series.json")
     elif not series.get("active") and not a.allow_inactive: F.append(f"Q1: series '{series['slug']}' is registered but inactive")
