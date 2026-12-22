@@ -144,7 +144,16 @@
    "term": "{series}",
    "id": "{experiment_id}"
   },
-  "funnel_metrics": ["views", "impressions", "reach", "reactions", "comments", "shares", "reposts", "saves"],
+  "funnel_metrics": [
+   "views",
+   "impressions",
+   "reach",
+   "reactions",
+   "comments",
+   "shares",
+   "reposts",
+   "saves"
+  ],
   "note": "GA4-compatible UTMs are prepared in each ledger row but are not placed in captions, descriptions, or first comments. Current experiment reporting is platform-only; no website conversion events are collected."
  },
  "series": {
