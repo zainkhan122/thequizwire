@@ -13,7 +13,7 @@ channel's public face; a **native 16:9 composition** (the vertical Short is neve
 3. `longform.yml` (input `spec`) → `longform.py build --fetch` → release `longform-<slug>`: `<slug>.mp4` (intro 2.4 s → [bumper 1.4 s →
    question]×N → outro 6 s, one concat re-encode, crf 20), `<slug>.jpg` 1280×720 thumbnail, `chapters.txt`, `description.md`, `manifest.json`
    (sources + sha of every input). A missing wide render is a hard error — never fewer questions than the title promises.
-4. Upload is manual for now (title/description/chapters from the release). Measured: 2-question smoke ≈ 2 min on the free runner.
+4. Live compilation publishing is disabled. `longform-publish.yml` fails closed, and `reelkit/longform_publish.py` accepts only `--dry-run`; the separate build workflow still creates a Release asset. Measured: 2-question smoke ≈ 2 min on the free runner.
 
 ## Gotchas
 - Only episodes rendered after 2026-11-29 have wide masters; older published Shorts must be re-rendered (`cloud.py render --tag …`).

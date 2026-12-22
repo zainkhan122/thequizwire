@@ -39,6 +39,10 @@ jobs:
         run: node tests/test_geo_runtime.mjs
       - name: Quiz identity, answer-order, scaffold, and four-choice render tests
         run: python3 tests/test_repo_controls.py
+      - name: UTM templates and experiment-ledger rollups
+        run: python3 tests/test_experiment_tracking.py
+      - name: Long-form compilation live-publish safety
+        run: python3 tests/test_longform.py
       - name: Self-test (template + disputed-border fixture through plan → geo → compose → static → quizlint → geolint → facts → provenance)
         run: python3 tests/selftest.py
       - name: Size guard

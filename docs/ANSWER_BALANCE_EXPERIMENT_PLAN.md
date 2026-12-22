@@ -25,6 +25,10 @@ All gates must be satisfied before anyone activates the experiment:
 
 Until all three gates are satisfied, the experiment must remain inactive. In particular, the simulation result is evidence for this repository inventory and ordering only; it does not itself authorize a launch.
 
+## Measurement (prepared, inactive)
+
+`docs/EXPERIMENT_MEASUREMENT.md` defines the optional ledger assignment fields, GA4 UTM template, and platform-only arm rollups. The UTM URL is recorded as `not_placed`; it is not added to post copy. No episode assignment is present until activation is explicitly approved.
+
 ## Operational guardrails
 
 - Keep the control and treatment in the same time slot and preserve the same series rotation.

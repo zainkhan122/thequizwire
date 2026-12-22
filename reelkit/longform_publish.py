@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""reelkit/longform_publish.py — schedule a long-form compilation (reelkit/longform.py release) on YouTube and Buffer.
+"""reelkit/longform_publish.py — dry-run preview only; live compilation publishing is disabled.
 
     python3 reelkit/longform_publish.py <slug> --release <tag> --publish-at 2026-12-01T19:00 [--tz America/New_York]
                                         [--channels youtube,facebook,instagram] [--dry-run]
@@ -37,6 +37,10 @@ SOCIAL_MAX_BYTES = 90_000_000
 
 
 def log(*a): print(*a, flush=True)
+
+
+def require_dry_run(dry_run):
+    if not dry_run: raise SystemExit("longform_publish: live compilation publishing is disabled; only --dry-run is allowed")
 
 
 def gh_token(): return os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or sys.exit("longform_publish: GH_TOKEN missing")
@@ -212,6 +216,7 @@ def main():
     ap.add_argument("--tz", default="America/New_York"); ap.add_argument("--channels", default="youtube,facebook,instagram"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--work", default=os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
     a = ap.parse_args()
+    require_dry_run(a.dry_run)
     from zoneinfo import ZoneInfo
     when = datetime.fromisoformat(a.publish_at).replace(tzinfo=ZoneInfo(a.tz)).astimezone(timezone.utc)
     if when < datetime.now(timezone.utc) + timedelta(minutes=30): sys.exit("longform_publish: --publish-at must be ≥ 30 min ahead")

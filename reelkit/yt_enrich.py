@@ -28,6 +28,7 @@ existing title/description/category and only adds tags.
 import argparse, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+import experiment_tracking as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG_PATH = ROOT / "config/publishing.json"
@@ -563,7 +564,8 @@ def cmd_upload(a):
     link = f"https://youtu.be/{vid}"; print(f"   uploaded → {link} (private until publishAt)")
     row = {"episode": ep, "platform": "youtube", "post_id": f"yt:{vid}", "channel_id": c["buffer"]["channels"]["youtube"]["buffer_id"], "state": "scheduled",
            "media_url": a.media_url, "due_at": body["status"]["publishAt"], "created_at": now(), "recorded_at": now(), "title": y["title"], "account": "YT_OAUTH",
-           "provider": "youtube-direct", "yt_video_id": vid, "external_link": link, "yt_tags_at": now()}
+           "provider": "youtube-direct", "yt_video_id": vid, "external_link": link, "yt_tags_at": now(),
+           "measurement": ET.ledger_measurement(c, ep_dir, ep, "youtube", body["status"]["publishAt"])}
     out = []
     try:
         # 11-28: a thumbnails.set fired seconds after videos.insert returns 200 but YouTube drops it while the upload is still

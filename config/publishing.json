@@ -129,6 +129,24 @@
   "instagram_handle": "@thequizwire",
   "brand_hashtag": "#TheQuizWire"
  },
+ "measurement": {
+  "analytics": "GA4",
+  "scope": "social_only",
+  "primary_metric": "platform_views",
+  "landing_url": "https://thequizwire.com/",
+  "link_placement": "none",
+  "utm_template": {
+   "source": "{platform}",
+   "medium": "organic_social",
+   "campaign": "{experiment_id}",
+   "campaign_fallback": "thequizwire-organic",
+   "content": "{episode_slug}-{arm_or_variant}",
+   "term": "{series}",
+   "id": "{experiment_id}"
+  },
+  "funnel_metrics": ["views", "impressions", "reach", "reactions", "comments", "shares", "reposts", "saves"],
+  "note": "GA4-compatible UTMs are prepared in each ledger row but are not placed in captions, descriptions, or first comments. Current experiment reporting is platform-only; no website conversion events are collected."
+ },
  "series": {
   "geo-blitz": {
    "name": "Geo Blitz",

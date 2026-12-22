@@ -8,21 +8,23 @@ scheduling (which hours perform per channel). ONE source of truth:
   fallback         YouTube only, when Buffer has no metrics for a post yet (new key without insights scope, or the
                    network has not reported): the public watch page's view counter. Nothing else, no other keys.
 
-Snapshots are appended to dispatch/stats.json (3×/day from publish-sync + before every daily pick); the 24 h / 7 d /
-first-24 h deltas come from those snapshots, so the numbers become exact after the first day of runs. Output:
-dispatch/stats_summary.json (read by tools/slots.py and tools/signals.py) and dispatch/stats.md (human).
+Snapshots are appended to gzip-compressed JSON at dispatch/stats.json.gz (3×/day from publish-sync + before every daily pick);
+the 24 h / 7 d / first-24 h deltas come from those snapshots, so the numbers become exact after the first day of runs.
+Legacy dispatch/stats.json is read once during migration. Output: dispatch/stats_summary.json (read by tools/slots.py and tools/signals.py)
+and dispatch/stats.md (human).
 
   python3 tools/stats.py snapshot        # fetch counters, append snapshots, write summary + markdown
   python3 tools/stats.py report          # recompute from stored snapshots (no network)
 """
-import json, os, re, statistics, sys, urllib.request
+import gzip, json, os, re, statistics, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reelkit"))
-LEDGER = ROOT / "dispatch/ledger.json"; STORE = ROOT / "dispatch/stats.json"
+LEDGER = ROOT / "dispatch/ledger.json"; STORE = ROOT / "dispatch/stats.json.gz"
+LEGACY_STORE = ROOT / "dispatch/stats.json"
 SUMMARY = ROOT / "dispatch/stats_summary.json"; MD = ROOT / "dispatch/stats.md"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) thequizwire-stats/1.0"}
 NOW = datetime.now(timezone.utc)
@@ -49,7 +51,8 @@ def published_posts():
     for p in json.loads(LEDGER.read_text()).get("posts", []):
         if p.get("state") != "sent" or not p.get("post_id"): continue
         out.append({"post_id": p["post_id"], "platform": p.get("platform"), "video_id": yt_id(p.get("external_link")) if p.get("platform") == "youtube" else None,
-                    "episode": p["episode"], "series": series_of(p["episode"]), "sent_at": p.get("sent_at") or p.get("due_at")})
+                    "episode": p["episode"], "series": series_of(p["episode"]), "sent_at": p.get("sent_at") or p.get("due_at"),
+                    "measurement": p.get("measurement") or {}})
     return out
 
 
@@ -107,7 +110,19 @@ def score_of(m):
 
 
 def load_store():
-    return json.loads(STORE.read_text()) if STORE.exists() else {"version": 1, "snapshots": []}
+    if STORE.exists():
+        with gzip.open(STORE, "rt", encoding="utf-8") as f: return json.load(f)
+    if LEGACY_STORE.exists(): return json.loads(LEGACY_STORE.read_text())
+    return {"version": 1, "snapshots": []}
+
+
+def save_store(store):
+    """Persist the exact snapshot history in a deterministic gzip stream; migrate the old plain-JSON path after a successful write."""
+    payload = json.dumps(store, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    tmp = STORE.with_suffix(STORE.suffix + ".tmp")
+    tmp.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
+    tmp.replace(STORE)
+    if LEGACY_STORE.exists(): LEGACY_STORE.unlink()
 
 
 def value_at(snaps, when):
@@ -117,6 +132,46 @@ def value_at(snaps, when):
         t = datetime.fromisoformat(s["t"]); d = abs((t - when).total_seconds())
         if d <= 6 * 3600 and (best is None or d < best[0]): best = (d, s["score"])
     return best[1] if best else None
+
+
+def experiment_rollups(posts, stats_rows):
+    """Aggregate assigned experiments by arm × platform × primary metric; include assigned posts with no stats snapshot in n."""
+    by_post = {r["post_id"]: r for r in stats_rows}
+    groups = {}
+    for p in posts:
+        m = p.get("measurement") or {}
+        exp_id, arm = m.get("experiment_id"), m.get("experiment_arm")
+        if not exp_id or not arm: continue
+        bucket = groups.setdefault(exp_id, {}).setdefault(arm, {
+            "variant": m.get("experiment_variant"), "quiz_option_count": m.get("quiz_option_count"), "channels": {}})
+        ch = bucket["channels"].setdefault(p.get("platform") or "?", {"assigned_posts": 0, "stats": []})
+        ch["assigned_posts"] += 1
+        stat = by_post.get(p["post_id"])
+        if stat: ch["stats"].append(stat)
+    out = {}
+    for exp_id, arms in groups.items():
+        out[exp_id] = {"arms": {}}
+        for arm, data in arms.items():
+            arm_out = {"variant": data["variant"], "quiz_option_count": data["quiz_option_count"], "channels": {}}
+            for platform, ch in data["channels"].items():
+                rows = ch["stats"]
+                by_metric = {}
+                for r in rows: by_metric.setdefault(r.get("metric") or "unknown", []).append(r)
+                metrics = {}
+                for metric, rs in by_metric.items():
+                    metrics[metric] = {"posts_with_metrics": len(rs),
+                        "median_score": statistics.median(r["score"] for r in rs),
+                        "median_first24": statistics.median(r["first24"] for r in rs if r.get("first24") is not None) if any(r.get("first24") is not None for r in rs) else None,
+                        "median_d24": statistics.median(r["d24"] for r in rs if r.get("d24") is not None) if any(r.get("d24") is not None for r in rs) else None,
+                        "median_d7": statistics.median(r["d7"] for r in rs if r.get("d7") is not None) if any(r.get("d7") is not None for r in rs) else None}
+                def median_field(key):
+                    vals = [r[key] for r in rows if r.get(key) is not None]
+                    return statistics.median(vals) if vals else None
+                arm_out["channels"][platform] = {"assigned_posts": ch["assigned_posts"], "posts_with_metrics": len(rows),
+                    "metrics": metrics, "median_reactions": median_field("reactions"), "median_comments": median_field("comments"),
+                    "median_shares": median_field("shares"), "median_saves": median_field("saves")}
+            out[exp_id]["arms"][arm] = arm_out
+    return out
 
 
 def summarise(store, posts, notes=None):
@@ -167,7 +222,8 @@ def summarise(store, posts, notes=None):
     for r in rows:
         s_ = series_all.setdefault(r["series"], {"posts": 0, "d7": 0, "score": 0}); s_["posts"] += 1; s_["score"] += r["score"]; s_["d7"] += r["d7"] or 0
     return {"generated_at": NOW.isoformat(timespec="seconds"), "audience_tz": str(AUDIENCE_TZ), "posts": len(rows), "channels": channels,
-            "series": series_all, "top_24h": channels["youtube"]["top_24h"], "rows": rows}
+            "series": series_all, "top_24h": channels["youtube"]["top_24h"], "rows": rows,
+            "experiments": experiment_rollups(posts, rows)}
 
 
 def write_md(S):
@@ -183,6 +239,17 @@ def write_md(S):
         L.append("series (7 d): " + " · ".join(f"{k} +{v['d7']} ({v['posts']})" for k, v in sorted(C["series"].items(), key=lambda kv: -kv[1]["d7"])))
         L.append("hours (first-24 h by publish hour): " + (" · ".join(f"{int(h):02d}:00 n={v['n']} med {v['median_first24']}" for h, v in C["hour_table"].items()) or "none yet"))
         L.append(f"→ slots: {C['best_hours'] or f'not enough first-24 h data ({C['videos_with_first24']}/{MIN_VIDEOS_FOR_HOURS}) — researched defaults in use'}")
+    L += ["", "## Experiment rollups (platform metrics only; compare within the same platform and metric)"]
+    experiments = S.get("experiments") or {}
+    if not experiments: L.append("No experiment assignments recorded.")
+    for exp_id, exp in sorted(experiments.items()):
+        for arm, arm_data in sorted(exp["arms"].items()):
+            for platform, ch in sorted(arm_data["channels"].items()):
+                details = [f"{ch['assigned_posts']} assigned", f"{ch['posts_with_metrics']} with metrics"]
+                for metric, stats in sorted(ch["metrics"].items()):
+                    details.append(f"{metric}: median {stats['median_score']} · first-24 h {stats['median_first24']} · 24 h {stats['median_d24']} · 7 d {stats['median_d7']}")
+                details.append(f"median comments/reactions/shares {ch['median_comments']}/{ch['median_reactions']}/{ch['median_shares']}")
+                L.append(f"- `{exp_id}` / `{arm}` ({arm_data['variant'] or 'variant unspecified'}) / {platform}: " + "; ".join(details))
     # YouTube Data API worker (reelkit/yt_enrich.py): what is already enriched and today's quota — one line, so the daily summary surfaces it
     try:
         led = json.loads((ROOT / "dispatch/ledger.json").read_text()).get("posts", [])
@@ -219,7 +286,7 @@ def main():
             if p["post_id"] in pages and p["post_id"] in got:                       # replace the 0 Buffer reading just appended
                 store["snapshots"] = [sn for sn in store["snapshots"] if not (sn["t"] == t and sn["post_id"] == p["post_id"])]
             if p["post_id"] in pages: store["snapshots"].append({"t": t, "post_id": p["post_id"], "platform": "youtube", "score": pages[p["post_id"]]["views"], "metric": "views", "source": "youtube-page"})
-        STORE.write_text(json.dumps(store, indent=0) + "\n")
+        save_store(store)
         print(f"stats: {n_b} posts from Buffer Insights, {len(pages)}/{len(missing_yt)} YouTube page fallbacks, of {len(posts)} sent posts", file=sys.stderr)
         for ch, note in notes.items(): print(f"stats: {ch}: {note}", file=sys.stderr)
     S = summarise(store, posts, notes); SUMMARY.write_text(json.dumps(S, indent=1) + "\n"); write_md(S)

@@ -20,6 +20,7 @@ Design (docs/DISTRIBUTION.md):
     reconciles first and continues. Rate limits (HTTP 429 / RATE_LIMIT_EXCEEDED) honour Retry-After up to 60 s inline.
 """
 import argparse, json, os, re, sys, time, urllib.error, urllib.request
+import experiment_tracking as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -489,7 +490,8 @@ def _create_rows(c, L, P, clients, existing, lim, down, taken, jobs, live, no_ve
             if same:                                                                   # a lost response from an earlier run: adopt it
                 p = same[0]; print(f"   {platform:<10} found existing post {p['id']} ({p['status']}) with this media — adopting")
                 L["posts"].append({"episode": name, "platform": platform, "post_id": p["id"], "channel_id": payload["channelId"], "state": p["status"],
-                                   "media_url": media_url, "due_at": p.get("dueAt"), "created_at": p.get("createdAt"), "recorded_at": now(), "adopted": True, "account": acc})
+                                   "media_url": media_url, "due_at": p.get("dueAt"), "created_at": p.get("createdAt"), "recorded_at": now(), "adopted": True, "account": acc,
+                                   "measurement": ET.ledger_measurement(c, ep_dir, name, platform, p.get("dueAt") or payload.get("dueAt"))})
                 save_ledger(L); pending_drop(P, name, platform); skipped += 1; continue
             queued = sum(1 for p in existing if p["channelId"] == payload["channelId"] and p["status"] in ("scheduled", "sending"))
             queued += sum(1 for p in L["posts"] if p.get("channel_id") == payload["channelId"] and p.get("state") == "scheduled" and p.get("recorded_at", "") > (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat())
@@ -501,7 +503,8 @@ def _create_rows(c, L, P, clients, existing, lim, down, taken, jobs, live, no_ve
                 p = clients[acc].create(payload)
             except Ambiguous as e:
                 L["posts"].append({"episode": name, "platform": platform, "post_id": None, "channel_id": payload["channelId"], "state": "ambiguous",
-                                   "media_url": media_url, "recorded_at": now(), "error": str(e), "account": acc}); save_ledger(L); pending_save(P)
+                                   "media_url": media_url, "recorded_at": now(), "error": str(e), "account": acc,
+                                   "measurement": ET.ledger_measurement(c, ep_dir, name, platform, payload.get("dueAt"))}); save_ledger(L); pending_save(P)
                 sys.exit(f"buffer: {platform}: {e} — ledger marked ambiguous; rerun reconciles before creating again")
             except Deferred as e:
                 down[acc] = str(e)
@@ -510,10 +513,13 @@ def _create_rows(c, L, P, clients, existing, lim, down, taken, jobs, live, no_ve
             except Rejected as e:                                                      # nothing created; other channels go on; exit 1 at the end
                 print(f"   {platform:<10} REJECTED: {e}")
                 L["posts"].append({"episode": name, "platform": platform, "post_id": None, "channel_id": payload["channelId"], "state": "error",
-                                   "media_url": media_url, "recorded_at": now(), "error": str(e)[:300], "account": acc}); save_ledger(L); pending_drop(P, name, platform); failed += 1; continue
+                                   "media_url": media_url, "recorded_at": now(), "error": str(e)[:300], "account": acc,
+                                   "measurement": ET.ledger_measurement(c, ep_dir, name, platform, payload.get("dueAt"))}); save_ledger(L); pending_drop(P, name, platform); failed += 1; continue
             L["posts"].append({"episode": name, "platform": platform, "post_id": p["id"], "channel_id": payload["channelId"], "state": p["status"],
                                "media_url": media_url, "due_at": p.get("dueAt"), "created_at": p.get("createdAt"), "recorded_at": now(),
-                               "title": (kit or {}).get("youtube", {}).get("title") if platform == "youtube" else None, "account": acc, **({"retried": True} if retry else {})})
+                               "title": (kit or {}).get("youtube", {}).get("title") if platform == "youtube" else None, "account": acc,
+                               "measurement": ET.ledger_measurement(c, ep_dir, name, platform, p.get("dueAt") or payload.get("dueAt")),
+                               **({"retried": True} if retry else {})})
             save_ledger(L); pending_drop(P, name, platform); created += 1
             print(f"   {platform:<10} queued → post {p['id']} · status {p['status']} · due {p.get('dueAt') or 'next free slot'}")
         print(f"buffer: {name} · {'LIVE' if live else 'dry-run'} · created {created} · skipped {skipped} · rejected {failed} · deferred {deferred}")

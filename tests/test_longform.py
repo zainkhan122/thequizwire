@@ -36,3 +36,14 @@ def test_smoke_spec_is_valid():
     spec = json.loads((REPO / "longform/smoke-2q.json").read_text())
     for e in spec["episodes"]: assert (REPO / e / "episode.json").exists()
     assert set(Path(e).name for e in spec["episodes"]) <= set(spec["source"]["tags"])
+
+
+def test_longform_publisher_fails_closed_without_dry_run():
+    r = subprocess.run([sys.executable, "reelkit/longform_publish.py", "geo-blitz-vol-1", "--release", "longform-geo-blitz-vol-1",
+                        "--publish-at", "2099-01-01T19:00", "--tz", "UTC"], cwd=REPO, capture_output=True, text=True)
+    assert r.returncode != 0 and "live compilation publishing is disabled" in r.stderr
+
+
+if __name__ == "__main__":
+    test_longform_publisher_fails_closed_without_dry_run()
+    print("longform live-publish safety: passed")
