@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-23T13:54Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-23T16:42Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - sports-sprint: 31 posts · +1019 in 7 d · 11827 total
@@ -38,7 +38,7 @@ hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 180 units on 2026-12-22
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-23
 
 ## Every post
 
