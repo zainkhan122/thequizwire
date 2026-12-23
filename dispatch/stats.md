@@ -1,20 +1,20 @@
-# Channel stats — 2026-12-23T07:20Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-23T13:54Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- sports-sprint: 31 posts · +1017 in 7 d · 11825 total
-- geo-blitz: 44 posts · +33 in 7 d · 19188 total
-- wild-files: 29 posts · +29 in 7 d · 12470 total
-- body-brain: 22 posts · +9 in 7 d · 7665 total
+- sports-sprint: 31 posts · +1019 in 7 d · 11827 total
+- geo-blitz: 44 posts · +28 in 7 d · 19188 total
+- wild-files: 29 posts · +26 in 7 d · 12470 total
+- body-brain: 22 posts · +20 in 7 d · 7676 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
+- ep05-first-heart-transplant (body-brain): +11 · 1069 total
+- ep26-first-winter-olympics-chamonix-france (sports-sprint): +2 · 1017 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
-- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
-series (7 d): sports-sprint +1015 (14) · wild-files +19 (13) · geo-blitz +11 (21) · body-brain +4 (9) · geo-stories +0 (3)
+series (7 d): sports-sprint +1017 (14) · wild-files +16 (13) · body-brain +15 (9) · geo-blitz +11 (21) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
@@ -24,12 +24,12 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +1 · 2 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): geo-blitz +22 (23) · wild-files +10 (16) · body-brain +5 (13) · sports-sprint +2 (17) · geo-stories +0 (8)
+- ep13-southern-alps-new-zealand (geo-blitz): +0 · 15 total
+series (7 d): geo-blitz +17 (23) · wild-files +10 (16) · body-brain +5 (13) · sports-sprint +2 (17) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
@@ -44,13 +44,13 @@ No experiment assignments recorded.
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 1 | 2 | 1 | 0 | 0 |
+| ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
 | ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 10 | 0 | 10 | 10 | 0 | 1 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1015 | 0 | 1015 | 1013 | 19 | 0 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1017 | 2 | 1017 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 10 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
-| ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
+| ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 6 | 0 | 1 | 5 | 0 | 0 |
 | ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 0 | 0 | 1 | 0 | 0 |
 | ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 0 | 0 | 8 | 0 | 0 |
 | ep13-most-coffee-per-person-finland | threads | Sat 19:00 | views | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -140,7 +140,7 @@ No experiment assignments recorded.
 | ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 725 | 0 | 0 | 446 | 16 | 0 |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | 0 | 0 | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | 0 | 0 | None | 0 | 0 |
-| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1058 | 0 | 0 | None | 85 | 0 |
+| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1069 | 11 | 11 | None | 85 | 0 |
 | ep14-cricket-world-cup-wins | youtube | Sat 12:00 | views | 674 | 0 | 0 | None | 7 | 0 |
 | ep18-newest-un-member | threads | Fri 19:00 | views | 11 | 0 | 0 | None | 0 | 0 |
 | ep18-newest-un-member | youtube | Fri 12:00 | views | 852 | 0 | 9 | None | 50 | 1 |
@@ -164,9 +164,9 @@ No experiment assignments recorded.
 | ep09-galapagos-penguin-equator | threads | Sat 10:00 | views | 0 | 0 | 0 | None | 0 | 0 |
 | ep08-most-wild-tigers-india | threads | Sat 10:00 | views | 2 | 0 | 0 | None | 1 | 0 |
 | ep07-arctic-tern-migration | threads | Sat 09:00 | views | 1 | 0 | 0 | None | 0 | 0 |
-| ep09-galapagos-penguin-equator | youtube | Sat 09:00 | views | 1151 | 0 | 2 | None | 62 | 0 |
+| ep09-galapagos-penguin-equator | youtube | Sat 09:00 | views | 1151 | 0 | 0 | None | 62 | 0 |
 | ep10-grand-slam-on-grass-wimbledon | threads | Sat 09:00 | views | 0 | 0 | 0 | None | 0 | 0 |
-| ep08-most-wild-tigers-india | youtube | Sat 09:00 | views | 1099 | 0 | 1 | None | 86 | 0 |
+| ep08-most-wild-tigers-india | youtube | Sat 09:00 | views | 1099 | 0 | 0 | None | 86 | 0 |
 | ep07-arctic-tern-migration | youtube | Sat 09:00 | views | 1033 | 0 | 0 | None | 19 | 0 |
 | ep09-basketball-invented-springfield | threads | Fri 11:00 | views | 0 | 0 | 0 | None | 0 | 0 |
 | ep10-grand-slam-on-grass-wimbledon | youtube | Fri 11:00 | views | 1221 | 0 | 0 | None | 97 | 2 |
