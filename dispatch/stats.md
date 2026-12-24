@@ -1,7 +1,7 @@
-# Channel stats — 2026-12-24T07:29Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-24T13:58Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- sports-sprint: 31 posts · +1019 in 7 d · 11827 total
+- sports-sprint: 31 posts · +1020 in 7 d · 11828 total
 - geo-blitz: 44 posts · +28 in 7 d · 19188 total
 - wild-files: 29 posts · +26 in 7 d · 12470 total
 - body-brain: 22 posts · +20 in 7 d · 7676 total
@@ -9,12 +9,12 @@
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep05-first-heart-transplant (body-brain): +11 · 1069 total
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +2 · 1017 total
+- ep26-first-winter-olympics-chamonix-france (sports-sprint): +1 · 1018 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-series (7 d): sports-sprint +1017 (14) · wild-files +16 (13) · body-brain +15 (9) · geo-blitz +11 (21) · geo-stories +0 (3)
+- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
+series (7 d): sports-sprint +1018 (14) · wild-files +16 (13) · body-brain +15 (9) · geo-blitz +11 (21) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
@@ -46,7 +46,7 @@ No experiment assignments recorded.
 |---|---|---|---|---|---|---|---|---|---|
 | ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
 | ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 10 | 0 | 10 | 10 | 0 | 1 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1017 | 2 | 1017 | 1013 | 19 | 0 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1018 | 1 | 1018 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 10 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 5 | 5 | 0 | 0 |
@@ -140,7 +140,7 @@ No experiment assignments recorded.
 | ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 725 | 0 | 0 | 446 | 16 | 0 |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | 0 | 0 | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | 0 | 0 | None | 0 | 0 |
-| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1069 | 11 | 11 | None | 85 | 0 |
+| ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1069 | 0 | 11 | None | 85 | 0 |
 | ep14-cricket-world-cup-wins | youtube | Sat 12:00 | views | 674 | 0 | 0 | None | 7 | 0 |
 | ep18-newest-un-member | threads | Fri 19:00 | views | 11 | 0 | 0 | None | 0 | 0 |
 | ep18-newest-un-member | youtube | Fri 12:00 | views | 852 | 0 | 9 | None | 50 | 1 |
