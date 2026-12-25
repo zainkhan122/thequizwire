@@ -534,7 +534,7 @@ CSS = f"""
 .v3 .hook3 .w{{display:inline-block;will-change:transform,opacity}}
 .v3 .hook3{{position:absolute;left:60px;top:300px;width:900px;text-align:center;font-family:'Lilita';font-size:100px;line-height:1.04;text-transform:uppercase;color:#fff;
   -webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.6),0 0 22px rgba(0,0,0,.9),0 16px 32px rgba(0,0,0,.7);z-index:72;visibility:hidden;opacity:0}}
-.v3 .hook3.m{{font-size:86px}} .v3 .hook3.s{{font-size:74px}} .v3 .hook3.xs{{font-size:54px;top:250px}}
+.v3 .hook3.m{{font-size:86px}} .v3 .hook3.s{{font-size:74px}} .v3 .hook3.xs{{font-size:48px;top:230px}}
 .v3 .hook3 b{{color:var(--acc,#FFD400);font-weight:400}}
 .v3 .pills{{position:absolute;left:70px;top:790px;width:940px;height:450px;z-index:70;visibility:hidden;opacity:0}}
 .v3 .pill{{position:absolute;left:0;width:940px;height:124px;display:flex;align-items:center;gap:26px;padding:0 34px 0 22px;background:rgba(10,16,28,.74);border:3px solid rgba(255,255,255,.4);border-radius:70px;

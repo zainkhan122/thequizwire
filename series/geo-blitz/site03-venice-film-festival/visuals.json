@@ -594,12 +594,6 @@
    }
   },
   {
-   "at": "s06+0.5",
-   "do": "geo.highlight_out",
-   "stage": "stage_map",
-   "args": {}
-  },
-  {
    "at": "s04+0.1",
    "do": "geo.route_draw",
    "stage": "stage_map",
