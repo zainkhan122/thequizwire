@@ -572,7 +572,7 @@ CSS = f"""
 .v3 .sticker3{{position:absolute;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));transform:rotate(var(--rot,0deg));visibility:hidden;opacity:0}}
 .v3 .char3{{position:absolute;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));transform:rotate(var(--rot,0deg));visibility:hidden;opacity:0;overflow:visible}}
 .v3 .o-dim{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(6,14,30,.55) 0%,rgba(6,14,30,.86) 70%);z-index:60;visibility:hidden;opacity:0}}
-.v3 .outro3{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,12,22,.88);z-index:72;visibility:hidden;opacity:0}}
+.v3 .outro3{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,12,22,.97);z-index:72;visibility:hidden;opacity:0}}
 .v3 .o-logo{{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(255,212,0,.95),0 18px 40px rgba(0,0,0,.6);overflow:hidden;visibility:hidden;opacity:0}}
 .v3 .o-logo img{{width:100%;height:100%;display:block}}
 .v3 .o-name{{position:absolute;left:40px;top:800px;width:1000px;text-align:center;font-family:'Lilita';font-size:104px;line-height:1;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
@@ -581,7 +581,7 @@ CSS = f"""
 .v3 .o-btn{{position:absolute;top:1080px;width:420px;height:104px;border-radius:64px;display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Lilita';font-size:44px;line-height:1;color:#141414;border:5px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.35),0 18px 36px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
 .v3 .o-like{{left:100px;background:#ffffff}} .v3 .o-sub{{left:560px;background:#FFD400;border-color:#FFD400}}
 .v3 .o-btn .o-ico{{width:72px;height:72px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}}
-.v3 .o-btn .o-done{{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;visibility:hidden;opacity:0}}
+.v3 .o-btn .o-done{{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#141414;visibility:hidden;opacity:0}}
 .v3 .o-burst{{position:absolute;left:230px;top:1014px;width:160px;height:160px;border-radius:50%;border:10px solid var(--acc,#FFD400);box-shadow:0 0 30px rgba(255,212,0,.8);visibility:hidden;opacity:0;pointer-events:none}}
 .v3 .o-cursor{{position:absolute;left:270px;top:1060px;width:120px;height:120px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));visibility:hidden;opacity:0;z-index:5}}
 .v3 .o-soc{{position:absolute;top:1190px;width:128px;height:128px;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0}}
