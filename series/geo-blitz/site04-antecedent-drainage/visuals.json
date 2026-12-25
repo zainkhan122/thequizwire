@@ -28,31 +28,6 @@
    "text": "river older than range"
   },
   {
-   "id": "area",
-   "type": "compare",
-   "items": [
-    [
-     "Greenland",
-     2166,
-     "2,166,000"
-    ],
-    [
-     "Borneo",
-     748,
-     "748,000"
-    ],
-    [
-     "Madagascar",
-     587,
-     "587,000"
-    ]
-   ],
-   "y": 300,
-   "x": 60,
-   "w": 900,
-   "max_h": 520
-  },
-  {
    "id": "f3",
    "type": "fact",
    "kicker": "INDUS",
@@ -273,22 +248,6 @@
    }
   },
   {
-   "at": "s07@nuuk+0.2",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "nk"
-   }
-  },
-  {
-   "at": "s07.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "nk"
-   }
-  },
-  {
    "at": "s04+2.6",
    "do": "fact_in",
    "id": "f1",
@@ -320,15 +279,6 @@
      69.5
     ],
     "ease": "none"
-   }
-  },
-  {
-   "at": "s05@borneo-0.2",
-   "do": "chart.compare_in",
-   "id": "area",
-   "args": {
-    "dur": 0.9,
-    "stagger": 0.25
    }
   },
   {
@@ -380,11 +330,6 @@
     "dur": 0.7,
     "layer": "hl"
    }
-  },
-  {
-   "at": "s05.end",
-   "do": "chart.out",
-   "id": "area"
   },
   {
    "at": "s05.end",
@@ -560,14 +505,6 @@
    "id": "st_house"
   },
   {
-   "at": "s07.end",
-   "do": "geo.pin_out",
-   "stage": "stage_map",
-   "args": {
-    "pid": "nuuk"
-   }
-  },
-  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
@@ -587,19 +524,6 @@
      20
     ],
     "ease": "power1.inOut"
-   }
-  },
-  {
-   "at": "s04+1.7",
-   "do": "geo.scalebar_in",
-   "stage": "stage_map"
-  },
-  {
-   "at": "s07@nuuk",
-   "do": "geo.pin_in",
-   "stage": "stage_map",
-   "args": {
-    "pid": "nuuk"
    }
   },
   {

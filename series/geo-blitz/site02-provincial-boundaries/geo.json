@@ -35,92 +35,9 @@
      "color": "#FFD400"
     }
    ],
-   "pins": [
-    {
-     "id": "maw",
-     "lonlat": [
-      91.58,
-      25.3
-     ],
-     "label": "Mawsynram",
-     "side": "right"
-    }
-   ],
-   "labels": [
-    {
-     "id": "mon",
-     "lonlat": [
-      93.0,
-      24.2
-     ],
-     "text": "where the monsoon hits the hills",
-     "cls": "tag",
-     "in": "s06@hills+0.2",
-     "out": "s06.end"
-    }
-   ],
-   "disputed": [
-    {
-     "id": "ar",
-     "ne_name": "Arunachal Pradesh",
-     "name": "Arunachal Pradesh",
-     "controller": "India",
-     "claimants": [
-      "China"
-     ],
-     "note": "McMahon Line (1914) is the de facto boundary",
-     "as_of": "2026-11",
-     "source": "docs/border_registry.json#arunachal",
-     "label_at": [
-      94.5,
-      28.2
-     ],
-     "plate_cls": "small"
-    },
-    {
-     "id": "dokl",
-     "name": "Doklam",
-     "controller": "Bhutan (contested by China)",
-     "claimants": [
-      "China"
-     ],
-     "as_of": "2026-11",
-     "source": "docs/border_registry.json#doklam",
-     "geometry": {
-      "type": "Polygon",
-      "coordinates": [
-       [
-        [
-         88.9,
-         27.2
-        ],
-        [
-         89.15,
-         27.2
-        ],
-        [
-         89.15,
-         27.4
-        ],
-        [
-         88.9,
-         27.4
-        ],
-        [
-         88.9,
-         27.2
-        ]
-       ]
-      ]
-     },
-     "label_at": [
-      87.6,
-      26.6
-     ],
-     "plate_cls": "small",
-     "author_note": "no Natural Earth polygon — marker box on the plateau"
-    }
-   ],
+   "pins": [],
+   "labels": [],
+   "disputed": [],
    "sources": [
     "Natural Earth"
    ],

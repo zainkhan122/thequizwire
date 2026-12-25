@@ -28,17 +28,6 @@
    "text": "first Venice festival"
   },
   {
-   "id": "deep",
-   "type": "counter",
-   "start": 0,
-   "end": 220,
-   "y": 330,
-   "label": "metres deep · the deepest river known",
-   "fmt": "int",
-   "size": 170,
-   "suffix": " m"
-  },
-  {
    "id": "f4",
    "type": "fact",
    "kicker": "GOLDEN LION",
@@ -284,74 +273,6 @@
    }
   },
   {
-   "at": "s04+0.1",
-   "do": "geo.route_draw",
-   "stage": "stage_map",
-   "until": "s04@north",
-   "args": {
-    "rid": "line",
-    "layer": "eq"
-   }
-  },
-  {
-   "at": "s04@north-0.2",
-   "do": "geo.route_draw",
-   "stage": "stage_map",
-   "until": "s04.end",
-   "args": {
-    "rid": "main",
-    "layer": "congo"
-   }
-  },
-  {
-   "at": "s04+0.3",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "eqlab"
-   }
-  },
-  {
-   "at": "s05.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "eqlab"
-   }
-  },
-  {
-   "at": "s05@arc+0.1",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "x1"
-   }
-  },
-  {
-   "at": "s05.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "x1"
-   }
-  },
-  {
-   "at": "s05@arc+0.4",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "x2"
-   }
-  },
-  {
-   "at": "s05.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "x2"
-   }
-  },
-  {
    "at": "s04+2.6",
    "do": "fact_in",
    "id": "f1",
@@ -421,16 +342,6 @@
    "id": "eg_think"
   },
   {
-   "at": "s05@arc",
-   "do": "geo.route_draw",
-   "stage": "stage_map",
-   "until": "s05.end",
-   "args": {
-    "rid": "main",
-    "layer": "congo"
-   }
-  },
-  {
    "at": "s05@arc+0.2",
    "do": "sticker_in",
    "id": "st_arc"
@@ -472,12 +383,6 @@
     ],
     "ease": "none"
    }
-  },
-  {
-   "at": "s06@deepest-0.2",
-   "do": "chart.counter_run",
-   "id": "deep",
-   "until": "s06@places+0.6"
   },
   {
    "at": "s06@deepest",
@@ -543,22 +448,6 @@
    }
   },
   {
-   "at": "s07@capitals",
-   "do": "geo.pin_in",
-   "stage": "stage_map",
-   "args": {
-    "pid": "kin"
-   }
-  },
-  {
-   "at": "s07@capitals+0.3",
-   "do": "geo.pin_in",
-   "stage": "stage_map",
-   "args": {
-    "pid": "bzv"
-   }
-  },
-  {
    "at": "s07@across+0.1",
    "do": "fact_in",
    "id": "f4",
@@ -605,22 +494,6 @@
    "id": "cd_happy"
   },
   {
-   "at": "s07.end",
-   "do": "geo.pin_out",
-   "stage": "stage_map",
-   "args": {
-    "pid": "kin"
-   }
-  },
-  {
-   "at": "s07.end",
-   "do": "geo.pin_out",
-   "stage": "stage_map",
-   "args": {
-    "pid": "bzv"
-   }
-  },
-  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
@@ -641,11 +514,6 @@
     ],
     "ease": "power1.inOut"
    }
-  },
-  {
-   "at": "s04+1.7",
-   "do": "geo.scalebar_in",
-   "stage": "stage_map"
   },
   {
    "at": 0,
@@ -723,6 +591,42 @@
    "args": {
     "peak": 0.85,
     "out": 0.25
+   }
+  },
+  {
+   "at": "s06+0.5",
+   "do": "geo.highlight_out",
+   "stage": "stage_map",
+   "args": {}
+  },
+  {
+   "at": "s04+0.1",
+   "do": "geo.route_draw",
+   "stage": "stage_map",
+   "until": "s04@north",
+   "args": {
+    "rid": "line",
+    "layer": "eq"
+   }
+  },
+  {
+   "at": "s04@north-0.2",
+   "do": "geo.route_draw",
+   "stage": "stage_map",
+   "until": "s04.end",
+   "args": {
+    "rid": "main",
+    "layer": "congo"
+   }
+  },
+  {
+   "at": "s05@arc",
+   "do": "geo.route_draw",
+   "stage": "stage_map",
+   "until": "s05.end",
+   "args": {
+    "rid": "main",
+    "layer": "congo"
    }
   }
  ],

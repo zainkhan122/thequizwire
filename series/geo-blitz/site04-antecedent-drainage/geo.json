@@ -35,30 +35,8 @@
      "color": "#FFD400"
     }
    ],
-   "pins": [
-    {
-     "id": "nuuk",
-     "lonlat": [
-      -51.72,
-      64.18
-     ],
-     "label": "capital",
-     "side": "right"
-    }
-   ],
-   "labels": [
-    {
-     "id": "nk",
-     "lonlat": [
-      -51.7,
-      62.6
-     ],
-     "text": "Nuuk",
-     "cls": "tag",
-     "in": "s07@nuuk+0.2",
-     "out": "s07.end"
-    }
-   ],
+   "pins": [],
+   "labels": [],
    "disputed": [],
    "sources": [
     "Natural Earth"

@@ -28,47 +28,6 @@
    "text": "Kyoto Protocol adopted"
   },
   {
-   "id": "count",
-   "type": "bars",
-   "rows": [
-    [
-     "Nepal",
-     8,
-     "8 peaks"
-    ],
-    [
-     "Pakistan",
-     5,
-     "5 peaks"
-    ],
-    [
-     "China",
-     5,
-     "5 peaks"
-    ]
-   ],
-   "unit": "peaks above 8,000 m",
-   "y": 300,
-   "x": 60,
-   "w": 900
-  },
-  {
-   "id": "where",
-   "type": "split",
-   "left": {
-    "kicker": "SHARED",
-    "text": "on the China and India lines"
-   },
-   "right": {
-    "kicker": "ALL NEPAL",
-    "text": "Dhaulagiri, Manaslu, Annapurna"
-   },
-   "label_left": "BORDER",
-   "label_right": "INSIDE",
-   "y": 300,
-   "h": 560
-  },
-  {
    "id": "f4",
    "type": "fact",
    "kicker": "2005",
@@ -249,22 +208,6 @@
    }
   },
   {
-   "at": "s06@straddle+0.2",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "front"
-   }
-  },
-  {
-   "at": "s06.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "front"
-   }
-  },
-  {
    "at": "s04+3.2",
    "do": "geo.highlight_pulse",
    "stage": "stage_map",
@@ -334,11 +277,6 @@
   },
   {
    "at": "s05.end",
-   "do": "chart.out",
-   "id": "count"
-  },
-  {
-   "at": "s05.end",
    "do": "sticker_out",
    "id": "st_mtn"
   },
@@ -376,14 +314,6 @@
    }
   },
   {
-   "at": "s06@straddle-0.2",
-   "do": "chart.split_in",
-   "id": "where",
-   "args": {
-    "dur": 0.7
-   }
-  },
-  {
    "at": "s06@india",
    "do": "sticker_in",
    "id": "st_flag"
@@ -417,11 +347,6 @@
     "dur": 0.7,
     "layer": "hl"
    }
-  },
-  {
-   "at": "s06.end",
-   "do": "chart.out",
-   "id": "where"
   },
   {
    "at": "s06.end",
@@ -518,14 +443,6 @@
    "id": "np_happy"
   },
   {
-   "at": "s07.end",
-   "do": "geo.pin_out",
-   "stage": "stage_map",
-   "args": {
-    "pid": "ev"
-   }
-  },
-  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
@@ -545,19 +462,6 @@
      22
     ],
     "ease": "power1.inOut"
-   }
-  },
-  {
-   "at": "s04+1.7",
-   "do": "geo.scalebar_in",
-   "stage": "stage_map"
-  },
-  {
-   "at": "s07@everest",
-   "do": "geo.pin_in",
-   "stage": "stage_map",
-   "args": {
-    "pid": "ev"
    }
   },
   {
@@ -636,6 +540,27 @@
    "args": {
     "peak": 0.85,
     "out": 0.25
+   }
+  },
+  {
+   "at": "s06+0.5",
+   "do": "geo.highlight_out",
+   "stage": "stage_map",
+   "args": {
+    "fid": "524",
+    "layer": "hl"
+   }
+  },
+  {
+   "at": "s07+0.5",
+   "do": "geo.rise",
+   "stage": "stage_map",
+   "args": {
+    "fid": "524",
+    "eid": "st_mtn",
+    "layer": "hl",
+    "dur": 0.8,
+    "lift": 10
    }
   }
  ],

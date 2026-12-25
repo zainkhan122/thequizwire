@@ -28,31 +28,6 @@
    "text": "provincial consent required"
   },
   {
-   "id": "rain",
-   "type": "bars",
-   "rows": [
-    [
-     "Mawsynram",
-     11871,
-     "11,871 mm"
-    ],
-    [
-     "Manaus",
-     2300,
-     "2,300 mm"
-    ],
-    [
-     "London",
-     600,
-     "600 mm"
-    ]
-   ],
-   "unit": "rain in an average year",
-   "y": 300,
-   "x": 60,
-   "w": 900
-  },
-  {
    "id": "f4",
    "type": "fact",
    "kicker": "TWO-THIRDS",
@@ -242,22 +217,6 @@
    }
   },
   {
-   "at": "s06@hills+0.2",
-   "do": "geo.label_in",
-   "stage": "stage_map",
-   "args": {
-    "lid": "mon"
-   }
-  },
-  {
-   "at": "s06.end",
-   "do": "geo.label_out",
-   "stage": "stage_map",
-   "args": {
-    "lid": "mon"
-   }
-  },
-  {
    "at": "s04+2.6",
    "do": "fact_in",
    "id": "f1",
@@ -330,11 +289,6 @@
     "dur": 0.7,
     "layer": "hl"
    }
-  },
-  {
-   "at": "s05.end",
-   "do": "chart.out",
-   "id": "rain"
   },
   {
    "at": "s05.end",
@@ -509,14 +463,6 @@
    "id": "in_happy"
   },
   {
-   "at": "s07.end",
-   "do": "geo.pin_out",
-   "stage": "stage_map",
-   "args": {
-    "pid": "maw"
-   }
-  },
-  {
    "at": "s08",
    "do": "geo.clear",
    "stage": "stage_map",
@@ -536,19 +482,6 @@
      14
     ],
     "ease": "power1.inOut"
-   }
-  },
-  {
-   "at": "s04+1.7",
-   "do": "geo.scalebar_in",
-   "stage": "stage_map"
-  },
-  {
-   "at": "s06@hills",
-   "do": "geo.pin_in",
-   "stage": "stage_map",
-   "args": {
-    "pid": "maw"
    }
   },
   {

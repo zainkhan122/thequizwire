@@ -158,61 +158,8 @@
      "note": "schematic main stem from Kindu through the great bend to the mouth at Banana, for the draw-on and the boat"
     }
    ],
-   "pins": [
-    {
-     "id": "kin",
-     "lonlat": [
-      15.31,
-      -4.32
-     ],
-     "label": "Kinshasa",
-     "side": "right"
-    },
-    {
-     "id": "bzv",
-     "lonlat": [
-      15.24,
-      -4.26
-     ],
-     "label": "Brazzaville",
-     "side": "left"
-    }
-   ],
-   "labels": [
-    {
-     "id": "eqlab",
-     "lonlat": [
-      11.6,
-      0.0
-     ],
-     "text": "Equator",
-     "cls": "tag",
-     "in": "s04+0.3",
-     "out": "s05.end"
-    },
-    {
-     "id": "x1",
-     "lonlat": [
-      26.0,
-      0.9
-     ],
-     "text": "1st crossing",
-     "cls": "tag",
-     "in": "s05@arc+0.1",
-     "out": "s05.end"
-    },
-    {
-     "id": "x2",
-     "lonlat": [
-      18.6,
-      -0.9
-     ],
-     "text": "2nd crossing",
-     "cls": "tag",
-     "in": "s05@arc+0.4",
-     "out": "s05.end"
-    }
-   ],
+   "pins": [],
+   "labels": [],
    "disputed": [],
    "sources": [
     "Natural Earth"
