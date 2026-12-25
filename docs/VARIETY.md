@@ -61,3 +61,6 @@ Openers and reveals listed in `reelkit/quizlint.py` are only those `tools/author
 - Outro: score prompt + next-episode tease first; Like/Subscribe secondary.
 - Music: bed under voice (≥15dB gap), soft cutoff, fade in/out; pleasant, not a loop headache.
 - Wide/long: 70px safe margin, banner wraps, no empty transition frames.
+
+## Metadata pack (always)
+Every Short and long video ships the full metadata pack — title, description, tags, thumbnail text, pinned score comment, first comment, UTM site link. See `docs/VIDEO_METADATA_SYSTEM.md`; gate `reelkit/metadata.py check`. Vary pinned-comment wording like other surfaces.
