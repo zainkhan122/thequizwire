@@ -31,7 +31,7 @@ class Charts:
     def bars(self, bid, rows, y=440, x=60, w=900, unit="", max_value=None, bar_h=74, gap=26):
         mx = max_value or max(r[1] for r in rows)
         self.items[bid] = {"rows": rows, "max": mx}
-        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000)
+        y=max(y,380); x=max(40,min(x,140)); w=min(w,1000)
         out = [f'<div id="{bid}" class="chart bars" style="left:{x}px;top:{y}px;width:{w}px;height:{len(rows) * (bar_h + gap + 40) - gap}px">']
         for i, (label, val, disp) in enumerate(rows):
             top = i * (bar_h + gap + 40)
@@ -103,7 +103,7 @@ class Charts:
         mx = max(v for _, v, _ in items)
         n = len(items); col = w / n
         self.items[sid] = {"items": items}
-        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000); max_h=min(max_h,560)
+        y=max(y,380); x=max(40,min(x,140)); w=min(w,1000); max_h=min(max_h,460)
         out = [f'<div id="{sid}" class="chart compare" style="left:{x}px;top:{y}px;width:{w}px;height:{max_h + 120}px">']
         for i, (label, val, disp) in enumerate(items):
             h = max(12, max_h * val / mx); cx = i * col
