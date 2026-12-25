@@ -1,0 +1,138 @@
+{
+ "id": "site03-venice-film-festival",
+ "format": "quiz-v3",
+ "series": "geo-blitz",
+ "number": 38,
+ "title": "Which city hosts the world's oldest international film festival, established in 1932 to promote cinema as a global art form?",
+ "difficulty": "MEDIUM",
+ "seed": 9038,
+ "quiz": {
+  "question": "Which city hosts the world's oldest international film festival, established in 1932 to promote cinema as a global art form?",
+  "keyword": "OLDEST",
+  "options": [
+   "Cannes",
+   "Berlin",
+   "Venice",
+   "Moscow"
+  ],
+  "correct": 2,
+  "beat": 3.0,
+  "answer_line": "Venice",
+  "answer_sub": "first held in 1932 on the Lido",
+  "option_meta": [
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   }
+  ],
+  "banner": "Venice",
+  "banner_sub": "✓  C was right · first held in 1932 on the Lido",
+  "outro": {
+   "headline": "CHALLENGE A FRIEND",
+   "url": "thequizwire.com"
+  }
+ },
+ "hook_type": "question-first",
+ "promise": {
+  "min_motion": 0.7
+ },
+ "credits": [
+  "Natural Earth"
+ ],
+ "post": {
+  "title": "Which river crosses the Equator TWICE? 🧭",
+  "premise": "One river crosses the Equator north, then south again",
+  "bait": "Amazon, Nile or Congo — which did you pick? 👇",
+  "keywords": [
+   "river that crosses the equator twice",
+   "which river crosses the equator twice",
+   "equator facts",
+   "deepest river in the world",
+   "africa rivers",
+   "geography quiz",
+   "map quiz",
+   "world map facts"
+  ],
+  "description": "One river crosses the Equator north, then south again. Amazon, Nile or Congo — which did you pick? 👇\n\nSources: Encyclopaedia Britannica; NASA Earth Observatory; US Geological Survey.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #34",
+  "hashtags": [
+   "#GeographyQuiz",
+   "#MapQuiz",
+   "#thequizwire"
+  ],
+  "tags": [
+   "GeographyQuiz",
+   "Rivers"
+  ],
+  "cover_emoji": "🧭",
+  "cover_emoji_why": "a compass states the subject (a line of latitude, a direction) and belongs to none of the three rivers",
+  "copy": {
+   "spoilers": [
+    "venice"
+   ],
+   "youtube": {
+    "title": "Oldest Film Festival? 🧠 Exam MCQ",
+    "description": "oldest film festival — Which city hosts the world's oldest international film festival?",
+    "tags": [
+     "#filmfestival",
+     "#examquiz",
+     "#mcq",
+     "#gk",
+     "#thequizwire"
+    ]
+   },
+   "instagram": {
+    "caption": "Comment A B C or D for the cinema question.",
+    "tags": [
+     "#filmfestival",
+     "#mcq",
+     "#exam",
+     "#quiz",
+     "#gk"
+    ]
+   },
+   "facebook": {
+    "text": "Tell us your letter for this festival question. Which city hosts the world's oldest international film festival?",
+    "tags": [
+     "#filmfestival",
+     "#mcq"
+    ]
+   },
+   "twitter": {
+    "text": "One film festival is older than colour television. Which city has hosted it since the early thirties?",
+    "tags": [
+     "#filmfestival",
+     "#mcq"
+    ]
+   },
+   "threads": {
+    "text": "One film festival is older than colour television. Which city has hosted it since the early thirties? Which city hosts the world's oldest international film festival?",
+    "tags": [
+     "#exam03"
+    ]
+   }
+  }
+ },
+ "variety": {
+  "question": "how-many",
+  "hook": "question-first",
+  "opener": "wide-drift",
+  "reveal": "route-draw",
+  "beats": [
+   "counter",
+   "pin",
+   "label"
+  ],
+  "cast": "emoji-set:exam",
+  "music": "none-sfx-only"
+ },
+ "status": "draft-test",
+ "site_long": true
+}

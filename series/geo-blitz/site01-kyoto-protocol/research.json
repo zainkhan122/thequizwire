@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "episode": "site01-kyoto-protocol",
+ "topic": "Site MCQ post 20160 from thequizwire.com. Correct answer: Kyoto Protocol. adopted in 1997, in force from 2005.",
+ "researched": "2026-11-18",
+ "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
+ "myths": [
+  {
+   "myth": "The highest mountains are spread evenly along the Himalaya, so no single country has many.",
+   "reality": "Nepal alone holds or shares eight of the fourteen eight-thousanders; Pakistan and China have five each, India one (shared).",
+   "sources": [
+    "brit_himalaya",
+    "wiki_8000",
+    "ntb_peaks"
+   ]
+  }
+ ],
+ "guardrails": [
+  {
+   "never": "arabian gulf|persian gulf",
+   "why": "Contested name — say 'the Gulf' or use both names (docs/BORDER_POLICY.md)."
+  },
+  {
+   "never": "\\bowns?\\b.*(kashmir|crimea|taiwan|golan|western sahara)",
+   "why": "Sovereignty language on disputed areas is banned; say administers / claims."
+  }
+ ],
+ "screen_exempt": [
+  "^GEO BLITZ",
+  "^SPORTS SPRINT",
+  "^BODY & BRAIN",
+  "^WILD FILES",
+  "^#\\d+$",
+  "^(EASY|MEDIUM|HARD)$",
+  "^THE ?QUIZ ?WIRE",
+  "km at \\d+°$",
+  "^Map data:",
+  "Voice: AI",
+  "^TOO EASY\\?$",
+  "^thequizwire\\.com$",
+  "^GUESS BEFORE",
+  "^A was right|^B was right|^C was right"
+ ],
+ "landscape": {
+  "our_gap": "Eight-thousander clips list the peaks by height; nobody counts them by country on a map, splits border giants from inland giants, and pins the one both countries measured together as a quiz.",
+  "existing": [
+   {
+    "url": "https://www.youtube.com/results?search_query=14+eight+thousanders",
+    "title": "Search: the 14 eight-thousanders",
+    "angle": "ranked lists",
+    "misses": "no country count"
+   },
+   {
+    "url": "https://www.youtube.com/results?search_query=highest+mountains+in+nepal",
+    "title": "Search: highest mountains in Nepal",
+    "angle": "trekking vlogs",
+    "misses": "no quiz"
+   },
+   {
+    "url": "https://www.youtube.com/results?search_query=how+tall+is+everest",
+    "title": "Search: how tall is Everest",
+    "angle": "explainers",
+    "misses": "single peak"
+   }
+  ]
+ },
+ "sources": {
+  "ntb_peaks": {
+   "type": "primary",
+   "publisher": "Nepal Department of Tourism (Government of Nepal)",
+   "title": "Mountaineering in Nepal — peaks above 8,000 m",
+   "url": "https://www.tourismdepartment.gov.np/",
+   "date": "2026-11-17",
+   "notes": "eight of the fourteen 8,000 m peaks are in Nepal: Everest, Kangchenjunga, Lhotse, Makalu, Cho Oyu, Dhaulagiri, Manaslu, Annapurna"
+  },
+  "dos_everest": {
+   "type": "primary",
+   "publisher": "Survey Department, Government of Nepal",
+   "title": "Height of Sagarmatha (Mount Everest) — joint announcement with China, 8 December 2020",
+   "url": "https://dos.gov.np/",
+   "date": "2026-11-17",
+   "notes": "Everest officially 8,848.86 m, measured by Nepal's survey and agreed with China"
+  },
+  "brit_himalaya": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "Himalayas — Physical features",
+   "url": "https://www.britannica.com/place/Himalayas",
+   "date": "2026-11-17",
+   "notes": "the Nepal Himalaya holds most of the world's peaks above 8,000 m, including Everest, Kangchenjunga, Lhotse, Makalu, Cho Oyu, Dhaulagiri, Manaslu and Annapurna"
+  },
+  "brit_everest": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "Mount Everest",
+   "url": "https://www.britannica.com/place/Mount-Everest",
+   "date": "2026-11-17",
+   "notes": "on the crest of the Great Himalayas on the Nepal–Tibet (China) border; 8,849 m per the 2020 Nepal–China survey"
+  },
+  "brit_k2": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "K2",
+   "url": "https://www.britannica.com/place/K2",
+   "date": "2026-11-17",
+   "notes": "second-highest peak, in the Karakoram on the Pakistan–China frontier; Pakistan's eight-thousanders include Nanga Parbat, Gasherbrum I and II, Broad Peak"
+  },
+  "wiki_8000": {
+   "type": "reference",
+   "publisher": "Wikipedia",
+   "title": "Eight-thousander",
+   "url": "https://en.wikipedia.org/wiki/Eight-thousander",
+   "date": "2026-11-17",
+   "notes": "14 peaks; by country Nepal 8, China 5, Pakistan 5, India 1 (all shared ones counted for each country); Shishapangma entirely in China"
+  },
+  "wiki_lukla": {
+   "type": "reference",
+   "publisher": "Wikipedia",
+   "title": "Tenzing–Hillary Airport",
+   "url": "https://en.wikipedia.org/wiki/Tenzing%E2%80%93Hillary_Airport",
+   "date": "2026-11-17",
+   "notes": "Lukla airstrip is the usual start of the trek to Everest Base Camp on the Nepali side"
+  },
+  "bbc_everest": {
+   "type": "reference",
+   "publisher": "BBC News",
+   "title": "Mt Everest grows by nearly a metre to new height",
+   "url": "https://www.bbc.com/news/world-asia-55218443",
+   "date": "2026-11-17",
+   "notes": "Nepal and China jointly announced 8,848.86 m on 8 December 2020"
+  }
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "weight": "core",
+   "text": "Site MCQ post 20160 from thequizwire.com. Correct answer: Kyoto Protocol. adopted in 1997, in force from 2005.",
+   "sources": [
+    "ntb_peaks",
+    "dos_everest"
+   ],
+   "vo": [
+    "which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+    "paris agreement, montreal protocol, basel convention, or kyoto protocol?",
+    "kyoto protocol. adopted in 1997, it set binding emission targets for developed nations",
+    "the paris agreement came later, in 2015, and works through national pledges rather than imposed targets",
+    "montreal protects the ozone layer, while basel controls hazardous waste moving across borders between countries",
+    "kyoto was the first climate treaty with legally binding cuts, covering the period from 2008 to 2012",
+    "how many did you get? follow for tomorrow"
+   ],
+   "screen": [
+    "Kyoto Protocol",
+    "1997",
+    "2005",
+    "37",
+    "Kyoto Protocol adopted",
+    "the treaty entered into force",
+    "developed nations with binding targets"
+   ]
+  }
+ ]
+}

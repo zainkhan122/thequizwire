@@ -1,0 +1,138 @@
+{
+ "id": "site04-antecedent-drainage",
+ "format": "quiz-v3",
+ "series": "geo-blitz",
+ "number": 39,
+ "title": "A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+ "difficulty": "MEDIUM",
+ "seed": 9039,
+ "quiz": {
+  "question": "A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+  "keyword": "DEEP GORGE",
+  "options": [
+   "Dendritic",
+   "Antecedent",
+   "Superimposed",
+   "Trellis"
+  ],
+  "correct": 1,
+  "beat": 3.0,
+  "answer_line": "Antecedent",
+  "answer_sub": "the river is older than the mountains",
+  "option_meta": [
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   }
+  ],
+  "banner": "Antecedent",
+  "banner_sub": "✓  B was right · the river is older than the mountains",
+  "outro": {
+   "headline": "CHALLENGE A FRIEND",
+   "url": "thequizwire.com"
+  }
+ },
+ "hook_type": "question-first",
+ "promise": {
+  "min_motion": 0.7
+ },
+ "credits": [
+  "Natural Earth"
+ ],
+ "post": {
+  "title": "Which is the LARGEST island on Earth? 🗺️",
+  "premise": "The largest island on Earth is 3 times bigger than the runner-up",
+  "bait": "Borneo, Madagascar or Greenland — which did you pick? 👇",
+  "keywords": [
+   "largest island in the world",
+   "biggest island on earth",
+   "which is the largest island",
+   "island facts",
+   "geography quiz",
+   "map quiz",
+   "world geography",
+   "geo trivia"
+  ],
+  "description": "The largest island on Earth is 3 times bigger than the runner-up. Borneo, Madagascar or Greenland — which did you pick? 👇\n\nSources: Encyclopaedia Britannica; CIA World Factbook; Statistics Greenland.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #35",
+  "hashtags": [
+   "#GeographyQuiz",
+   "#MapQuiz",
+   "#thequizwire"
+  ],
+  "tags": [
+   "GeographyQuiz",
+   "Islands"
+  ],
+  "cover_emoji": "🗺️",
+  "cover_emoji_why": "a map names the subject (a geography record); it is not any option's icon",
+  "copy": {
+   "spoilers": [
+    "antecedent"
+   ],
+   "youtube": {
+    "title": "River Gorge Pattern? 🧠 Exam MCQ",
+    "description": "river gorge pattern — A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+    "tags": [
+     "#geography",
+     "#examquiz",
+     "#mcq",
+     "#gk",
+     "#thequizwire"
+    ]
+   },
+   "instagram": {
+    "caption": "Comment A B C or D for the drainage question.",
+    "tags": [
+     "#geography",
+     "#mcq",
+     "#exam",
+     "#quiz",
+     "#gk"
+    ]
+   },
+   "facebook": {
+    "text": "Tell us your letter for this river question. A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+    "tags": [
+     "#geography",
+     "#mcq"
+    ]
+   },
+   "twitter": {
+    "text": "A river that refuses to move while mountains rise around it leaves a very specific pattern. Name it.",
+    "tags": [
+     "#geography",
+     "#mcq"
+    ]
+   },
+   "threads": {
+    "text": "A river that refuses to move while mountains rise around it leaves a very specific pattern. Name it. A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+    "tags": [
+     "#exam04"
+    ]
+   }
+  }
+ },
+ "variety": {
+  "question": "how-many",
+  "hook": "question-first",
+  "opener": "wide-drift",
+  "reveal": "colour-lift",
+  "beats": [
+   "counter",
+   "pin",
+   "label"
+  ],
+  "cast": "emoji-set:exam",
+  "music": "none-sfx-only"
+ },
+ "status": "draft-test",
+ "site_long": true
+}

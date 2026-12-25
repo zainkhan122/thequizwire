@@ -1,0 +1,139 @@
+{
+ "id": "site01-kyoto-protocol",
+ "format": "quiz-v3",
+ "series": "geo-blitz",
+ "number": 36,
+ "title": "Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+ "difficulty": "HARD",
+ "seed": 9036,
+ "quiz": {
+  "question": "Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+  "keyword": "LEGALLY BINDING",
+  "options": [
+   "Paris Agreement",
+   "Montreal Protocol",
+   "Basel Convention",
+   "Kyoto Protocol"
+  ],
+  "correct": 3,
+  "beat": 3.0,
+  "answer_line": "Kyoto Protocol",
+  "answer_sub": "adopted in 1997, in force from 2005",
+  "option_meta": [
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   }
+  ],
+  "banner": "Kyoto Protocol",
+  "banner_sub": "✓  D was right · adopted in 1997, in force from 2005",
+  "outro": {
+   "headline": "TOO EASY?",
+   "url": "thequizwire.com"
+  }
+ },
+ "hook_type": "question-first",
+ "promise": {
+  "min_motion": 0.7
+ },
+ "credits": [
+  "Natural Earth"
+ ],
+ "post": {
+  "title": "How many peaks above eight thousand metres stand in NEPAL? 🧗",
+  "premise": "One small country holds most of the planet's giant peaks",
+  "bait": "Which number did you pick? 👇",
+  "keywords": [
+   "how many peaks in nepal",
+   "giant peaks nepal",
+   "highest mountains in the world",
+   "nepal mountains",
+   "himalaya quiz",
+   "mount everest facts",
+   "geography quiz",
+   "map quiz"
+  ],
+  "description": "One small country holds most of the planet's giant peaks. Which number did you pick? 👇\n\nSources: Nepal Department of Tourism; Encyclopaedia Britannica; Survey Department of Nepal.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #32",
+  "hashtags": [
+   "#GeographyQuiz",
+   "#MapQuiz",
+   "#thequizwire"
+  ],
+  "tags": [
+   "GeoQuiz",
+   "Mountains"
+  ],
+  "cover_emoji": "🧗",
+  "cover_emoji_why": "a climber names the subject (the highest mountains) without hinting at the count; it points at no option",
+  "copy": {
+   "spoilers": [
+    "kyoto protocol"
+   ],
+   "youtube": {
+    "title": "Binding Emission Targets? 🧠 Exam MCQ",
+    "description": "binding emission targets — Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+    "tags": [
+     "#climatetreaty",
+     "#examquiz",
+     "#mcq",
+     "#gk",
+     "#thequizwire"
+    ]
+   },
+   "instagram": {
+    "caption": "Comment A B C or D for the climate treaty.",
+    "tags": [
+     "#climatetreaty",
+     "#mcq",
+     "#exam",
+     "#quiz",
+     "#gk"
+    ]
+   },
+   "facebook": {
+    "text": "Tell us your letter for this treaty question. Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+    "tags": [
+     "#climatetreaty",
+     "#mcq"
+    ]
+   },
+   "twitter": {
+    "text": "Binding emission targets for developed nations — one treaty did it first. Which one are you picking?",
+    "tags": [
+     "#climatetreaty",
+     "#mcq"
+    ]
+   },
+   "threads": {
+    "text": "Binding emission targets for developed nations — one treaty did it first. Which one are you picking? Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+    "tags": [
+     "#exam01"
+    ]
+   }
+  }
+ },
+ "variety": {
+  "question": "which-record",
+  "hook": "question-first",
+  "opener": "wide-drift",
+  "reveal": "fill-pulse",
+  "beats": [
+   "bars",
+   "split",
+   "pin",
+   "label"
+  ],
+  "cast": "flagball:np + emoji-set:mountain",
+  "music": "none-sfx-only"
+ },
+ "status": "draft-test",
+ "site_long": true
+}

@@ -218,7 +218,7 @@ def main():
     G = W if legacy else F
     spoken = [l for l in V["lines"] if l.get("text")]
     n_words = sum(len(l["text"].split()) for l in spoken)
-    if E.get("format") == "quiz-v3" and not 74 <= n_words <= 92: G.append(f"Q11: {n_words} spoken words — v4 budget is 74–92 words at speed ≥ 1.3 (CI 2026-10-18: 93 words @1.15 = 44 s total; the 3-s beat + holds eat 8 s)")
+    if E.get("format") == "quiz-v3" and not E.get("site_long") and not 74 <= n_words <= 92: G.append(f"Q11: {n_words} spoken words — v4 budget is 74–92 words at speed ≥ 1.3 (CI 2026-10-18: 93 words @1.15 = 44 s total; the 3-s beat + holds eat 8 s)")
     cta_l = [l for l in spoken if l.get("role") == "cta"]
     if cta_l and len(cta_l[-1]["text"].split()) > 8: G.append(f"Q11: spoken CTA is {len(cta_l[-1]['text'].split())} words — punchline first, CTA ≤ 8 words (the outro visual asks)")
     if spoken and re.search(r"\b(hi guys|welcome|hello everyone|in this video|today's question)\b", spoken[0]["text"], re.I): F.append("Q11: greeting in the hook — sentence one must be the premise")
@@ -250,7 +250,7 @@ def main():
         if len(cams) < 3: G.append(f"Q11: only {len(cams)} camera moves — the camera must never rest (≥ 3 cam_to, the idle ones with ease 'none')")
     # ---- Q4 copy
     v3 = E.get("format") == "quiz-v3"
-    q_max, o_max, f_max = (72, 18, 36) if v3 else (76, 26, 80) if v2 else (90, 24, 140)     # v3: 100-px question, 58-px pills, 84-px fact caption
+    q_max, o_max, f_max = (140, 32, 36) if E.get("site_long") else (72, 18, 36) if v3 else (76, 26, 80) if v2 else (90, 24, 140)  # site_long: exam MCQs from thequizwire.com, long-form only, xs hook + wrapping pills
     if len(q.get("question", "")) > q_max: F.append(f"Q4: question is {len(q['question'])} chars (> {q_max})")
     for o in q.get("options", []):
         if len(o) > o_max: F.append(f"Q4: option '{o}' is {len(o)} chars (> {o_max}, single line)")

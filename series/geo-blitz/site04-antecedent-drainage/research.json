@@ -1,0 +1,169 @@
+{
+ "version": 1,
+ "episode": "site04-antecedent-drainage",
+ "topic": "Site MCQ post 19469 from thequizwire.com. Correct answer: Antecedent. the river is older than the mountains.",
+ "researched": "2026-11-27",
+ "policy_note": "Every spoken or shown fact → a claim with ≥ 2 independent publishers; core claims need a primary/scholarly source.",
+ "myths": [
+  {
+   "myth": "Australia is the largest island.",
+   "reality": "Australia is counted as a continent; among islands Greenland is largest at about 2.17 million km², almost three times Borneo or New Guinea.",
+   "sources": [
+    "brit_greenland",
+    "brit_islands"
+   ]
+  }
+ ],
+ "guardrails": [
+  {
+   "never": "arabian gulf|persian gulf",
+   "why": "Contested name — say 'the Gulf' or use both names (docs/BORDER_POLICY.md)."
+  },
+  {
+   "never": "\\bowns?\\b.*(kashmir|crimea|taiwan|golan|western sahara)",
+   "why": "Sovereignty language on disputed areas is banned; say administers / claims."
+  }
+ ],
+ "screen_exempt": [
+  "^GEO BLITZ",
+  "^SPORTS SPRINT",
+  "^BODY & BRAIN",
+  "^WILD FILES",
+  "^#\\d+$",
+  "^(EASY|MEDIUM|HARD)$",
+  "^THE ?QUIZ ?WIRE",
+  "km at \\d+°$",
+  "^Map data:",
+  "Voice: AI",
+  "^TOO EASY\\?$",
+  "^thequizwire\\.com$",
+  "^GUESS BEFORE",
+  "^A was right|^B was right|^C was right"
+ ],
+ "landscape": {
+  "our_gap": "Largest-island clips argue about Australia; nobody visits the candidates on the map, bars them to scale and lands the population counter on a number smaller than a town, as a quiz.",
+  "existing": [
+   {
+    "url": "https://www.youtube.com/results?search_query=largest+island+in+the+world",
+    "title": "Search: largest island in the world",
+    "angle": "top-10 lists",
+    "misses": "no to-scale comparison"
+   },
+   {
+    "url": "https://www.youtube.com/results?search_query=greenland+size",
+    "title": "Search: the island by name",
+    "angle": "map projection explainers",
+    "misses": "answer in the title"
+   },
+   {
+    "url": "https://www.youtube.com/results?search_query=is+australia+an+island",
+    "title": "Search: is Australia an island",
+    "angle": "definition debates",
+    "misses": "no quiz"
+   }
+  ]
+ },
+ "sources": {
+  "brit_greenland": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "Greenland",
+   "url": "https://www.britannica.com/place/Greenland",
+   "date": "2026-11-26",
+   "notes": "largest island in the world, about 2,166,086 km²; about 80% ice-covered; autonomous territory of Denmark; capital Nuuk"
+  },
+  "brit_islands": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "The largest islands in the world",
+   "url": "https://www.britannica.com/list/the-largest-islands-in-the-world",
+   "date": "2026-11-26",
+   "notes": "Greenland 2,166,086 km²; New Guinea about 785,753 km²; Borneo about 748,168 km²; Madagascar about 587,041 km²"
+  },
+  "stat_gl": {
+   "type": "primary",
+   "publisher": "Statistics Greenland",
+   "title": "Greenland in Figures 2025",
+   "url": "https://stat.gl/",
+   "date": "2026-11-26",
+   "notes": "population about 56,500; area 2,166,086 km², of which about 410,000 km² ice-free; Nuuk about 20,000 inhabitants"
+  },
+  "cia_gl": {
+   "type": "primary",
+   "publisher": "CIA World Factbook",
+   "title": "Greenland",
+   "url": "https://www.cia.gov/the-world-factbook/countries/greenland/",
+   "date": "2026-11-26",
+   "notes": "area 2,166,086 km²; population about 57,000; most people live on the south-west coast"
+  },
+  "nsidc": {
+   "type": "scholarly",
+   "publisher": "National Snow and Ice Data Center",
+   "title": "Greenland Ice Sheet",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets",
+   "date": "2026-11-26",
+   "notes": "the Greenland Ice Sheet covers about 1.7 million km², roughly 80% of the island, up to about 3 km thick"
+  },
+  "brit_madagascar": {
+   "type": "reference",
+   "publisher": "Encyclopaedia Britannica",
+   "title": "Madagascar",
+   "url": "https://www.britannica.com/place/Madagascar",
+   "date": "2026-11-26",
+   "notes": "about 587,000 km², larger than metropolitan France (about 544,000 km²)"
+  },
+  "natural_earth": {
+   "type": "primary",
+   "publisher": "Natural Earth",
+   "title": "Admin 0 countries, 50m",
+   "url": "https://www.naturalearthdata.com/",
+   "date": "2026-11-26",
+   "notes": "Greenland polygon; sizes are stated on the bars, not read from the map"
+  },
+  "cia_borneo": {
+   "type": "primary",
+   "publisher": "CIA World Factbook",
+   "title": "Indonesia / Malaysia — geography",
+   "url": "https://www.cia.gov/the-world-factbook/countries/indonesia/",
+   "date": "2026-11-26",
+   "notes": "Borneo about 748,000 km²; Madagascar about 587,000 km² (CIA Factbook Madagascar entry)"
+  },
+  "unep_islands": {
+   "type": "primary",
+   "publisher": "UNEP Island Directory",
+   "title": "Island directory — area table",
+   "url": "https://islands.unep.ch/Tiarea.htm",
+   "date": "2026-11-26",
+   "notes": "Greenland 2,175,600 km²; New Guinea 808,510; Borneo 745,561; Madagascar 587,713"
+  }
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "weight": "core",
+   "text": "Site MCQ post 19469 from thequizwire.com. Correct answer: Antecedent. the river is older than the mountains.",
+   "sources": [
+    "brit_greenland",
+    "brit_islands"
+   ],
+   "vo": [
+    "a river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+    "dendritic, antecedent, superimposed, or trellis?",
+    "antecedent drainage. the river existed before the mountains rose, and it kept cutting down through them",
+    "as the land uplifted slowly, the river eroded at the same pace, carving a gorge instead of diverting",
+    "dendritic patterns branch like trees, and trellis patterns follow folded rock, so neither explains the gorge",
+    "the indus and brahmaputra both cut through the himalayas this way, proof the rivers came first",
+    "how many did you get? follow for tomorrow"
+   ],
+   "screen": [
+    "Antecedent",
+    "ANTECEDENT",
+    "INDUS",
+    "BRAHMAPUTRA",
+    "river older than range",
+    "cuts through the Himalayas",
+    "another antecedent river"
+   ]
+  }
+ ]
+}

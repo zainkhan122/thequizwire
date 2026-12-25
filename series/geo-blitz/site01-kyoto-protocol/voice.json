@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "episode": "site01-kyoto-protocol",
+ "backend": "kokoro",
+ "voice": "Kokoro am_michael (owner decision D3, 2026-10-14)",
+ "kokoro_fallback": {
+  "voice": "am_michael",
+  "speed": 1.3
+ },
+ "intent": "A counting quiz that turns into a border story: bars put the three giant-peak nations to scale, a BORDER / INSIDE split shows that most of Nepal's giants stand on a frontier line, and a pin lands on the tallest of all with the metre-exact height both countries agreed.",
+ "pacing_profile": "question read verbatim, three options, 3-s beat, reveal with the number, story beats shaped per episode (brief.md), punchline + short follow",
+ "pause_policy": "Pause only at the marked ellipses; the beat is real silence (ticks come from quizscore.py).",
+ "start_hold": 0.0,
+ "end_hold": 2.4,
+ "sample_line": "v04",
+ "title": "Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+ "lines": [
+  {
+   "id": "v01",
+   "scene": "s01",
+   "role": "hook",
+   "tone": "urgent",
+   "energy": 4,
+   "pause_after": 0.3,
+   "direction": "the question, cold — curiosity comes from the map moving under it",
+   "text": "Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+   "cues": {
+    "which": "which",
+    "international": "international",
+    "agreement": "agreement"
+   }
+  },
+  {
+   "id": "v02",
+   "scene": "s02",
+   "role": "options",
+   "tone": "neutral",
+   "energy": 3,
+   "pause_after": 0.3,
+   "direction": "quick, each option its own beat",
+   "text": "Paris Agreement, Montreal Protocol, Basel Convention, or Kyoto Protocol?",
+   "cues": {
+    "paris": "paris",
+    "agreement": "agreement",
+    "montreal": "montreal"
+   }
+  },
+  {
+   "id": "v03",
+   "scene": "s03",
+   "role": "countdown",
+   "tone": "neutral",
+   "energy": 1,
+   "pause_after": 0.1,
+   "direction": "silence — the bar drains",
+   "silence": 3.0,
+   "text": "",
+   "cues": {}
+  },
+  {
+   "id": "v04",
+   "scene": "s04",
+   "role": "reveal",
+   "tone": "revelatory",
+   "energy": 4,
+   "pause_after": 0.45,
+   "direction": "the map answers with you",
+   "text": "Kyoto Protocol. Adopted in 1997, it set binding emission targets for developed nations.",
+   "cues": {
+    "kyoto": "kyoto",
+    "protocol": "protocol",
+    "adopted": "adopted"
+   },
+   "climax": true
+  },
+  {
+   "id": "v05",
+   "scene": "s05",
+   "role": "story",
+   "tone": "resolute",
+   "energy": 4,
+   "pause_after": 0.35,
+   "direction": "ease back along the range; three bars rise on 'Pakistan' with Nepal on top; the Pakistani flag-ball thinks on 'Pakistan'; a mountain sticker on 'line' as Nepal pulses",
+   "text": "The Paris Agreement came later, in 2015, and works through national pledges rather than imposed targets.",
+   "cues": {
+    "paris": "paris",
+    "agreement": "agreement",
+    "came": "came"
+   }
+  },
+  {
+   "id": "v06",
+   "scene": "s06",
+   "role": "story",
+   "tone": "revelatory",
+   "energy": 3,
+   "pause_after": 0.45,
+   "direction": "tighten on the central Himalaya; the SHARED / ALL NEPAL split lands on 'straddle' with the frontier tag; a flag sticker on 'India'; a boot sticker on 'inside' as Nepal pulses",
+   "text": "Montreal protects the ozone layer, while Basel controls hazardous waste moving across borders between countries.",
+   "cues": {
+    "montreal": "montreal",
+    "protects": "protects",
+    "ozone": "ozone"
+   }
+  },
+  {
+   "id": "v07",
+   "scene": "s07",
+   "role": "story",
+   "tone": "resolute",
+   "energy": 3,
+   "pause_after": 0.5,
+   "direction": "drift east to the Khumbu; the Everest pin and the 8,849 m card on 'Everest' with a snow sticker; a plane sticker on 'airstrip' as the Nepali flag-ball grins and Nepal pulses; the pin leaves at the end",
+   "text": "Kyoto was the first climate treaty with legally binding cuts, covering the period from 2008 to 2012.",
+   "cues": {
+    "kyoto": "kyoto",
+    "first": "first",
+    "climate": "climate"
+   }
+  },
+  {
+   "id": "v08",
+   "scene": "s08",
+   "role": "cta",
+   "tone": "tender",
+   "energy": 3,
+   "pause_after": 0.0,
+   "direction": "punchline, then a short follow — the outro visual asks",
+   "text": "How many did you get? Follow for tomorrow.",
+   "cues": {
+    "many": "many",
+    "get": "get",
+    "follow": "follow"
+   }
+  }
+ ]
+}

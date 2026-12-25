@@ -247,7 +247,7 @@ class Quiz:
             tag = "b" if kw and core.lower() in kw else None
             parts.append(f'<span class="w"><{tag}{ALLOW}>{esc(w)}</{tag}></span>' if tag else f'<span class="w">{esc(w)}</span>')
         txt = " ".join(parts)
-        n = len(question); size = "s" if n > 58 else "m" if n > 42 else ""
+        n = len(question); size = "xs" if n > 90 else "s" if n > 58 else "m" if n > 42 else ""
         return f'<div id="{hid}" class="hook3 tu {size}" data-layout-allow-overlap="true" data-layout-allow-occlusion="true">{txt}</div>'
 
     def hook3_in(self, t, hid="hook", dur=0.4):
@@ -534,7 +534,7 @@ CSS = f"""
 .v3 .hook3 .w{{display:inline-block;will-change:transform,opacity}}
 .v3 .hook3{{position:absolute;left:60px;top:300px;width:900px;text-align:center;font-family:'Lilita';font-size:100px;line-height:1.04;text-transform:uppercase;color:#fff;
   -webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.6),0 0 22px rgba(0,0,0,.9),0 16px 32px rgba(0,0,0,.7);z-index:72;visibility:hidden;opacity:0}}
-.v3 .hook3.m{{font-size:86px}} .v3 .hook3.s{{font-size:74px}}
+.v3 .hook3.m{{font-size:86px}} .v3 .hook3.s{{font-size:74px}} .v3 .hook3.xs{{font-size:54px;top:250px}}
 .v3 .hook3 b{{color:var(--acc,#FFD400);font-weight:400}}
 .v3 .pills{{position:absolute;left:70px;top:790px;width:940px;height:450px;z-index:70;visibility:hidden;opacity:0}}
 .v3 .pill{{position:absolute;left:0;width:940px;height:124px;display:flex;align-items:center;gap:26px;padding:0 34px 0 22px;background:rgba(10,16,28,.74);border:3px solid rgba(255,255,255,.4);border-radius:70px;
@@ -542,7 +542,7 @@ CSS = f"""
 .v3 .pill:nth-child(1){{top:0}} .v3 .pill:nth-child(2){{top:150px}} .v3 .pill:nth-child(3){{top:300px}}
 /* Four-choice treatment: four compact, lettered rows stop before the caption band at y=1190. */
 .v3 .pills.pills4{{height:400px}}
-.v3 .pills.pills4 .pill{{height:94px;border-radius:52px;font-size:46px}}
+.v3 .pills.pills4 .pill{{height:94px;border-radius:52px;font-size:46px;white-space:normal;line-height:1.05}} .v3 .pills.pills4 .pill .otext{{overflow-wrap:break-word}}
 .v3 .pills.pills4 .pill:nth-child(1){{top:0}} .v3 .pills.pills4 .pill:nth-child(2){{top:100px}} .v3 .pills.pills4 .pill:nth-child(3){{top:200px}} .v3 .pills.pills4 .pill:nth-child(4){{top:300px}}
 .v3 .pills.pills4 .pill .let{{flex:0 0 68px;width:68px;height:68px;line-height:68px;font-size:40px}}
 .v3 .pill .let{{flex:0 0 76px;width:76px;height:76px;line-height:76px;margin:0;text-align:center;border-radius:50%;background:#fff;color:#0B1620;font-family:'Anton';font-weight:400;font-size:46px;top:0}}

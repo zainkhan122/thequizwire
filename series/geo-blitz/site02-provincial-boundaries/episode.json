@@ -1,0 +1,139 @@
+{
+ "id": "site02-provincial-boundaries",
+ "format": "quiz-v3",
+ "series": "geo-blitz",
+ "number": 37,
+ "title": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+ "difficulty": "MEDIUM",
+ "seed": 9037,
+ "quiz": {
+  "question": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+  "keyword": "TWO-THIRDS",
+  "options": [
+   "Concerned Provincial Assembly",
+   "National Assembly",
+   "Senate of Pakistan",
+   "Council of Common Interests"
+  ],
+  "correct": 0,
+  "beat": 3.0,
+  "answer_line": "Concerned Provincial Assembly",
+  "answer_sub": "Article 239 of the 1973 Constitution",
+  "option_meta": [
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   },
+   {
+    "emoji": "2753"
+   }
+  ],
+  "banner": "Concerned Provincial Assembly",
+  "banner_sub": "✓  A was right · Article 239 of the 1973 Constitution",
+  "outro": {
+   "headline": "TOO EASY?",
+   "url": "thequizwire.com"
+  }
+ },
+ "hook_type": "question-first",
+ "promise": {
+  "min_motion": 0.7
+ },
+ "credits": [
+  "Natural Earth"
+ ],
+ "post": {
+  "title": "Where is the WETTEST place on Earth? ☔",
+  "premise": "The wettest place on Earth is a hill village, not a rainforest",
+  "bait": "Brazil, Indonesia or India — which did you pick? 👇",
+  "keywords": [
+   "wettest place on earth",
+   "rainiest place in the world",
+   "where does it rain the most",
+   "highest rainfall in the world",
+   "monsoon facts",
+   "geography quiz",
+   "map quiz",
+   "weather facts"
+  ],
+  "description": "The wettest place on Earth is a hill village, not a rainforest. Brazil, Indonesia or India — which did you pick? 👇\n\nSources: India Meteorological Department; Guinness World Records; Encyclopaedia Britannica.\nMap data: Natural Earth (public domain). Voice: AI (Kokoro).\n\nGeo Blitz #33",
+  "hashtags": [
+   "#GeographyQuiz",
+   "#MapQuiz",
+   "#thequizwire"
+  ],
+  "tags": [
+   "GeoQuiz",
+   "Weather"
+  ],
+  "cover_emoji": "☔",
+  "cover_emoji_why": "an umbrella names the subject (rain) and belongs to no country; all three options are wet in places, so it favours none",
+  "copy": {
+   "spoilers": [
+    "concerned provincial assembly"
+   ],
+   "youtube": {
+    "title": "Two-Thirds Consent? 🧠 Exam MCQ",
+    "description": "two-thirds consent — Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+    "tags": [
+     "#constitution",
+     "#examquiz",
+     "#mcq",
+     "#gk",
+     "#thequizwire"
+    ]
+   },
+   "instagram": {
+    "caption": "Comment A B C or D for the constitution question.",
+    "tags": [
+     "#constitution",
+     "#mcq",
+     "#exam",
+     "#quiz",
+     "#gk"
+    ]
+   },
+   "facebook": {
+    "text": "Tell us your letter for this boundary question. Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+    "tags": [
+     "#constitution",
+     "#mcq"
+    ]
+   },
+   "twitter": {
+    "text": "A province cannot be redrawn without somebody's two-thirds consent. Whose consent comes first?",
+    "tags": [
+     "#constitution",
+     "#mcq"
+    ]
+   },
+   "threads": {
+    "text": "A province cannot be redrawn without somebody's two-thirds consent. Whose consent comes first? Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+    "tags": [
+     "#exam02"
+    ]
+   }
+  }
+ },
+ "variety": {
+  "question": "which-country",
+  "hook": "question-first",
+  "opener": "wide-drift",
+  "reveal": "colour-lift",
+  "beats": [
+   "bars",
+   "flash",
+   "pin",
+   "label"
+  ],
+  "cast": "flagball:in + emoji-set:weather",
+  "music": "none-sfx-only"
+ },
+ "status": "draft-test",
+ "site_long": true
+}
