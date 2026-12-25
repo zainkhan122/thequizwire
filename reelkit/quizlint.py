@@ -420,6 +420,18 @@ def main():
         W.append("no timeline.json — structure timing, beats and motion share not checked (run reelkit/plan.py)")
     tags = set(E.get("post", {}).get("hashtags", []))
     if not HOUSE_TAGS <= tags: W.append(f"post hashtags missing {sorted(HOUSE_TAGS - tags)}")
+    # ---- Q26 de-template (owner 2026-12-25): stickers topic-relevant & capped; no generic faces
+    try:
+        _els=json.loads((ep/"visuals.json").read_text()).get("elements",[])
+        _stk=[e for e in _els if e.get("type")=="sticker"]
+        if len(_stk)>7: F.append(f"Q26: {len(_stk)} stickers — cap is 7, each must name the thing on screen")
+        elif len(_stk)>4: W.append(f"Q26: {len(_stk)} stickers — prefer ≤4 topic-relevant, no decoration")
+        _generic={"1f600","1f601","1f602","1f923","1f60a","1f62e","1f633","1f92f","1f974","1f921"}
+        _bad=[e.get("emoji") for e in _stk if str(e.get("emoji","")).lower() in _generic]
+        if _bad: F.append(f"Q26: generic face sticker(s) {_bad} — use the topic object/flag or none")
+        for e in _stk:
+            if not (e.get("why") or e.get("label")): W.append(f"Q26: sticker {e.get('id')} has no why/label — record topic relevance")
+    except Exception: pass
     # ---- Q16 variety (v3 only; docs/VARIETY.md)
     if E.get("format") == "quiz-v3" and ep.name not in ("_template_v3",):
         v = E.get("variety")
