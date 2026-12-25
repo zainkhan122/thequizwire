@@ -59,7 +59,9 @@ class Composer:
         self.J = self.js.append
         self.FX = fx.FX(self.J, ep / "clips.json", self.SC, seed=int(self.E.get("seed", 2026)), hf=hf)
         self.G = geo.Geo(self.J, hf, REPO, data_dir=hf.parent / "geo")      # reelkit/geodata.py prep writes <build>/geo/<scene>.json
-        self.Q = quiz.Quiz(self.J, self.series, self.E.get("number"))
+        _pal=["#FFD400","#4FD1E0","#FF8A5B","#8FD694","#F27BB5","#FFC857"]
+        self.accent=self.E.get("accent") or _pal[int(self.E.get("seed",2026))%len(_pal)]  # de-template: accent rotates per episode
+        self.Q = quiz.Quiz(self.J, self.series, self.E.get("number"), accent=self.accent)
         self.CH = charts.Charts(self.J)
         self.ST = story.Story(self.J)
         self.PR = None                                                    # props.Props, built once stages exist (see stage())
@@ -315,7 +317,7 @@ class Composer:
 @font-face{{font-family:'Lilita';src:url('fonts/LilitaOne-Regular.ttf')}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{INK}}}
-#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{INK};color:{CREAM}}}
+#root{{--acc:{getattr(self,"accent","#FFD400")};position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{INK};color:{CREAM}}}
 .clipin{{position:absolute;left:0;top:0;width:100%;height:100%}}
 .clip{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .kb{{position:absolute;left:{KB[0]}px;top:{KB[1]}px;width:{KB[2]}px;height:{KB[3]}px;transform-origin:50% 50%}}
