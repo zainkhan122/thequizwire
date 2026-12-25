@@ -121,15 +121,15 @@ def main():
     for s in scenes:
         d = max(0.8, s["end"] - s["start"] + 1.2)
         chord = [root, fifth, third_maj * 2] if s.get("role") == "cta" else [root, fifth, third_min * 2]
-        lvl = {"hook": 0.14, "options": 0.12, "countdown": 0.10, "reveal": 0.16, "story": 0.13, "cta": 0.15}.get(s.get("role"), 0.12)
+        lvl = {"hook": 0.07, "options": 0.06, "countdown": 0.05, "reveal": 0.08, "story": 0.065, "cta": 0.075}.get(s.get("role"), 0.06)  # owner 2026-12-25: bed was annoying; halved, voice leads
         if story: lvl *= 0.35                                                 # stories: the bed is a floor under narration, not a track (VO ≥ 15 dB over music)
         place(music, S.pad(chord, d, cutoff=1200 if s.get("role") != "reveal" else 1800, a=0.8, r=1.4, level=lvl), s["start"] - 0.15)
     # ---- countdown ticks + riser, reveal sting
     for s in scenes:
         if s.get("role") == "countdown":
             secs = int(round(s["end"] - s["start"]))
-            for i in range(secs): place(sfx, S.tick(hi=(i % 2 == 0), level=0.16), s["start"] + i)
-            place(sfx, S.riser(d=min(2.6, max(1.0, secs - 0.4)), level=0.14), s["start"] + 0.2)
+            for i in range(secs): place(sfx, S.tick(hi=(i % 2 == 0), level=0.10), s["start"] + i)
+            place(sfx, S.riser(d=min(2.6, max(1.0, secs - 0.4)), level=0.08), s["start"] + 0.2)
         if s.get("role") == "reveal":
             place(sfx, S.bell(root * 4, d=2.2, level=0.14), s["start"])
             place(sfx, S.hit(level=0.28), s["start"] + 0.02)
@@ -138,7 +138,7 @@ def main():
     if story: story_sfx(sfx, ep, TL, root)
     # ---- duck music/sfx under speech
     env = S.follower(vo.mean(1))
-    duck_m = 1.0 - (0.82 if story else 0.72) * np.clip(env / (np.max(env) + 1e-6), 0, 1)
+    duck_m = 1.0 - (0.88 if story else 0.85) * np.clip(env / (np.max(env) + 1e-6), 0, 1)
     duck_s = 1.0 - 0.35 * np.clip(env / (np.max(env) + 1e-6), 0, 1)
     music *= duck_m[:, None]; sfx *= duck_s[:, None]
     mix = vo + music + sfx
