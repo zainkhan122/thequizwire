@@ -572,7 +572,7 @@ CSS = f"""
 .v3 .sticker3{{position:absolute;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));transform:rotate(var(--rot,0deg));visibility:hidden;opacity:0}}
 .v3 .char3{{position:absolute;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));transform:rotate(var(--rot,0deg));visibility:hidden;opacity:0;overflow:visible}}
 .v3 .o-dim{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(6,14,30,.55) 0%,rgba(6,14,30,.86) 70%);z-index:60;visibility:hidden;opacity:0}}
-.v3 .outro3{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:72;visibility:hidden;opacity:0}}
+.v3 .outro3{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,12,22,.88);z-index:72;visibility:hidden;opacity:0}}
 .v3 .o-logo{{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(255,212,0,.95),0 18px 40px rgba(0,0,0,.6);overflow:hidden;visibility:hidden;opacity:0}}
 .v3 .o-logo img{{width:100%;height:100%;display:block}}
 .v3 .o-name{{position:absolute;left:40px;top:800px;width:1000px;text-align:center;font-family:'Lilita';font-size:104px;line-height:1;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
