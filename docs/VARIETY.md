@@ -52,3 +52,12 @@ the satellite look, the 3-s countdown, the branded outro.
 
 ## 2026-10-20 — pools are executable
 Openers and reveals listed in `reelkit/quizlint.py` are only those `tools/author_v4.py` actually choreographs; shapelint Q21 fails an episode whose declared opener/reveal is not visible on the timeline. See `docs/EDITOR_FLOW.md`.
+
+## De-template rules (2026-12-25, owner review)
+- Accent colour rotates per episode seed (compose.py palette); never assume yellow. Author may pin `accent` in episode.json, must differ from previous episode.
+- Stickers: ≤4 preferred, hard cap 7 (quizlint Q26), topic object/flag only, no generic faces, each with why/label.
+- Hook: question + all options readable by ~1.5s; no empty bottom half.
+- Reveal/explanation: camera or device moves every ≤2.5s (pacelint); no static colour blob held >4s without a new visual.
+- Outro: score prompt + next-episode tease first; Like/Subscribe secondary.
+- Music: bed under voice (≥15dB gap), soft cutoff, fade in/out; pleasant, not a loop headache.
+- Wide/long: 70px safe margin, banner wraps, no empty transition frames.
