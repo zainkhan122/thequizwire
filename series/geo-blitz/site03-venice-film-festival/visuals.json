@@ -295,7 +295,7 @@
   },
   {
    "at": "s04@north-0.2",
-   "do": "geo.travel",
+   "do": "geo.route_draw",
    "stage": "stage_map",
    "until": "s04.end",
    "args": {
@@ -422,7 +422,7 @@
   },
   {
    "at": "s05@arc",
-   "do": "geo.travel",
+   "do": "geo.route_draw",
    "stage": "stage_map",
    "until": "s05.end",
    "args": {
@@ -716,6 +716,13 @@
   {
    "at": "end-1.0",
    "do": "hook_in"
+  },
+  {
+   "at": "s07+0.5",
+   "do": "fx.flash",
+   "args": {
+    "dur": 0.3
+   }
   }
  ],
  "captions": {

@@ -292,15 +292,6 @@
    }
   },
   {
-   "at": "s05@brazil+0.1",
-   "do": "chart.counter_run",
-   "id": "rain",
-   "args": {
-    "dur": 0.9,
-    "stagger": 0.25
-   }
-  },
-  {
    "at": "s05@brazil+0.3",
    "do": "character_in",
    "id": "br_think"
@@ -397,14 +388,6 @@
    "at": "s06@clouds+0.9",
    "do": "sticker_pulse",
    "id": "st_cloud"
-  },
-  {
-   "at": "s06@hills",
-   "do": "fx.flash",
-   "args": {
-    "peak": 0.9,
-    "out": 0.3
-   }
   },
   {
    "at": "s06@hills+0.3",
@@ -637,6 +620,25 @@
   {
    "at": "end-1.0",
    "do": "hook_in"
+  },
+  {
+   "at": "s05+0.5",
+   "do": "fx.flash",
+   "args": {
+    "dur": 0.3
+   }
+  },
+  {
+   "at": "s06+0.5",
+   "do": "geo.rise",
+   "stage": "stage_map",
+   "args": {
+    "fid": "356",
+    "eid": "st_sun",
+    "layer": "hl",
+    "dur": 0.8,
+    "lift": 10
+   }
   }
  ],
  "captions": {

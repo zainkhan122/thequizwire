@@ -324,7 +324,7 @@
   },
   {
    "at": "s05@borneo-0.2",
-   "do": "chart.counter_run",
+   "do": "chart.compare_in",
    "id": "area",
    "args": {
     "dur": 0.9,
@@ -651,6 +651,13 @@
   {
    "at": "end-1.0",
    "do": "hook_in"
+  },
+  {
+   "at": "s05+0.5",
+   "do": "fx.flash",
+   "args": {
+    "dur": 0.3
+   }
   }
  ],
  "captions": {

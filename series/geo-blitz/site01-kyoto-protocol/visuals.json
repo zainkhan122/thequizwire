@@ -308,15 +308,6 @@
    }
   },
   {
-   "at": "s05@pakistan+0.1",
-   "do": "chart.counter_run",
-   "id": "count",
-   "args": {
-    "dur": 0.9,
-    "stagger": 0.25
-   }
-  },
-  {
    "at": "s05@pakistan+0.3",
    "do": "character_in",
    "id": "pk_think"
@@ -638,6 +629,13 @@
   {
    "at": "end-1.0",
    "do": "hook_in"
+  },
+  {
+   "at": "s06+0.5",
+   "do": "fx.flash",
+   "args": {
+    "dur": 0.3
+   }
   }
  ],
  "captions": {
