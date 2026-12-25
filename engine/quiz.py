@@ -529,7 +529,7 @@ CSS = f"""
 .v3 .scrim{{position:absolute;left:0;width:1080px;z-index:20;pointer-events:none}}
 .v3 .scrim-top{{top:0;height:780px;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%)}}
 .v3 .scrim-bot{{top:1180px;height:740px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.78) 40%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.3) 92%,rgba(0,0,0,0) 100%)}}   /* fact band (1250–1460) keeps ≥ 3:1 over bright terrain / colour fills */
-.v3 .bug{{left:48px;top:232px;font-family:'Lilita';font-weight:400;font-size:30px;letter-spacing:.1em;color:#fff;background:#C8102E;border:0;padding:14px 22px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4)}}
+.v3 .bug{{left:48px;top:232px;font-family:'Lilita';font-weight:400;font-size:30px;letter-spacing:.1em;color:#fff;background:#141414;border:0;padding:14px 22px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4)}}
 .v3 .bug b{{color:#fff}}
 .v3 .hook3 .w{{display:inline-block;will-change:transform,opacity}}
 .v3 .hook3{{position:absolute;left:60px;top:300px;width:900px;text-align:center;font-family:'Lilita';font-size:100px;line-height:1.04;text-transform:uppercase;color:#fff;
@@ -579,9 +579,9 @@ CSS = f"""
 .v3 .o-head{{position:absolute;left:60px;top:936px;width:960px;text-align:center;font-family:'Lilita';font-size:60px;line-height:1;color:#fff;-webkit-text-stroke:2px #141414;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
 .v3 .o-score{{position:absolute;left:70px;top:1012px;width:820px;text-align:center;font-family:'Oswald';font-weight:600;font-size:34px;letter-spacing:.08em;color:var(--acc,#FFD400);text-shadow:0 3px 0 rgba(0,0,0,.6);visibility:hidden;opacity:0}}
 .v3 .o-btn{{position:absolute;top:1080px;width:420px;height:104px;border-radius:64px;display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Lilita';font-size:44px;line-height:1;color:#141414;border:5px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.35),0 18px 36px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
-.v3 .o-like{{left:100px;background:#ffffff}} .v3 .o-sub{{left:560px;background:#FFD400;border-color:#FFD400}}
+.v3 .o-like{{left:100px;background:#141414;color:#fff}} .v3 .o-sub{{left:560px;background:#141414;border-color:#FFD400;color:#FFD400}}
 .v3 .o-btn .o-ico{{width:72px;height:72px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}}
-.v3 .o-btn .o-done{{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#141414;visibility:hidden;opacity:0}}
+.v3 .o-btn .o-done{{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#FFD400;visibility:hidden;opacity:0}}
 .v3 .o-burst{{position:absolute;left:230px;top:1014px;width:160px;height:160px;border-radius:50%;border:10px solid var(--acc,#FFD400);box-shadow:0 0 30px rgba(255,212,0,.8);visibility:hidden;opacity:0;pointer-events:none}}
 .v3 .o-cursor{{position:absolute;left:270px;top:1060px;width:120px;height:120px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));visibility:hidden;opacity:0;z-index:5}}
 .v3 .o-soc{{position:absolute;top:1190px;width:128px;height:128px;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0}}
