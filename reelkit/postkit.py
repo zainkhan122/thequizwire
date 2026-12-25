@@ -232,6 +232,10 @@ def build_v4(ep, E, V, R, S, post, copy):
     th = {"text": with_tags(g("threads", "text"), "threads"), "hashtags": tags("threads")}
     kit = {"_ep": str(ep), "episode": Path(ep).name, "series": slug, "question": question, "answer": ans, "built_at": datetime.now(timezone.utc).isoformat(timespec=("seconds")),
            "copy_version": 4, "youtube": yt, "instagram": ig, "facebook": fb, "twitter": x, "threads": th}
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); import metadata as _md
+        kit["metadata"] = _md.short_pack(ep)
+    except Exception as e: kit["metadata"] = {"error": str(e)}
     kit["checks"] = check(kit); F, W = kit["checks"]["fail"], kit["checks"]["warn"]
     texts = {"YT title": yt["title"], "YT": yt["description"], "IG": ig["caption"], "FB": fb["text"], "X": x["text"], "Threads": th["text"]}
     for name, t in texts.items():
