@@ -1,5 +1,54 @@
-{"slug":"exam-site-4q","title":"Exam MCQs — 4 Questions","questions":[
-{"post_id":20160,"question":"Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?","options":["Paris Agreement","Montreal Protocol","Basel Convention","Kyoto Protocol"],"correct":3,"explanation":"Adopted in 1997, the Kyoto Protocol came into force in 2005."},
-{"post_id":19399,"question":"Which body must approve provincial boundary changes by a supermajority under the 1973 Constitution?","options":["Concerned Provincial Assembly","National Assembly","Senate of Pakistan","Council of Common Interests"],"correct":0,"explanation":"Article 239 requires approval by the concerned provincial assembly."},
-{"post_id":19322,"question":"Which city hosts the world's oldest international film festival, established in 1932 to promote cinema as a global art form?","options":["Cannes","Berlin","Venice","Moscow"],"correct":2,"explanation":"Venice first held its film festival in 1932 on the Lido."},
-{"post_id":19469,"question":"A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?","options":["Dendritic","Antecedent","Superimposed","Trellis"],"correct":1,"explanation":"In antecedent drainage, the river is older than the mountains."}]}
+{
+ "slug": "exam-site-4q",
+ "title": "Exam MCQs \u2014 4 Questions",
+ "questions": [
+  {
+   "post_id": 20160,
+   "question": "Which international agreement established legally binding targets for reducing greenhouse gas emissions for developed nations?",
+   "options": [
+    "Paris Agreement",
+    "Montreal Protocol",
+    "Basel Convention",
+    "Kyoto Protocol"
+   ],
+   "correct": 3,
+   "explanation": "Kyoto Protocol, adopted 1997, in force 2005."
+  },
+  {
+   "post_id": 19399,
+   "question": "Which body must approve provincial boundary changes by a supermajority under the 1973 Constitution?",
+   "options": [
+    "Concerned Provincial Assembly",
+    "National Assembly",
+    "Senate of Pakistan",
+    "Council of Common Interests"
+   ],
+   "correct": 0,
+   "explanation": "Article 239: concerned provincial assembly must approve."
+  },
+  {
+   "post_id": 19322,
+   "question": "Which city hosts the world's oldest international film festival, established in 1932 to promote cinema as a global art form?",
+   "options": [
+    "Cannes",
+    "Berlin",
+    "Venice",
+    "Moscow"
+   ],
+   "correct": 2,
+   "explanation": "Venice festival began in 1932."
+  },
+  {
+   "post_id": 19469,
+   "question": "A river maintaining its original course and cutting a deep gorge through a rising mountain range creates which drainage pattern?",
+   "options": [
+    "Dendritic",
+    "Antecedent",
+    "Superimposed",
+    "Trellis"
+   ],
+   "correct": 1,
+   "explanation": "The river is older than the mountains."
+  }
+ ]
+}
