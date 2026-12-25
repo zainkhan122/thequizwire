@@ -3,12 +3,12 @@
  "format": "quiz-v3",
  "series": "geo-blitz",
  "number": 37,
- "title": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+ "title": "Which body must approve provincial boundary changes by a supermajority under the 1973 Constitution?",
  "difficulty": "MEDIUM",
  "seed": 9037,
  "quiz": {
-  "question": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
-  "keyword": "TWO-THIRDS",
+  "question": "Which body must approve provincial boundary changes by a supermajority under the 1973 Constitution?",
+  "keyword": "SUPERMAJORITY",
   "options": [
    "Concerned Provincial Assembly",
    "National Assembly",
@@ -135,5 +135,6 @@
   "music": "none-sfx-only"
  },
  "status": "draft-test",
- "site_long": true
+ "site_long": true,
+ "accent": "#FFD400"
 }

@@ -135,5 +135,6 @@
   "music": "none-sfx-only"
  },
  "status": "draft-test",
- "site_long": true
+ "site_long": true,
+ "accent": "#FFD400"
 }
