@@ -68,7 +68,7 @@
    "energy": 4,
    "pause_after": 0.45,
    "direction": "the map answers with you",
-   "text": "Antecedent. Say an tee see dent. The river came before the mountains rose.",
+   "text": "The answer is antecedent drainage. The river came before the mountains rose.",
    "cues": {
     "antecedent": "antecedent",
     "drainage": "the",

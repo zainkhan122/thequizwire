@@ -562,7 +562,7 @@
    "at": "s07@across+0.1",
    "do": "fact_in",
    "id": "f4",
-   "until": "s07@closest+0.9"
+   "until": "s07.end"
   },
   {
    "at": "s07@across+0.3",

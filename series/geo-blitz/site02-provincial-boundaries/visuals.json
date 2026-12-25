@@ -451,7 +451,7 @@
    "at": "s07@town+0.2",
    "do": "fact_in",
    "id": "f4",
-   "until": "s07@shields-0.2"
+   "until": "s07.end"
   },
   {
    "at": "s07@town+0.4",

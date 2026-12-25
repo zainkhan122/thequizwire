@@ -517,7 +517,7 @@
    "at": "s07@people+0.3",
    "do": "fact_in",
    "id": "f4",
-   "until": "s07@nuuk-0.1"
+   "until": "s07.end"
   },
   {
    "at": "s07@people",
