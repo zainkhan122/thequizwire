@@ -1,19 +1,19 @@
-# Channel stats — 2026-12-24T22:01Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-25T13:55Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - sports-sprint: 31 posts · +1020 in 7 d · 11828 total
-- geo-blitz: 44 posts · +28 in 7 d · 19188 total
 - wild-files: 29 posts · +26 in 7 d · 12470 total
-- body-brain: 22 posts · +15 in 7 d · 7676 total
+- geo-blitz: 44 posts · +24 in 7 d · 19189 total
+- body-brain: 22 posts · +16 in 7 d · 7677 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +1 · 1018 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
+- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
 series (7 d): sports-sprint +1018 (14) · wild-files +16 (13) · body-brain +15 (9) · geo-blitz +11 (21) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
@@ -24,12 +24,12 @@ hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
+- ep34-river-crosses-equator-twice-congo (geo-blitz): +1 · 11 total
+- ep15-most-tea-per-person-turkey (body-brain): +1 · 6 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-- ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-- ep13-southern-alps-new-zealand (geo-blitz): +0 · 15 total
-series (7 d): geo-blitz +17 (23) · wild-files +10 (16) · sports-sprint +2 (17) · body-brain +0 (13) · geo-stories +0 (8)
+series (7 d): geo-blitz +13 (23) · wild-files +10 (16) · sports-sprint +2 (17) · body-brain +1 (13) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
@@ -45,11 +45,11 @@ No experiment assignments recorded.
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
 | ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
-| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 10 | 0 | 10 | 10 | 0 | 1 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1018 | 1 | 1018 | 1013 | 19 | 0 |
+| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 11 | 1 | 11 | 10 | 0 | 3 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1018 | 0 | 1018 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 10 | 9 | 0 | 0 |
-| ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 6 | 5 | 0 | 0 |
-| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 5 | 0 | 0 | 5 | 0 | 0 |
+| ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 1 | 5 | 0 | 0 |
+| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 6 | 1 | 1 | 5 | 0 | 0 |
 | ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 6 | 0 | 1 | 5 | 0 | 0 |
 | ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 0 | 0 | 1 | 0 | 0 |
 | ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 0 | 0 | 8 | 0 | 0 |
