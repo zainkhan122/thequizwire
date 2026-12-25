@@ -103,7 +103,7 @@ class Charts:
         mx = max(v for _, v, _ in items)
         n = len(items); col = w / n
         self.items[sid] = {"items": items}
-        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000)
+        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000); max_h=min(max_h,560)
         out = [f'<div id="{sid}" class="chart compare" style="left:{x}px;top:{y}px;width:{w}px;height:{max_h + 120}px">']
         for i, (label, val, disp) in enumerate(items):
             h = max(12, max_h * val / mx); cx = i * col
@@ -113,7 +113,7 @@ class Charts:
             out.append(f'<div class="ccol" id="{sid}_c{i}" style="left:{cx:.0f}px;width:{col:.0f}px;height:{max_h}px">'
                        f'<div class="cstack" id="{sid}_s{i}">{body}</div></div>'
                        f'<div class="cval tu" id="{sid}_v{i}" data-layout-allow-overlap="true" style="left:{cx:.0f}px;width:{col:.0f}px;top:{max_h + 8}px">{esc(disp)}</div>'
-                       f'<div class="clab tu" data-layout-allow-overlap="true" style="left:{cx:.0f}px;width:{col:.0f}px;top:{max_h + 62}px">{esc(label)}</div>')
+                       f'<div class="clab tu" data-layout-allow-overlap="true" data-layout-allow-occlusion="true" style="left:{cx:.0f}px;width:{col:.0f}px;top:{max_h + 62}px">{esc(label)}</div>')
         out.append(f'<div class="cbase" style="top:{max_h}px;width:{w}px"></div></div>')
         return "".join(out)
 
