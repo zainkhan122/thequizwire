@@ -131,8 +131,7 @@ def main():
             for i in range(secs): place(sfx, S.tick(hi=(i % 2 == 0), level=0.05), s["start"] + i)
             pass  # no riser/sting/whoosh (owner: remove sound bed)
         if s.get("role") == "reveal":
-            pass  # no riser/sting/whoosh (owner: remove sound bed)
-            pass  # no riser/sting/whoosh (owner: remove sound bed)
+            place(sfx, S.bell(root * 4, d=0.7, level=0.06), s["start"])  # soft short sting allowed (owner 2026-12-25); no music/riser/whoosh
         if s.get("role") == "cta":
             pass  # no riser/sting/whoosh (owner: remove sound bed)
     if story: story_sfx(sfx, ep, TL, root)
