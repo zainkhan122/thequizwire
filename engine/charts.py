@@ -28,9 +28,10 @@ class Charts:
         self.items = {}
 
     # ---------------------------------------------------------------- horizontal bars
-    def bars(self, bid, rows, y=300, x=60, w=900, unit="", max_value=None, bar_h=74, gap=26):
+    def bars(self, bid, rows, y=440, x=60, w=900, unit="", max_value=None, bar_h=74, gap=26):
         mx = max_value or max(r[1] for r in rows)
         self.items[bid] = {"rows": rows, "max": mx}
+        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000)
         out = [f'<div id="{bid}" class="chart bars" style="left:{x}px;top:{y}px;width:{w}px;height:{len(rows) * (bar_h + gap + 40) - gap}px">']
         for i, (label, val, disp) in enumerate(rows):
             top = i * (bar_h + gap + 40)
@@ -96,12 +97,13 @@ class Charts:
         self.J(f"tl.to('#{cid}',{{autoAlpha:0,y:-24,duration:{f(dur)},ease:'power2.in'}},{f(t)});")
 
     # ---------------------------------------------------------------- scale comparison (silhouette bars)
-    def compare(self, sid, items, y=320, x=60, w=960, max_h=700, shapes=None):
+    def compare(self, sid, items, y=440, x=60, w=960, max_h=700, shapes=None):
         """items = [(label, value, display)], drawn as proportional blocks from a common baseline (height = value).
         shapes (optional) = {label: svg_path_d in a 100x100 box} for a silhouette instead of a block."""
         mx = max(v for _, v, _ in items)
         n = len(items); col = w / n
         self.items[sid] = {"items": items}
+        y=max(y,430); x=max(40,min(x,140)); w=min(w,1000)
         out = [f'<div id="{sid}" class="chart compare" style="left:{x}px;top:{y}px;width:{w}px;height:{max_h + 120}px">']
         for i, (label, val, disp) in enumerate(items):
             h = max(12, max_h * val / mx); cx = i * col
