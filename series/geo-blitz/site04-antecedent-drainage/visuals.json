@@ -423,8 +423,8 @@
    "at": "s06@percent",
    "do": "fx.flash",
    "args": {
-    "peak": 0.9,
-    "out": 0.3
+    "peak": 0.85,
+    "out": 0.25
    }
   },
   {
@@ -656,7 +656,8 @@
    "at": "s05+0.5",
    "do": "fx.flash",
    "args": {
-    "dur": 0.3
+    "peak": 0.85,
+    "out": 0.25
    }
   }
  ],

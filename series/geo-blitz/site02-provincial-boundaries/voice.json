@@ -13,7 +13,7 @@
  "start_hold": 0.0,
  "end_hold": 2.4,
  "sample_line": "v04",
- "title": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+ "title": "Which body must pass a resolution with a two thirds majority to change a province's boundaries under the 1973 Constitution?",
  "lines": [
   {
    "id": "v01",
@@ -23,7 +23,7 @@
    "energy": 4,
    "pause_after": 0.3,
    "direction": "the question, cold — curiosity comes from the map moving under it",
-   "text": "Which body must pass a resolution with a two-thirds majority to change a province's boundaries under the 1973 Constitution?",
+   "text": "Which body must pass a resolution with a two thirds majority to change a province's boundaries under the 1973 Constitution?",
    "cues": {
     "which": "which",
     "body": "body",
