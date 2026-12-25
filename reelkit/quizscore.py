@@ -123,7 +123,7 @@ def main():
         chord = [root, fifth, third_maj * 2] if s.get("role") == "cta" else [root, fifth, third_min * 2]
         lvl = {"hook": 0.07, "options": 0.06, "countdown": 0.05, "reveal": 0.08, "story": 0.065, "cta": 0.075}.get(s.get("role"), 0.06)  # owner 2026-12-25: bed was annoying; halved, voice leads
         if story: lvl *= 0.35                                                 # stories: the bed is a floor under narration, not a track (VO ≥ 15 dB over music)
-        place(music, S.pad(chord, d, cutoff=1200 if s.get("role") != "reveal" else 1800, a=0.8, r=1.4, level=lvl), s["start"] - 0.15)
+        place(music, S.pad(chord, d, cutoff=750 if s.get("role") != "reveal" else 1050, a=0.8, r=1.4, level=lvl), s["start"] - 0.15)
     # ---- countdown ticks + riser, reveal sting
     for s in scenes:
         if s.get("role") == "countdown":
@@ -141,6 +141,10 @@ def main():
     duck_m = 1.0 - (0.88 if story else 0.85) * np.clip(env / (np.max(env) + 1e-6), 0, 1)
     duck_s = 1.0 - 0.35 * np.clip(env / (np.max(env) + 1e-6), 0, 1)
     music *= duck_m[:, None]; sfx *= duck_s[:, None]
+    # pleasant bed: gentle fade in/out, never a hard loop edge (owner 2026-12-25)
+    fi=int(0.8*SR); fo=int(1.2*SR)
+    if len(music)>fi+fo:
+        music[:fi]*=np.linspace(0,1,fi)[:,None]; music[-fo:]*=np.linspace(1,0,fo)[:,None]
     mix = vo + music + sfx
     import shutil
     if shutil.which("ffmpeg"):
