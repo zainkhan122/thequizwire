@@ -42,7 +42,10 @@
    "cues": {
     "dendritic": "dendritic",
     "antecedent": "antecedent",
-    "superimposed": "superimposed"
+    "superimposed": "superimposed",
+    "a": "superimposed",
+    "b": "superimposed",
+    "c": "superimposed"
    }
   },
   {
@@ -85,7 +88,10 @@
    "cues": {
     "land": "land",
     "uplifted": "uplifted",
-    "slowly": "slowly"
+    "slowly": "slowly",
+    "madagascar": "the",
+    "borneo": "the",
+    "greenland": "the"
    }
   },
   {
@@ -100,7 +106,10 @@
    "cues": {
     "dendritic": "dendritic",
     "patterns": "patterns",
-    "branch": "branch"
+    "branch": "branch",
+    "ice": "follow",
+    "thick": "follow",
+    "percent": "follow"
    }
   },
   {
@@ -115,7 +124,9 @@
    "cues": {
     "indus": "indus",
     "brahmaputra": "brahmaputra",
-    "both": "both"
+    "both": "both",
+    "nuuk": "himalayas",
+    "people": "himalayas"
    }
   },
   {

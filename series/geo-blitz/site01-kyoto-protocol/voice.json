@@ -85,7 +85,9 @@
    "cues": {
     "paris": "paris",
     "agreement": "agreement",
-    "came": "came"
+    "came": "came",
+    "line": "works",
+    "pakistan": "works"
    }
   },
   {
@@ -100,7 +102,10 @@
    "cues": {
     "montreal": "montreal",
     "protects": "protects",
-    "ozone": "ozone"
+    "ozone": "ozone",
+    "straddle": "controls",
+    "inside": "controls",
+    "india": "controls"
    }
   },
   {
@@ -115,7 +120,10 @@
    "cues": {
     "kyoto": "kyoto",
     "first": "first",
-    "climate": "climate"
+    "climate": "climate",
+    "airstrip": "binding",
+    "everest": "binding",
+    "south": "binding"
    }
   },
   {

@@ -42,7 +42,10 @@
    "cues": {
     "cannes": "cannes",
     "berlin": "berlin",
-    "venice": "venice"
+    "venice": "venice",
+    "a": "venice",
+    "b": "venice",
+    "c": "venice"
    }
   },
   {
@@ -69,7 +72,8 @@
    "cues": {
     "venice": "venice",
     "festival": "festival",
-    "began": "began"
+    "began": "began",
+    "north": "the"
    },
    "climax": true
   },
@@ -85,7 +89,10 @@
    "cues": {
     "cannes": "cannes",
     "started": "started",
-    "later": "later"
+    "later": "later",
+    "nile": "in",
+    "arc": "in",
+    "amazon": "in"
    }
   },
   {
@@ -100,7 +107,10 @@
    "cues": {
     "venice": "venice",
     "awards": "awards",
-    "golden": "golden"
+    "golden": "golden",
+    "deepest": "on",
+    "metres": "on",
+    "places": "on"
    }
   },
   {
@@ -115,7 +125,10 @@
    "cues": {
     "cinema's": "cinema's",
     "oldest": "oldest",
-    "festival": "festival"
+    "festival": "festival",
+    "capitals": "and",
+    "closest": "and",
+    "across": "and"
    }
   },
   {

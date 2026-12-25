@@ -85,7 +85,10 @@
    "cues": {
     "parliament": "parliament",
     "pass": "pass",
-    "constitutional": "constitutional"
+    "constitutional": "constitutional",
+    "quarter": "after",
+    "brazil": "after",
+    "indonesia": "after"
    }
   },
   {
@@ -100,7 +103,10 @@
    "cues": {
     "that": "that",
     "safeguard": "safeguard",
-    "stops": "stops"
+    "stops": "stops",
+    "hills": "a",
+    "summer": "a",
+    "clouds": "a"
    }
   },
   {
@@ -115,7 +121,10 @@
    "cues": {
     "sequence": "sequence",
     "matters:": "matters:",
-    "provincial": "provincial"
+    "provincial": "provincial",
+    "generation": "a",
+    "shields": "a",
+    "town": "a"
    }
   },
   {
