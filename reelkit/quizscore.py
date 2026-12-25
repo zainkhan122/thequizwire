@@ -117,24 +117,24 @@ def main():
     root = N(key); fifth = root * 1.5; third_min = root * 2 ** (3 / 12); third_maj = root * 2 ** (4 / 12)
     story = E.get("format") == "story-v1"
     if story:                                                                 # Geo Stories: low drone under the pad (docs/STORY_GUIDELINES.md §5 "bed:drone")
-        place(music, S.drone(root / 2, total + 0.5, cutoff=320, level=0.03), 0.0)
+        pass  # owner 2026-12-25: NO background music/drone at all
     for s in scenes:
         d = max(0.8, s["end"] - s["start"] + 1.2)
         chord = [root, fifth, third_maj * 2] if s.get("role") == "cta" else [root, fifth, third_min * 2]
-        lvl = {"hook": 0.07, "options": 0.06, "countdown": 0.05, "reveal": 0.08, "story": 0.065, "cta": 0.075}.get(s.get("role"), 0.06)  # owner 2026-12-25: bed was annoying; halved, voice leads
+        lvl = 0.0  # owner 2026-12-25: music removed entirely (all options rejected as noise/headache)
         if story: lvl *= 0.35                                                 # stories: the bed is a floor under narration, not a track (VO ≥ 15 dB over music)
         place(music, S.pad(chord, d, cutoff=750 if s.get("role") != "reveal" else 1050, a=0.8, r=1.4, level=lvl), s["start"] - 0.15)
     # ---- countdown ticks + riser, reveal sting
     for s in scenes:
         if s.get("role") == "countdown":
             secs = int(round(s["end"] - s["start"]))
-            for i in range(secs): place(sfx, S.tick(hi=(i % 2 == 0), level=0.10), s["start"] + i)
-            place(sfx, S.riser(d=min(2.6, max(1.0, secs - 0.4)), level=0.08), s["start"] + 0.2)
+            for i in range(secs): place(sfx, S.tick(hi=(i % 2 == 0), level=0.05), s["start"] + i)
+            pass  # no riser/sting/whoosh (owner: remove sound bed)
         if s.get("role") == "reveal":
-            place(sfx, S.bell(root * 4, d=2.2, level=0.14), s["start"])
-            place(sfx, S.hit(level=0.28), s["start"] + 0.02)
+            pass  # no riser/sting/whoosh (owner: remove sound bed)
+            pass  # no riser/sting/whoosh (owner: remove sound bed)
         if s.get("role") == "cta":
-            place(sfx, S.whoosh(d=0.6, level=0.16, up=True), s["start"] - 0.2)
+            pass  # no riser/sting/whoosh (owner: remove sound bed)
     if story: story_sfx(sfx, ep, TL, root)
     # ---- duck music/sfx under speech
     env = S.follower(vo.mean(1))
