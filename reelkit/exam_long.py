@@ -44,7 +44,7 @@ def slide(q,idx,total,phase,timer=None):
         y+=126
     if phase=="timer" and timer is not None:
         d.text((W//2,H-72),str(timer),font=font(64,True),fill=ACCENT,anchor="mm")
-        frac=timer/5; d.rounded_rectangle([W//2-300,H-34,W//2+300,H-20],7,fill=LINE)
+        frac=timer/3; d.rounded_rectangle([W//2-300,H-34,W//2+300,H-20],7,fill=LINE)
         d.rounded_rectangle([W//2-300,H-34,W//2-300+600*frac,H-20],7,fill=ACCENT)
     if phase=="reveal":
         d.text((110,H-78),q["explanation"],font=font(38),fill=INK,anchor="lm")
@@ -55,7 +55,7 @@ def outro(total):
     d.text((W//2,520),"Drop your score in the comments",font=font(44),fill=MUTED,anchor="ma")
     d.text((W//2,640),"TheQuizWire  ·  thequizwire.com",font=font(38,True),fill=ACCENT,anchor="ma")
     return im
-def tts(text,path,speed=0.88):
+def tts(text,path,speed=0.95):
     try:
         from kokoro_onnx import Kokoro
         import soundfile as sf
@@ -74,13 +74,13 @@ def main():
     for idx,q in enumerate(spec["questions"],1):
         read_text=f"Question {idx}. {q['question']}"  # options on screen only: calm pace, shorter
         reveal_text=f"The correct answer is {'ABCD'[q['correct']]}. {q['options'][q['correct']]}. {q['explanation']}"
-        for phase,text,extra in [("read",read_text,0.6),("reveal",reveal_text,1.2)]:
+        for phase,text,extra in [("read",read_text,0.3),("reveal",reveal_text,0.6)]:
             wav=work/f"q{idx}-{phase}.wav"; ok=tts(text,wav)
             d=dur(wav) if ok else max(4.0,len(text.split())/2.1)
             img=work/f"q{idx}-{phase}.png"; slide(q,idx,len(spec["questions"]),phase).save(img)
             segs.append((img,d+extra,wav if ok else None))
             if phase=="read":
-                for t in range(5,0,-1):
+                for t in range(3,0,-1):
                     img=work/f"q{idx}-timer{t}.png"; slide(q,idx,len(spec["questions"]),"timer",t).save(img)
                     segs.append((img,1.0,None))
     img=work/"outro.png"; outro(len(spec["questions"])).save(img); segs.append((img,4.0,None))
