@@ -349,6 +349,7 @@ class Quiz:
         if t1 is not None: self.J(f"tl.to('#{fid}',{{autoAlpha:0,y:-20,duration:0.25,ease:'power1.in'}},{f(t1 - 0.25)});")
 
     def sticker(self, sid, src, x, y, size=240, rot=0, z=60):
+        x=max(40,min(x,1080-size-40)); y=max(220,min(y,1600-size))  # safe margin: never cut off at edges (owner 2026-12-25)
         return (f'<img id="{sid}" class="sticker3" src="{src}" alt="" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;z-index:{z};--rot:{rot}deg" '
                 f'data-layout-allow-overlap="true">')
 
