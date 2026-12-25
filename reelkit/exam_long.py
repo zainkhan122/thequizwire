@@ -27,7 +27,7 @@ def slide(q,idx,total,phase,timer=None):
     d.text((90,54),f"Question {idx} of {total}",font=font(34,True),fill=ACCENT)
     try:
         logo=Image.open(Path(__file__).parent.parent/"brand"/"logo.png").convert("RGBA")
-        logo.thumbnail((300,64)); im.paste(logo,(W-90-logo.width,38),logo)
+        logo.thumbnail((72,72)); im.paste(logo,(W-90-72-190,34),logo); d.text((W-90,54),"TheQuizWire",font=font(36,True),fill=INK,anchor="ra")
     except Exception:
         d.text((W-90,54),"TheQuizWire",font=font(34,True),fill=MUTED,anchor="ra")
     # progress
