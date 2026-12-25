@@ -231,7 +231,7 @@ class Quiz:
     # ================================================================ v3 "satellite quiz" (docs/V3_LOOK.md)
     # Full-bleed map; UI floats on scrims. Safe zones: bug 232, hook 300–620 (x 60–960), pills 790–1240 (text ≤ x 900),
     # ring 1275–1475 (200 px), tease 1512, answer banner 290/450, big fact 1250–1460 (x 60–960), word captions 1500, credit 1560.
-    YELLOW = "#FFD400"
+    YELLOW = "var(--acc,#FFD400)"
 
     def scrims(self):
         return '<div id="scrimtop" class="scrim scrim-top" data-layout-allow-overlap="true"></div><div id="scrimbot" class="scrim scrim-bot" data-layout-allow-overlap="true"></div>'
@@ -420,6 +420,7 @@ class Quiz:
                 f'<div class="o-logo" id="o_logo"{ALLOW}><img src="assets/brand/logo.png" alt=""></div>'
                 f'<div class="o-name tu" id="o_name" data-tq-dwell="off" data-fc="skip"{ALLOW}>TheQuizWire</div>'
                 f'<div class="o-head tu" id="o_head" data-tq-dwell="off" data-fc="skip"{ALLOW}>{esc(headline)}</div>'
+                f'<div class="o-score tu" id="o_score" data-tq-dwell="off" data-fc="skip"{ALLOW}>DROP YOUR SCORE IN THE COMMENTS · NEXT ONE TOMORROW</div>'
                 f'<div class="o-btn o-like" id="o_like"{ALLOW}{CAPZ}><img class="o-ico" id="o_thumb" src="assets/stickers/1f44d.svg" alt=""><span class="tu" data-tq-dwell="off" data-fc="skip"{ALLOW}>LIKE</span></div>'
                 f'<div class="o-btn o-sub" id="o_sub"{ALLOW}{CAPZ}><img class="o-ico" id="o_bell" src="assets/stickers/1f514.svg" alt=""><span class="tu" id="o_sublbl" data-tq-dwell="off" data-fc="skip"{ALLOW}>SUBSCRIBE</span>'
                 f'<span class="tu o-done" id="o_subdone" data-tq-dwell="off" data-fc="skip"{ALLOW}>✓ SUBSCRIBED</span></div>'
@@ -440,6 +441,7 @@ class Quiz:
         J(f"tl.to('#o_logo',{{y:-8,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1}},{f(t0 + 0.7)});")
         J(f"tl.fromTo('#o_name',{{autoAlpha:0,y:40,scale:0.9}},{{autoAlpha:1,y:0,scale:1,duration:0.4,ease:'back.out(1.6)',immediateRender:false}},{f(t0 + 0.3)});")
         J(f"tl.fromTo('#o_head',{{autoAlpha:0,scale:0.8}},{{autoAlpha:1,scale:1,duration:0.35,ease:'back.out(2)',immediateRender:false}},{f(t0 + 0.6)});")
+        J(f"tl.fromTo('#o_score',{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:0.35,ease:'power2.out',immediateRender:false}},{f(t0 + 0.75)});")
         J(f"tl.fromTo('#o_like',{{autoAlpha:0,x:-70,scale:0.9}},{{autoAlpha:1,x:0,scale:1,duration:0.4,ease:'back.out(1.6)',immediateRender:false}},{f(t0 + 0.75)});")
         J(f"tl.fromTo('#o_sub',{{autoAlpha:0,x:70,scale:0.9}},{{autoAlpha:1,x:0,scale:1,duration:0.4,ease:'back.out(1.6)',immediateRender:false}},{f(t0 + 0.85)});")
         # cursor: enters from bottom-right, hovers LIKE, clicks, glides to SUBSCRIBE, clicks, leaves
@@ -527,12 +529,12 @@ CSS = f"""
 .v3 .scrim-top{{top:0;height:780px;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%)}}
 .v3 .scrim-bot{{top:1180px;height:740px;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.78) 40%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.3) 92%,rgba(0,0,0,0) 100%)}}   /* fact band (1250–1460) keeps ≥ 3:1 over bright terrain / colour fills */
 .v3 .bug{{left:48px;top:232px;font-family:'Lilita';font-weight:400;font-size:30px;letter-spacing:.1em;color:#fff;background:#C8102E;border:0;padding:14px 22px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4)}}
-.v3 .bug b{{color:#FFD400}}
+.v3 .bug b{{color:var(--acc,#FFD400)}}
 .v3 .hook3 .w{{display:inline-block;will-change:transform,opacity}}
 .v3 .hook3{{position:absolute;left:60px;top:300px;width:900px;text-align:center;font-family:'Lilita';font-size:100px;line-height:1.04;text-transform:uppercase;color:#fff;
   -webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.6),0 0 22px rgba(0,0,0,.9),0 16px 32px rgba(0,0,0,.7);z-index:72;visibility:hidden;opacity:0}}
 .v3 .hook3.m{{font-size:86px}} .v3 .hook3.s{{font-size:74px}}
-.v3 .hook3 b{{color:#FFD400;font-weight:400}}
+.v3 .hook3 b{{color:var(--acc,#FFD400);font-weight:400}}
 .v3 .pills{{position:absolute;left:70px;top:790px;width:940px;height:450px;z-index:70;visibility:hidden;opacity:0}}
 .v3 .pill{{position:absolute;left:0;width:940px;height:124px;display:flex;align-items:center;gap:26px;padding:0 34px 0 22px;background:rgba(10,16,28,.74);border:3px solid rgba(255,255,255,.4);border-radius:70px;
   box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff;font-family:'Oswald';font-weight:600;font-size:58px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;visibility:hidden;opacity:0;transform-origin:50% 50%}}
@@ -548,11 +550,11 @@ CSS = f"""
 .v3 .pill .otext{{line-height:1}}
 .v3 .ring3{{position:absolute;left:440px;top:1275px;width:200px;height:200px;z-index:70;visibility:hidden;opacity:0}}
 .v3 .ring3 svg{{position:absolute;left:0;top:0;transform:rotate(-90deg)}}
-.v3 .ring3 circle{{fill:none;stroke-width:14}} .v3 .ring3 .bg{{stroke:rgba(255,255,255,.22)}} .v3 .ring3 .fg{{stroke:#FFD400;stroke-linecap:round}}
+.v3 .ring3 circle{{fill:none;stroke-width:14}} .v3 .ring3 .bg{{stroke:rgba(255,255,255,.22)}} .v3 .ring3 .fg{{stroke:var(--acc,#FFD400);stroke-linecap:round}}
 .v3 .ring3 .dg{{position:absolute;left:0;top:0;width:200px;height:200px;line-height:200px;text-align:center;font-family:'Lilita';font-size:130px;color:#fff;-webkit-text-stroke:2px #141414;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.55),0 10px 22px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
-.v3 .tease3{{position:absolute;left:60px;top:1512px;width:900px;text-align:center;font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.2em;color:#FFD400;-webkit-text-stroke:1.2px #141414;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.6),0 6px 16px rgba(0,0,0,.85);z-index:70;visibility:hidden;opacity:0}}
-.v3 .banner3{{position:absolute;left:40px;top:290px;width:1000px;text-align:center;font-family:'Lilita';font-size:150px;line-height:1;text-transform:uppercase;color:#FFD400;
-  -webkit-text-stroke:3px #4a2b00;paint-order:stroke fill;text-shadow:0 10px 0 #7a4b00,0 22px 40px rgba(0,0,0,.7);z-index:74;visibility:hidden;opacity:0;white-space:nowrap}}
+.v3 .tease3{{position:absolute;left:60px;top:1512px;width:900px;text-align:center;font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.2em;color:var(--acc,#FFD400);-webkit-text-stroke:1.2px #141414;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.6),0 6px 16px rgba(0,0,0,.85);z-index:70;visibility:hidden;opacity:0}}
+.v3 .banner3{{position:absolute;left:70px;top:290px;width:940px;text-align:center;font-family:'Lilita';font-size:150px;line-height:1;text-transform:uppercase;color:var(--acc,#FFD400);
+  -webkit-text-stroke:3px #4a2b00;paint-order:stroke fill;text-shadow:0 10px 0 #7a4b00,0 22px 40px rgba(0,0,0,.7);z-index:74;visibility:hidden;opacity:0;white-space:normal;overflow-wrap:break-word}}
 .v3 .banner3.m{{font-size:118px}} .v3 .banner3.s{{font-size:92px}}
 .v3 .bannersub{{position:absolute;left:60px;top:462px;width:960px;text-align:center;font-family:'Oswald';font-weight:600;font-size:52px;letter-spacing:.18em;text-transform:uppercase;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 0 6px #000,0 0 14px #000,0 4px 0 rgba(0,0,0,.8),0 8px 18px rgba(0,0,0,.9);z-index:74;visibility:hidden;opacity:0}}
 .v3 .fact3{{position:absolute;left:60px;width:900px;text-align:center;font-family:'Anton';font-size:84px;line-height:1.08;text-transform:uppercase;color:#fff;
@@ -560,7 +562,7 @@ CSS = f"""
 .v3 .fact3.m{{font-size:74px}} .v3 .fact3.s{{font-size:64px}}
 .v3 .fact3::before{{content:"";position:absolute;left:-40px;right:-40px;top:-26px;bottom:-26px;z-index:-1;border-radius:48px;   /* soft dark plate: legible over sand/ice whatever the real voice timing */
   background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 55%,rgba(0,0,0,0) 100%)}}
-.v3 .fact3 b{{color:#FFD400;font-weight:400}}
+.v3 .fact3 b{{color:var(--acc,#FFD400);font-weight:400}}
 .v3 .cap{{top:1500px;left:60px;width:900px;font-family:'Anton';font-weight:400;font-size:56px;letter-spacing:.02em;color:#fff;-webkit-text-stroke:1.5px #141414;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.5),0 8px 20px rgba(0,0,0,.6)}}
 .v3 .photo3{{position:absolute;overflow:hidden;border-radius:26px;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.55);transform:rotate(var(--rot,0deg));visibility:hidden;opacity:0;background:#000}}
 .v3 .photo3 img{{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}}
@@ -574,17 +576,18 @@ CSS = f"""
 .v3 .o-logo img{{width:100%;height:100%;display:block}}
 .v3 .o-name{{position:absolute;left:40px;top:800px;width:1000px;text-align:center;font-family:'Lilita';font-size:104px;line-height:1;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
 .v3 .o-head{{position:absolute;left:60px;top:936px;width:960px;text-align:center;font-family:'Lilita';font-size:60px;line-height:1;color:#fff;-webkit-text-stroke:2px #141414;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.6);visibility:hidden;opacity:0}}
-.v3 .o-btn{{position:absolute;top:1030px;width:420px;height:128px;border-radius:64px;display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Lilita';font-size:54px;line-height:1;color:#141414;border:5px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.35),0 18px 36px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
-.v3 .o-like{{left:100px;background:#ffffff}} .v3 .o-sub{{left:560px;background:#FFD400;border-color:#FFD400}}
+.v3 .o-score{{position:absolute;left:40px;top:1012px;width:1000px;text-align:center;font-family:'Oswald';font-weight:600;font-size:34px;letter-spacing:.08em;color:var(--acc,#FFD400);text-shadow:0 3px 0 rgba(0,0,0,.6);visibility:hidden;opacity:0}}
+.v3 .o-btn{{position:absolute;top:1080px;width:420px;height:104px;border-radius:64px;display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Lilita';font-size:44px;line-height:1;color:#141414;border:5px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.35),0 18px 36px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
+.v3 .o-like{{left:100px;background:#ffffff}} .v3 .o-sub{{left:560px;background:var(--acc,#FFD400);border-color:var(--acc,#FFD400)}}
 .v3 .o-btn .o-ico{{width:72px;height:72px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}}
 .v3 .o-btn .o-done{{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;visibility:hidden;opacity:0}}
-.v3 .o-burst{{position:absolute;left:230px;top:1014px;width:160px;height:160px;border-radius:50%;border:10px solid #FFD400;box-shadow:0 0 30px rgba(255,212,0,.8);visibility:hidden;opacity:0;pointer-events:none}}
+.v3 .o-burst{{position:absolute;left:230px;top:1014px;width:160px;height:160px;border-radius:50%;border:10px solid var(--acc,#FFD400);box-shadow:0 0 30px rgba(255,212,0,.8);visibility:hidden;opacity:0;pointer-events:none}}
 .v3 .o-cursor{{position:absolute;left:270px;top:1060px;width:120px;height:120px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));visibility:hidden;opacity:0;z-index:5}}
 .v3 .o-soc{{position:absolute;top:1190px;width:128px;height:128px;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0}}
 .v3 .o-soc img{{width:68px;height:68px;filter:invert(1)}}
-.v3 .o-url{{position:absolute;left:190px;top:1362px;width:700px;height:92px;line-height:92px;text-align:center;border-radius:46px;background:#141414;border:4px solid #FFD400;font-family:'Oswald';font-weight:600;font-size:46px;letter-spacing:.08em;color:#FFD400;box-shadow:0 12px 30px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
+.v3 .o-url{{position:absolute;left:190px;top:1362px;width:700px;height:92px;line-height:92px;text-align:center;border-radius:46px;background:#141414;border:4px solid var(--acc,#FFD400);font-family:'Oswald';font-weight:600;font-size:46px;letter-spacing:.08em;color:var(--acc,#FFD400);box-shadow:0 12px 30px rgba(0,0,0,.55);visibility:hidden;opacity:0}}
 .v3 .cta3{{position:absolute;left:60px;top:1250px;width:900px;text-align:center;z-index:70;visibility:hidden;opacity:0}}
-.v3 .ctease3{{font-family:'Lilita';font-size:66px;line-height:1.1;text-transform:uppercase;color:#FFD400;-webkit-text-stroke:2px #4a2b00;paint-order:stroke fill;text-shadow:0 6px 0 #7a4b00,0 14px 28px rgba(0,0,0,.6)}}
+.v3 .ctease3{{font-family:'Lilita';font-size:66px;line-height:1.1;text-transform:uppercase;color:var(--acc,#FFD400);-webkit-text-stroke:2px #4a2b00;paint-order:stroke fill;text-shadow:0 6px 0 #7a4b00,0 14px 28px rgba(0,0,0,.6)}}
 .v3 .cline3{{margin-top:26px;font-family:'Oswald';font-weight:600;font-size:40px;letter-spacing:.12em;color:#fff;-webkit-text-stroke:1.2px #141414;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.6),0 6px 16px rgba(0,0,0,.85)}}
 .v3 .credit3{{position:absolute;left:60px;top:1534px;width:900px;text-align:center;font-family:'Oswald';font-size:22px;letter-spacing:.06em;line-height:1.3;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.9);z-index:70;visibility:hidden;opacity:0;white-space:normal}}
 .v3 .progress{{display:none}}
