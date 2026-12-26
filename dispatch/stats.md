@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-26T15:44Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-26T20:57Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - sports-sprint: 31 posts · +1020 in 7 d · 11828 total
@@ -9,18 +9,18 @@
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep12-polar-bears-penguins (wild-files): +2 · 727 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
 - ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
+- ep15-no-rivers-saudi-arabia (geo-blitz): +0 · 1214 total
 series (7 d): sports-sprint +1018 (14) · wild-files +18 (13) · geo-blitz +11 (21) · body-brain +11 (9) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (49.9 h left) — no call made
+## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (44.7 h left) — no call made
 
-## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (49.9 h left) — no call made
+## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (44.7 h left) — no call made
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
@@ -33,12 +33,12 @@ series (7 d): geo-blitz +13 (23) · sports-sprint +2 (17) · wild-files +1 (16) 
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (49.9 h left) — no call made
+## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (44.7 h left) — no call made
 
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-26
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 120 units on 2026-12-26
 
 ## Every post
 
@@ -137,7 +137,7 @@ No experiment assignments recorded.
 | ep15-first-davis-cup-boston | youtube | Tue 12:00 | views | 671 | 0 | 0 | 0 | 16 | 0 |
 | ep15-first-davis-cup-boston | threads | Tue 10:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
 | ep12-polar-bears-penguins | threads | Mon 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
-| ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 727 | 2 | 2 | 446 | 16 | 0 |
+| ep12-polar-bears-penguins | youtube | Mon 19:00 | views | 727 | 0 | 2 | 446 | 16 | 0 |
 | ep05-first-heart-transplant | threads | Sun 10:00 | views | 4 | 0 | 0 | None | 0 | 0 |
 | ep14-cricket-world-cup-wins | threads | Sat 19:00 | views | 11 | 0 | 0 | None | 0 | 0 |
 | ep05-first-heart-transplant | youtube | Sat 19:00 | views | 1069 | 0 | 11 | None | 85 | 0 |
