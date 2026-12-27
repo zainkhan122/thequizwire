@@ -1,9 +1,9 @@
-# Channel stats — 2026-12-27T16:20Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-27T21:28Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - geo-blitz: 44 posts · +13 in 7 d · 19192 total
 - body-brain: 22 posts · +13 in 7 d · 7678 total
-- sports-sprint: 31 posts · +11 in 7 d · 11829 total
+- sports-sprint: 31 posts · +8 in 7 d · 11829 total
 - wild-files: 29 posts · +5 in 7 d · 12472 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
@@ -14,13 +14,13 @@ last 24 h:
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-series (7 d): body-brain +11 (9) · geo-blitz +10 (21) · sports-sprint +9 (14) · wild-files +5 (13) · geo-stories +0 (3)
+series (7 d): body-brain +11 (9) · geo-blitz +10 (21) · sports-sprint +6 (14) · wild-files +5 (13) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (25.3 h left) — no call made
+## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
 
-## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (25.3 h left) — no call made
+## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
@@ -33,12 +33,12 @@ series (7 d): geo-blitz +3 (23) · sports-sprint +2 (17) · body-brain +2 (13) �
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (25.3 h left) — no call made
+## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
 
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-27
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 120 units on 2026-12-27
 
 ## Every post
 
@@ -46,7 +46,7 @@ No experiment assignments recorded.
 |---|---|---|---|---|---|---|---|---|---|
 | ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
 | ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 13 | 1 | 3 | 10 | 0 | 7 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1019 | 1 | 9 | 1013 | 19 | 0 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1019 | 1 | 6 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 0 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 0 | 5 | 0 | 0 |
 | ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 7 | 1 | 2 | 5 | 0 | 0 |
