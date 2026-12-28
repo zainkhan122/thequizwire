@@ -1,55 +1,55 @@
-# Channel stats — 2026-12-27T21:28Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-28T08:17Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
-- geo-blitz: 44 posts · +13 in 7 d · 19192 total
-- body-brain: 22 posts · +13 in 7 d · 7678 total
-- sports-sprint: 31 posts · +8 in 7 d · 11829 total
-- wild-files: 29 posts · +5 in 7 d · 12472 total
+- body-brain: 22 posts · +16 in 7 d · 7681 total
+- geo-blitz: 44 posts · +14 in 7 d · 19193 total
+- sports-sprint: 31 posts · +7 in 7 d · 11829 total
+- wild-files: 29 posts · +2 in 7 d · 12472 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
 ## youtube — 60 posts · metric views · buffer insights · 60/60 sent posts with metrics
 last 24 h:
-- ep19-coldest-inhabited-oymyakon (geo-blitz): +1 · 1043 total
-- ep26-first-winter-olympics-chamonix-france (sports-sprint): +1 · 1019 total
+- ep06-most-stroke-deaths-china (body-brain): +3 · 930 total
 - ep29-most-islands-sweden (geo-blitz): +0 · 1401 total
 - ep19-biggest-eyes-colossal-squid (wild-files): +0 · 1285 total
 - ep14-most-time-zones-france (geo-blitz): +0 · 1267 total
-series (7 d): body-brain +11 (9) · geo-blitz +10 (21) · sports-sprint +6 (14) · wild-files +5 (13) · geo-stories +0 (3)
+- ep10-grand-slam-on-grass-wimbledon (sports-sprint): +0 · 1221 total
+series (7 d): body-brain +14 (9) · geo-blitz +10 (21) · sports-sprint +5 (14) · wild-files +2 (13) · geo-stories +0 (3)
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
+## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
 
-## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
+## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
-- ep34-river-crosses-equator-twice-congo (geo-blitz): +1 · 13 total
-- ep15-most-tea-per-person-turkey (body-brain): +1 · 7 total
+- ep34-river-crosses-equator-twice-congo (geo-blitz): +1 · 14 total
 - ep14-first-x-ray-germany-roentgen (body-brain): +0 · 305 total
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
-series (7 d): geo-blitz +3 (23) · sports-sprint +2 (17) · body-brain +2 (13) · wild-files +0 (16) · geo-stories +0 (8)
+- ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
+series (7 d): geo-blitz +4 (23) · sports-sprint +2 (17) · body-brain +2 (13) · wild-files +0 (16) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (20.2 h left) — no call made
+## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
 
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 120 units on 2026-12-27
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-28
 
 ## Every post
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
 | ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
-| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 13 | 1 | 3 | 10 | 0 | 7 |
-| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1019 | 1 | 6 | 1013 | 19 | 0 |
+| ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 14 | 1 | 4 | 10 | 0 | 9 |
+| ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1019 | 0 | 5 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 0 | 9 | 0 | 0 |
 | ep33-wettest-place-mawsynram-india | threads | Thu 19:00 | views | 6 | 0 | 0 | 5 | 0 | 0 |
-| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 7 | 1 | 2 | 5 | 0 | 0 |
+| ep15-most-tea-per-person-turkey | threads | Wed 19:00 | views | 7 | 0 | 2 | 5 | 0 | 0 |
 | ep31-largest-landlocked-kazakhstan | threads | Tue 19:00 | views | 6 | 0 | 0 | 5 | 0 | 0 |
 | ep24-first-world-cup-uruguay | threads | Mon 19:00 | views | 1 | 0 | 0 | 1 | 0 | 0 |
 | ep21-strongest-bite-saltwater-crocodile | threads | Sun 19:00 | views | 9 | 0 | 0 | 8 | 0 | 0 |
@@ -130,10 +130,10 @@ No experiment assignments recorded.
 | ep13-most-wild-lions-tanzania | threads | Thu 10:00 | views | 2 | 0 | 0 | 0 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | threads | Wed 19:00 | views | 4 | 0 | 0 | 4 | 0 | 0 |
 | ep16-most-olympics-hosted-usa | youtube | Wed 19:00 | views | 934 | 0 | 0 | 591 | 51 | 0 |
-| ep06-most-stroke-deaths-china | youtube | Wed 12:00 | views | 927 | 0 | 0 | 310 | 57 | 0 |
+| ep06-most-stroke-deaths-china | youtube | Wed 12:00 | views | 930 | 3 | 3 | 310 | 57 | 0 |
 | ep06-most-stroke-deaths-china | threads | Wed 10:00 | views | 3 | 0 | 0 | 3 | 0 | 0 |
 | ep19-coldest-inhabited-oymyakon | threads | Tue 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
-| ep19-coldest-inhabited-oymyakon | youtube | Tue 19:00 | views | 1043 | 1 | 1 | 920 | 25 | 0 |
+| ep19-coldest-inhabited-oymyakon | youtube | Tue 19:00 | views | 1043 | 0 | 1 | 920 | 25 | 0 |
 | ep15-first-davis-cup-boston | youtube | Tue 12:00 | views | 671 | 0 | 0 | 0 | 16 | 0 |
 | ep15-first-davis-cup-boston | threads | Tue 10:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
 | ep12-polar-bears-penguins | threads | Mon 19:00 | views | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ No experiment assignments recorded.
 | ep16-longest-border-canada-usa | youtube | Thu 12:00 | views | 1027 | 0 | 0 | None | 76 | 0 |
 | ep11-most-elephants-botswana | threads | Thu 10:00 | views | 4 | 0 | 0 | None | 0 | 0 |
 | ep12-most-world-cups-brazil | threads | Wed 19:00 | views | 4 | 0 | 0 | None | 0 | 0 |
-| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1010 | 0 | 3 | None | 79 | 0 |
+| ep11-most-elephants-botswana | youtube | Wed 19:00 | views | 1010 | 0 | 0 | None | 79 | 0 |
 | ep12-most-world-cups-brazil | youtube | Wed 12:00 | views | 1026 | 0 | 0 | None | 48 | 0 |
 | ep10-komodo-dragons-indonesia | threads | Tue 19:00 | views | 7 | 0 | 0 | None | 1 | 0 |
 | ep17-deepest-lake-baikal | youtube | Tue 19:00 | views | 1010 | 0 | 0 | None | 124 | 2 |
