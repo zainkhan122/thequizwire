@@ -1,9 +1,9 @@
-# Channel stats — 2026-12-28T08:17Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-28T16:48Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - body-brain: 22 posts · +16 in 7 d · 7681 total
 - geo-blitz: 44 posts · +14 in 7 d · 19193 total
-- sports-sprint: 31 posts · +7 in 7 d · 11829 total
+- sports-sprint: 31 posts · +6 in 7 d · 11829 total
 - wild-files: 29 posts · +2 in 7 d · 12472 total
 - geo-stories: 11 posts · +0 in 7 d · 1127 total
 
@@ -18,9 +18,9 @@ series (7 d): body-brain +14 (9) · geo-blitz +10 (21) · sports-sprint +5 (14) 
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
+## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
 
-## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
+## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
@@ -29,11 +29,11 @@ last 24 h:
 - st04-diomede-islands-see-tomorrow (geo-stories): +0 · 25 total
 - st07-lesotho-kingdom-in-the-sky (geo-stories): +0 · 19 total
 - ep25-most-pyramids-sudan (geo-blitz): +0 · 16 total
-series (7 d): geo-blitz +4 (23) · sports-sprint +2 (17) · body-brain +2 (13) · wild-files +0 (16) · geo-stories +0 (8)
+series (7 d): geo-blitz +4 (23) · body-brain +2 (13) · sports-sprint +1 (17) · wild-files +0 (16) · geo-stories +0 (8)
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (9.3 h left) — no call made
+## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
 
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
@@ -44,7 +44,7 @@ No experiment assignments recorded.
 
 | episode | channel | sent (local) | metric | total | 24 h | 7 d | first 24 h | reactions | comments |
 |---|---|---|---|---|---|---|---|---|---|
-| ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 2 | 1 | 0 | 0 |
+| ep26-first-winter-olympics-chamonix-france | threads | Sun 19:00 | views | 2 | 0 | 1 | 1 | 0 | 0 |
 | ep34-river-crosses-equator-twice-congo | threads | Sat 19:00 | views | 14 | 1 | 4 | 10 | 0 | 9 |
 | ep26-first-winter-olympics-chamonix-france | youtube | Sat 19:00 | views | 1019 | 0 | 5 | 1013 | 19 | 0 |
 | ep23-smallest-bird-bee-hummingbird-cuba | threads | Fri 19:00 | views | 10 | 0 | 0 | 9 | 0 | 0 |
