@@ -1,4 +1,4 @@
-# Channel stats — 2026-12-28T16:48Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
+# Channel stats — 2026-12-28T20:08Z (audience tz America/New_York) · source: Buffer Insights (YouTube page fallback)
 
 ## Per series, all channels (7-day movement — what is trending for us)
 - body-brain: 22 posts · +16 in 7 d · 7681 total
@@ -18,9 +18,9 @@ series (7 d): body-brain +14 (9) · geo-blitz +10 (21) · sports-sprint +5 (14) 
 hours (first-24 h by publish hour): 12:00 n=5 med 161 · 19:00 n=5 med 840
 → slots: ['19:00', '12:00']
 
-## instagram — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
+## instagram — 0 posts · metric — · buffer insights · 0/74 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
-## facebook — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
+## facebook — 0 posts · metric — · buffer insights · 0/73 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
 ## threads — 77 posts · metric views · buffer insights · 77/77 sent posts with metrics
 last 24 h:
@@ -33,12 +33,12 @@ series (7 d): geo-blitz +4 (23) · body-brain +2 (13) · sports-sprint +1 (17) �
 hours (first-24 h by publish hour): 10:00 n=4 med 1.5 · 19:00 n=19 med 4
 → slots: ['19:00', '10:00']
 
-## twitter — 0 posts · metric — · buffer insights skipped: rate limited until 2026-12-28T17:37:49+00:00 (0.8 h left) — no call made
+## twitter — 0 posts · metric — · buffer insights · 0/71 sent posts with metrics · http 200 INSUFFICIENT_SCOPE Insufficient scope. Required: insights:read. Granted: posts:read, posts:write, ideas:read, ideas:write, account:read, acc
 
 ## Experiment rollups (platform metrics only; compare within the same platform and metric)
 No experiment assignments recorded.
 
-## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 60 units on 2026-12-28
+## YouTube API: 60/60 thumbnails · 60 series-playlist items · 32 channel-playlist items · 60 tagged · quota 120 units on 2026-12-28
 
 ## Every post
 
